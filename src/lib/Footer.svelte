@@ -17,6 +17,8 @@
         <h3>Connect</h3>
         <a href="/contact">Contact</a>
         <a href="https://calendly.com/kwantumconsulting/30min" target="_blank" rel="noopener">Book a strategy call</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
       </div>
     </nav>
   </div>
