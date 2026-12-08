@@ -9,8 +9,9 @@
       <div>
         <h3>Explore</h3>
         <a href="/">Home</a>
-        <a href="/apps">Apps</a>
+        <a href="/apps">SaaS &amp; Apps</a>
         <a href="/ai-agents">AI Employees</a>
+        <a href="/real-estate">Real Estate</a>
         <a href="/audit">AI Audit</a>
       </div>
       <div>

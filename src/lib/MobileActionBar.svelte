@@ -55,7 +55,7 @@
       bottom: 0;
       z-index: 30;
       padding: 0.75rem var(--gutter) calc(0.75rem + env(safe-area-inset-bottom));
-      background: rgb(0 0 0 / 0.82);
+      background: var(--surface-glass);
       backdrop-filter: blur(18px) saturate(1.4);
       -webkit-backdrop-filter: blur(18px) saturate(1.4);
       border-top: 1px solid var(--line);
@@ -65,7 +65,7 @@
 
     @supports not (backdrop-filter: blur(1px)) {
       .bar {
-        background: rgb(0 0 0 / 0.97);
+        background: var(--tone-void);
       }
     }
 
@@ -78,9 +78,9 @@
       align-items: center;
       justify-content: center;
       min-height: 48px;
-      border-radius: 999px;
-      background: var(--green);
-      color: var(--black);
+      border-radius: var(--btn-radius);
+      background: var(--btn-solid-bg);
+      color: var(--btn-solid-color);
       font-weight: 700;
       font-size: 1rem;
       letter-spacing: 0.02em;

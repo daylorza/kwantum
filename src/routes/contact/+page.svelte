@@ -290,21 +290,21 @@
     align-items: start;
   }
 
-  /* Info column — dark frost over the neural field */
+  /* Info column — frosted surface over the neural field */
   .info {
     display: grid;
     gap: var(--sp-4);
     padding: var(--sp-4);
-    border-radius: 22px;
+    border-radius: var(--card-radius);
     border: 1px solid var(--line);
-    background: rgb(0 0 0 / 0.62);
-    backdrop-filter: blur(26px) saturate(1.55);
-    -webkit-backdrop-filter: blur(26px) saturate(1.55);
+    background: var(--surface-glass);
+    backdrop-filter: blur(22px) saturate(1.3);
+    -webkit-backdrop-filter: blur(22px) saturate(1.3);
   }
 
   @supports not (backdrop-filter: blur(1px)) {
     .info {
-      background: rgb(2 6 3 / 0.96);
+      background: var(--tone-panel);
     }
   }
 
@@ -345,7 +345,7 @@
     margin-top: 0.15rem;
     border-radius: 50%;
     border: 1px solid var(--green);
-    background: rgb(0 255 65 / 0.12);
+    background: var(--green-tint);
     position: relative;
   }
 
@@ -365,10 +365,11 @@
      opaque autofill boxes stop reading as broken the way they do on dark */
   .form-card {
     padding: var(--sp-4);
-    border-radius: 22px;
+    border-radius: var(--card-radius);
     background: var(--tone-paper);
     color: var(--ink);
-    box-shadow: 0 30px 80px -40px rgb(0 0 0 / 0.9);
+    border: 1px solid var(--line-ink);
+    box-shadow: 0 30px 80px -40px rgb(0 0 0 / 0.35);
   }
 
   .inquiry-form {
@@ -408,9 +409,9 @@
   .inquiry-form__field input,
   .inquiry-form__field select,
   .inquiry-form__field textarea {
-    background: #ffffff;
+    background: var(--surface-card);
     border: 1px solid var(--line-ink);
-    border-radius: 10px;
+    border-radius: var(--btn-radius);
     padding: 0.78rem 1rem;
     color: var(--ink);
     font-family: var(--font-body);
@@ -457,7 +458,7 @@
   }
 
   .inquiry-form__success {
-    color: #00701e;
+    color: var(--green-on-paper);
     font-weight: 600;
     margin: 0;
   }

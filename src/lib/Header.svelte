@@ -2,10 +2,11 @@
   import Logo from "$lib/Logo.svelte";
   import mark from "$lib/assets/logo/kwantum-mark.svg";
   import { page } from "$app/stores";
+  import { themeState, THEMES } from "$lib/theme.svelte.js";
 
   const calendly = "https://calendly.com/kwantumconsulting/30min";
 
-  const links = [
+  const originalLinks = [
     { href: "/", label: "Home" },
     { href: "/audit", label: "Audit" },
     { href: "/apps", label: "Apps" },
@@ -13,7 +14,7 @@
     { href: "/contact", label: "Contact" },
   ];
 
-  const homeLinks = [
+  const redesignLinks = [
     { href: "/apps", label: "SaaS & Apps" },
     { href: "/ai-agents", label: "AI Employees" },
     { href: "/real-estate", label: "Real Estate" },
@@ -22,47 +23,79 @@
   ];
 
   let open = $state(false);
+  let themeOpen = $state(false);
+  let mobileThemeOpen = $state(false);
   let scrolled = $state(false);
-  const close = () => (open = false);
 
-  // Close the mobile menu whenever the route changes
+  const closeAll = () => {
+    open = false;
+    themeOpen = false;
+    mobileThemeOpen = false;
+  };
+
   let currentPath = $derived($page.url.pathname);
   let isHome = $derived(currentPath === "/");
-  let activeLinks = $derived(isHome ? homeLinks : links);
+  let theme = $derived(themeState.current);
+  let isOriginal = $derived(theme === "original");
+  let isRedesign = $derived(!isOriginal);
+  let isHeroOverlay = $derived(isRedesign && isHome && !scrolled);
+  let activeLinks = $derived(isOriginal ? originalLinks : redesignLinks);
+  let activeThemeMeta = $derived(THEMES.find((t) => t.id === theme) ?? THEMES[0]);
+
+  function selectTheme(id) {
+    themeState.set(id);
+    themeOpen = false;
+  }
+
+  function handleWindowClick(e) {
+    if (themeOpen && !(e.target instanceof Element && e.target.closest(".theme-menu"))) {
+      themeOpen = false;
+    }
+  }
+
+  function handleKeydown(e) {
+    if (e.key === "Escape") {
+      closeAll();
+    }
+  }
 
   $effect(() => {
-    if (currentPath) open = false;
+    if (currentPath) closeAll();
   });
 </script>
 
 <svelte:window
-  onkeydown={(e) => e.key === "Escape" && close()}
+  onkeydown={handleKeydown}
+  onclick={handleWindowClick}
   onscroll={() => (scrolled = window.scrollY > 36)}
 />
 
 <header
   class="site-header"
-  class:site-header--sunset={isHome}
-  class:site-header--scrolled={isHome && scrolled}
+  class:site-header--redesign={isRedesign}
+  class:site-header--overlay={isHeroOverlay}
+  class:site-header--light-surface={isRedesign && theme === "light" && !isHeroOverlay}
+  class:site-header--dark-surface={isRedesign && theme === "dark" && !isHeroOverlay}
+  class:site-header--fixed={isRedesign && isHome}
 >
   <div class="site-header__inner">
-    {#if isHome}
-      <a class="sunset-brand" href="/" aria-label="Kwantum Tech home" onclick={close}>
+    {#if isRedesign}
+      <a class="sunset-brand" href="/" aria-label="Kwantum Tech home" onclick={closeAll}>
         <span class="sunset-brand__name">
           <strong>KWANTUM</strong> TECH
         </span>
         <span class="sunset-brand__loc">MIAMI</span>
       </a>
     {:else}
-      <a class="logo" href="/" aria-label="Kwantum Tech home" onclick={close}>
+      <a class="logo" href="/" aria-label="Kwantum Tech home" onclick={closeAll}>
         <img class="logo__mark" src={mark} alt="" width="32" height="32" />
         <Logo size={20} />
       </a>
     {/if}
 
-    <nav class="site-nav" class:site-nav--sunset={isHome} aria-label="Primary">
+    <nav class="site-nav" class:site-nav--redesign={isRedesign} aria-label="Primary">
       {#each activeLinks as link, i}
-        {#if isHome && i > 0}
+        {#if isRedesign && i > 0}
           <span class="site-nav__dot" aria-hidden="true">·</span>
         {/if}
         <a
@@ -74,20 +107,77 @@
           {link.label}
         </a>
       {/each}
-      {#if !isHome}
+
+      {#if isRedesign}
+        <span class="site-nav__dot" aria-hidden="true">·</span>
+      {/if}
+
+      <!-- Theme submenu inside nav -->
+      <div class="theme-menu">
+        <button
+          type="button"
+          class="site-nav__link theme-menu__trigger"
+          class:theme-menu__trigger--open={themeOpen}
+          aria-haspopup="menu"
+          aria-expanded={themeOpen}
+          aria-controls="desktop-theme-submenu"
+          onclick={(e) => {
+            e.stopPropagation();
+            themeOpen = !themeOpen;
+          }}
+        >
+          <span class="theme-dot theme-dot--{theme}" aria-hidden="true"></span>
+          <span>Theme</span>
+          <svg class="theme-menu__chev" viewBox="0 0 10 6" aria-hidden="true">
+            <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" />
+          </svg>
+        </button>
+
+        {#if themeOpen}
+          <div
+            id="desktop-theme-submenu"
+            class="theme-submenu"
+            role="menu"
+            aria-label="Color theme"
+          >
+            {#each THEMES as item}
+              <button
+                type="button"
+                role="menuitemradio"
+                aria-checked={theme === item.id}
+                class="theme-submenu__item"
+                class:theme-submenu__item--active={theme === item.id}
+                onclick={() => selectTheme(item.id)}
+              >
+                <span class="theme-dot theme-dot--{item.id}" aria-hidden="true"></span>
+                <span class="theme-submenu__text">
+                  <span class="theme-submenu__label">{item.label}</span>
+                  <span class="theme-submenu__note">{item.note}</span>
+                </span>
+                {#if theme === item.id}
+                  <span class="theme-submenu__check" aria-hidden="true">✓</span>
+                {/if}
+              </button>
+            {/each}
+          </div>
+        {/if}
+      </div>
+
+      {#if isOriginal}
         <a class="site-nav__cta" href={calendly} target="_blank" rel="noopener">
           Book a Call
         </a>
       {/if}
     </nav>
 
-    {#if isHome}
+    {#if isRedesign}
       <a class="sunset-cta" href="/audit">Book an AI Audit</a>
     {/if}
 
     <button
+      type="button"
       class="nav-toggle"
-      class:nav-toggle--sunset={isHome}
+      class:nav-toggle--redesign={isRedesign}
       class:nav-toggle--open={open}
       aria-expanded={open}
       aria-controls="mobile-nav"
@@ -101,20 +191,74 @@
   </div>
 
   {#if open}
-    <nav id="mobile-nav" class="mobile-nav" class:mobile-nav--sunset={isHome} aria-label="Mobile">
+    <nav
+      id="mobile-nav"
+      class="mobile-nav"
+      class:mobile-nav--redesign={isRedesign}
+      class:mobile-nav--light={isRedesign && theme === "light"}
+      aria-label="Mobile"
+    >
       {#each activeLinks as link}
         <a
           class="mobile-nav__link"
           class:mobile-nav__link--active={currentPath === link.href}
           aria-current={currentPath === link.href ? "page" : undefined}
           href={link.href}
-          onclick={close}
+          onclick={closeAll}
         >
           {link.label}
         </a>
       {/each}
-      {#if isHome}
-        <a class="mobile-nav__cta mobile-nav__cta--sunset" href="/audit" onclick={close}>
+
+      <!-- Mobile Theme submenu -->
+      <div class="mobile-theme">
+        <button
+          type="button"
+          class="mobile-nav__link mobile-theme__trigger"
+          aria-expanded={mobileThemeOpen}
+          aria-controls="mobile-theme-submenu"
+          onclick={() => (mobileThemeOpen = !mobileThemeOpen)}
+        >
+          <span class="mobile-theme__left">
+            <span class="theme-dot theme-dot--{theme}" aria-hidden="true"></span>
+            <span>Theme</span>
+            <span class="mobile-theme__current">{activeThemeMeta.label}</span>
+          </span>
+          <svg
+            class="theme-menu__chev"
+            class:theme-menu__chev--open={mobileThemeOpen}
+            viewBox="0 0 10 6"
+            aria-hidden="true"
+          >
+            <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" />
+          </svg>
+        </button>
+
+        {#if mobileThemeOpen}
+          <div id="mobile-theme-submenu" class="mobile-theme__list" role="radiogroup" aria-label="Color theme">
+            {#each THEMES as item}
+              <button
+                type="button"
+                role="radio"
+                aria-checked={theme === item.id}
+                class="mobile-theme__option"
+                class:mobile-theme__option--active={theme === item.id}
+                onclick={() => {
+                  selectTheme(item.id);
+                  open = false;
+                }}
+              >
+                <span class="theme-dot theme-dot--{item.id}" aria-hidden="true"></span>
+                <span>{item.label}</span>
+                <span class="mobile-theme__note">{item.note}</span>
+              </button>
+            {/each}
+          </div>
+        {/if}
+      </div>
+
+      {#if isRedesign}
+        <a class="mobile-nav__cta mobile-nav__cta--redesign" href="/audit" onclick={closeAll}>
           Book an AI Audit
         </a>
       {:else}
@@ -123,7 +267,7 @@
           href={calendly}
           target="_blank"
           rel="noopener"
-          onclick={close}
+          onclick={closeAll}
         >
           Book a Call
         </a>
@@ -133,14 +277,16 @@
 </header>
 
 <style>
+  /* ── Base / Original Header ── */
   .site-header {
     position: sticky;
     top: 0;
-    z-index: 20;
+    z-index: 40;
     background: rgb(0 0 0 / 0.78);
     backdrop-filter: blur(18px) saturate(1.4);
     -webkit-backdrop-filter: blur(18px) saturate(1.4);
     border-bottom: 1px solid var(--line);
+    transition: background 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
   }
 
   @supports not (backdrop-filter: blur(1px)) {
@@ -176,7 +322,7 @@
   .site-nav {
     display: flex;
     align-items: center;
-    gap: 1.9rem;
+    gap: 1.75rem;
   }
 
   .site-nav__link {
@@ -188,10 +334,12 @@
     text-transform: uppercase;
     letter-spacing: 0.18em;
     padding: 0.35rem 0;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
     transition: color var(--dur-micro) var(--ease-out);
   }
 
-  /* hover rule draws in from the left over the static baseline */
   .site-nav__link::after {
     content: "";
     position: absolute;
@@ -229,14 +377,332 @@
     letter-spacing: 0.04em;
     white-space: nowrap;
     transition: background var(--dur-micro) var(--ease-out),
-                color var(--dur-micro) var(--ease-out),
-                border-color var(--dur-micro) var(--ease-out);
+      color var(--dur-micro) var(--ease-out),
+      border-color var(--dur-micro) var(--ease-out);
   }
 
   .site-nav__cta:hover {
     background: var(--green);
     border-color: var(--green);
     color: var(--black);
+  }
+
+  /* ── Theme Submenu (desktop) ── */
+  .theme-menu {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .theme-menu__trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    white-space: nowrap;
+  }
+
+  .theme-menu__chev {
+    width: 9px;
+    height: 6px;
+    opacity: 0.72;
+    transition: transform 0.2s var(--ease-out);
+  }
+
+  .theme-menu__trigger--open .theme-menu__chev,
+  .theme-menu__chev--open {
+    transform: rotate(180deg);
+  }
+
+  .theme-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 1px solid rgb(255 255 255 / 0.35);
+  }
+
+  .theme-dot--light {
+    background: linear-gradient(135deg, #f5cfa0 0%, #d47b96 100%);
+    border-color: rgb(156 61 104 / 0.45);
+  }
+
+  .theme-dot--dark {
+    background: linear-gradient(135deg, #161822 0%, #7ce4dc 100%);
+    border-color: rgb(124 228 220 / 0.6);
+  }
+
+  .theme-dot--original {
+    background: linear-gradient(135deg, #000000 30%, #00ff41 100%);
+    border-color: rgb(0 255 65 / 0.65);
+  }
+
+  .theme-submenu {
+    position: absolute;
+    top: calc(100% + 0.75rem);
+    right: 0;
+    min-width: 210px;
+    padding: 0.4rem;
+    background: rgb(10 12 11 / 0.96);
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 20px 44px rgb(0 0 0 / 0.42);
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    z-index: 60;
+  }
+
+  .theme-submenu__item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    color: rgb(245 240 232 / 0.88);
+    text-align: left;
+    cursor: pointer;
+    font-family: var(--font-display);
+    transition: background 0.18s var(--ease-out), border-color 0.18s var(--ease-out);
+  }
+
+  .theme-submenu__item:hover {
+    background: rgb(255 255 255 / 0.08);
+  }
+
+  .theme-submenu__item--active {
+    background: rgb(255 255 255 / 0.1);
+    border-color: rgb(255 255 255 / 0.18);
+  }
+
+  .theme-submenu__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.08rem;
+    flex: 1;
+  }
+
+  .theme-submenu__label {
+    font-size: 0.84rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .theme-submenu__note {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.62;
+  }
+
+  .theme-submenu__check {
+    font-size: 0.78rem;
+    color: var(--green);
+  }
+
+  /* ── Redesign Header (Light & Dark themes across all pages) ── */
+  .site-header--fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+
+  .site-header--redesign .site-header__inner {
+    max-width: 1440px;
+    padding: 1.02rem clamp(1.25rem, 4.5vw, 4.5rem);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .site-header--overlay {
+    background: linear-gradient(
+      to bottom,
+      rgb(22 14 14 / 0.56) 0%,
+      rgb(22 14 14 / 0.24) 100%
+    );
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgb(245 240 232 / 0.18);
+  }
+
+  .site-header--light-surface {
+    background: rgb(245 240 232 / 0.9);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgb(25 20 18 / 0.14);
+  }
+
+  .site-header--dark-surface {
+    background: rgb(12 11 14 / 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgb(248 243 236 / 0.14);
+  }
+
+  .sunset-brand {
+    justify-self: start;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    line-height: 1.15;
+    gap: 0.14rem;
+  }
+
+  .sunset-brand__name {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: rgb(248 243 236 / 0.92);
+    white-space: nowrap;
+  }
+
+  .sunset-brand__name strong {
+    font-weight: 600;
+    color: #fbf7f0;
+  }
+
+  .sunset-brand__loc {
+    font-family: var(--font-display);
+    font-size: 0.62rem;
+    font-weight: 400;
+    letter-spacing: 0.32em;
+    color: rgb(248 243 236 / 0.62);
+    padding-left: 0.32em;
+  }
+
+  .site-nav--redesign {
+    justify-self: center;
+    gap: 0.85rem;
+  }
+
+  .site-nav--redesign .site-nav__dot {
+    color: rgb(248 243 236 / 0.42);
+    font-size: 0.85rem;
+    user-select: none;
+  }
+
+  .site-nav--redesign .site-nav__link {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0.01em;
+    color: rgb(248 243 236 / 0.86);
+    padding: 0.25rem 0;
+  }
+
+  .site-nav--redesign .site-nav__link::after {
+    background: rgb(248 243 236 / 0.82);
+  }
+
+  .site-nav--redesign .site-nav__link:hover,
+  .site-nav--redesign .site-nav__link--active {
+    color: #fffaf3;
+  }
+
+  .sunset-cta {
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.62rem 1.35rem;
+    border-radius: 1px;
+    border: 1px solid rgb(248 243 236 / 0.48);
+    background: rgb(22 15 16 / 0.28);
+    color: #fbf7f0;
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 0.84rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    transition: background var(--dur-micro) var(--ease-out),
+      border-color var(--dur-micro) var(--ease-out),
+      color var(--dur-micro) var(--ease-out),
+      box-shadow var(--dur-micro) var(--ease-out);
+  }
+
+  .sunset-cta:hover {
+    background: rgb(248 243 236 / 0.14);
+    border-color: rgb(248 243 236 / 0.85);
+    box-shadow: 0 0 18px rgb(244 148 188 / 0.18);
+  }
+
+  /* Light surface adjustments (scrolled homepage + inner pages in Light theme) */
+  .site-header--light-surface .sunset-brand__name {
+    color: rgb(25 20 18 / 0.84);
+  }
+
+  .site-header--light-surface .sunset-brand__name strong {
+    color: #191412;
+  }
+
+  .site-header--light-surface .sunset-brand__loc {
+    color: rgb(25 20 18 / 0.56);
+  }
+
+  .site-header--light-surface .site-nav__dot {
+    color: rgb(25 20 18 / 0.34);
+  }
+
+  .site-header--light-surface .site-nav__link {
+    color: rgb(25 20 18 / 0.76);
+  }
+
+  .site-header--light-surface .site-nav__link::after {
+    background: var(--green);
+  }
+
+  .site-header--light-surface .site-nav__link:hover,
+  .site-header--light-surface .site-nav__link--active {
+    color: #191412;
+  }
+
+  .site-header--light-surface .sunset-cta {
+    border-color: rgb(25 20 18 / 0.42);
+    background: rgb(25 20 18 / 0.05);
+    color: #191412;
+  }
+
+  .site-header--light-surface .sunset-cta:hover {
+    background: #1c1614;
+    border-color: #1c1614;
+    color: #fbf8f3;
+  }
+
+  .site-header--light-surface .theme-submenu {
+    background: rgb(251 248 243 / 0.98);
+    border-color: rgb(25 20 18 / 0.18);
+    box-shadow: 0 18px 40px rgb(25 20 18 / 0.14);
+  }
+
+  .site-header--light-surface .theme-submenu__item {
+    color: #191412;
+  }
+
+  .site-header--light-surface .theme-submenu__item:hover {
+    background: rgb(25 20 18 / 0.06);
+  }
+
+  .site-header--light-surface .theme-submenu__item--active {
+    background: rgb(156 61 104 / 0.09);
+    border-color: rgb(156 61 104 / 0.24);
+  }
+
+  .site-header--overlay .theme-submenu,
+  .site-header--dark-surface .theme-submenu {
+    background: rgb(16 13 18 / 0.96);
+    border-color: rgb(248 243 236 / 0.22);
   }
 
   /* ── Hamburger toggle (mobile only) ── */
@@ -267,6 +733,26 @@
     border-radius: 2px;
     transition: transform 0.25s var(--ease-out), opacity 0.2s var(--ease-out);
     transform-origin: center;
+  }
+
+  .nav-toggle--redesign {
+    justify-self: end;
+    border-radius: 2px;
+    border-color: rgb(248 243 236 / 0.36);
+  }
+
+  .nav-toggle--redesign span {
+    background: #fbf7f0;
+    height: 1.5px;
+    border-radius: 0;
+  }
+
+  .site-header--light-surface .nav-toggle--redesign {
+    border-color: rgb(25 20 18 / 0.28);
+  }
+
+  .site-header--light-surface .nav-toggle--redesign span {
+    background: #191412;
   }
 
   .nav-toggle--open span:nth-child(1) {
@@ -309,18 +795,80 @@
   }
 
   .mobile-nav__link {
-    padding: 1rem 0.2rem;
+    padding: 0.95rem 0.2rem;
     color: var(--text);
     text-decoration: none;
     font-family: var(--font-mono);
     font-size: 0.92rem;
     text-transform: uppercase;
     letter-spacing: 0.16em;
+    border: 0;
     border-bottom: 1px solid var(--line);
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    width: 100%;
   }
 
   .mobile-nav__link--active {
     color: var(--green);
+  }
+
+  .mobile-theme__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .mobile-theme__left {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .mobile-theme__current {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    opacity: 0.62;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .mobile-theme__list {
+    display: grid;
+    gap: 0.35rem;
+    padding: 0.65rem 0 0.9rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .mobile-theme__option {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    width: 100%;
+    padding: 0.68rem 0.75rem;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    color: inherit;
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .mobile-theme__option--active {
+    border-color: var(--green);
+    background: var(--green-tint);
+  }
+
+  .mobile-theme__note {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.65;
   }
 
   .mobile-nav__cta {
@@ -336,156 +884,13 @@
     letter-spacing: 0.04em;
   }
 
-  /* ── Sunset homepage header variant ── */
-  .site-header--sunset {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    background: linear-gradient(
-      to bottom,
-      rgb(22 14 14 / 0.56) 0%,
-      rgb(22 14 14 / 0.26) 100%
-    );
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-bottom: 1px solid rgb(245 240 232 / 0.18);
-    transition: background 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
-  }
-
-  .site-header--sunset.site-header--scrolled {
-    background: rgb(14 10 12 / 0.86);
-    border-bottom-color: rgb(245 240 232 / 0.14);
-  }
-
-  .site-header--sunset .site-header__inner {
-    max-width: 1440px;
-    padding: 1.05rem clamp(1.25rem, 4.5vw, 4.5rem);
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 1.5rem;
-  }
-
-  .sunset-brand {
-    justify-self: start;
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    text-decoration: none;
-    line-height: 1.15;
-    gap: 0.14rem;
-  }
-
-  .sunset-brand__name {
-    font-family: var(--font-display);
-    font-size: 1.05rem;
-    font-weight: 300;
-    letter-spacing: 0.12em;
-    color: rgb(248 243 236 / 0.92);
-    white-space: nowrap;
-  }
-
-  .sunset-brand__name strong {
-    font-weight: 600;
+  .mobile-nav--redesign {
+    background: rgb(16 12 16 / 0.97);
+    border-bottom: 1px solid rgb(248 243 236 / 0.18);
     color: #fbf7f0;
   }
 
-  .sunset-brand__loc {
-    font-family: var(--font-display);
-    font-size: 0.62rem;
-    font-weight: 400;
-    letter-spacing: 0.32em;
-    color: rgb(248 243 236 / 0.62);
-    padding-left: 0.32em;
-  }
-
-  .site-nav--sunset {
-    justify-self: center;
-    gap: 0.95rem;
-  }
-
-  .site-nav--sunset .site-nav__dot {
-    color: rgb(248 243 236 / 0.42);
-    font-size: 0.85rem;
-    user-select: none;
-  }
-
-  .site-nav--sunset .site-nav__link {
-    font-family: var(--font-display);
-    font-size: 0.86rem;
-    font-weight: 400;
-    text-transform: none;
-    letter-spacing: 0.01em;
-    color: rgb(248 243 236 / 0.84);
-    padding: 0.25rem 0;
-  }
-
-  .site-nav--sunset .site-nav__link::after {
-    background: rgb(248 243 236 / 0.82);
-  }
-
-  .site-nav--sunset .site-nav__link:hover,
-  .site-nav--sunset .site-nav__link--active {
-    color: #fffaf3;
-  }
-
-  .sunset-cta {
-    justify-self: end;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.62rem 1.35rem;
-    border-radius: 1px;
-    border: 1px solid rgb(248 243 236 / 0.48);
-    background: rgb(22 15 16 / 0.28);
-    color: #fbf7f0;
-    text-decoration: none;
-    font-family: var(--font-display);
-    font-size: 0.84rem;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    white-space: nowrap;
-    transition: background var(--dur-micro) var(--ease-out),
-      border-color var(--dur-micro) var(--ease-out),
-      box-shadow var(--dur-micro) var(--ease-out);
-  }
-
-  .sunset-cta:hover {
-    background: rgb(248 243 236 / 0.14);
-    border-color: rgb(248 243 236 / 0.85);
-    box-shadow: 0 0 18px rgb(244 148 188 / 0.18);
-  }
-
-  .sunset-cta:focus-visible,
-  .site-header--sunset a:focus-visible,
-  .nav-toggle--sunset:focus-visible {
-    outline: 1.5px solid rgb(120 226 218 / 0.9);
-    outline-offset: 3px;
-  }
-
-  .nav-toggle--sunset {
-    justify-self: end;
-    border-radius: 2px;
-    border-color: rgb(248 243 236 / 0.36);
-  }
-
-  .nav-toggle--sunset:hover {
-    border-color: rgb(248 243 236 / 0.75);
-  }
-
-  .nav-toggle--sunset span {
-    background: #fbf7f0;
-    height: 1.5px;
-    border-radius: 0;
-  }
-
-  .mobile-nav--sunset {
-    background: rgb(16 11 13 / 0.96);
-    border-bottom: 1px solid rgb(248 243 236 / 0.2);
-  }
-
-  .mobile-nav--sunset .mobile-nav__link {
+  .mobile-nav--redesign .mobile-nav__link {
     font-family: var(--font-display);
     text-transform: none;
     letter-spacing: 0.02em;
@@ -494,7 +899,11 @@
     border-bottom-color: rgb(248 243 236 / 0.12);
   }
 
-  .mobile-nav__cta--sunset {
+  .mobile-nav--redesign .mobile-theme__option {
+    border-color: rgb(248 243 236 / 0.16);
+  }
+
+  .mobile-nav__cta--redesign {
     border-radius: 2px;
     background: rgb(248 243 236 / 0.1);
     border: 1px solid rgb(248 243 236 / 0.5);
@@ -503,30 +912,51 @@
     font-weight: 500;
   }
 
-  /* ── Breakpoint: swap inline nav for hamburger ── */
-  @media (max-width: 960px) {
-    .site-header--sunset .site-header__inner {
+  .mobile-nav--light {
+    background: #fbf8f3;
+    border-bottom-color: rgb(25 20 18 / 0.16);
+    color: #191412;
+  }
+
+  .mobile-nav--light .mobile-nav__link {
+    color: #191412;
+    border-bottom-color: rgb(25 20 18 / 0.12);
+  }
+
+  .mobile-nav--light .mobile-theme__option {
+    border-color: rgb(25 20 18 / 0.16);
+  }
+
+  .mobile-nav--light .mobile-nav__cta--redesign {
+    background: #1c1614;
+    border-color: #1c1614;
+    color: #fbf8f3;
+  }
+
+  /* ── Breakpoints ── */
+  @media (max-width: 1020px) {
+    .site-header--redesign .site-header__inner {
       grid-template-columns: 1fr auto;
       padding-top: 0.8rem;
       padding-bottom: 0.8rem;
       gap: 0.75rem;
     }
 
-    .site-nav--sunset,
+    .site-nav--redesign,
     .sunset-cta {
       display: none;
     }
 
-    .nav-toggle--sunset {
+    .nav-toggle--redesign {
       display: inline-flex;
     }
 
-    .mobile-nav--sunset {
+    .mobile-nav--redesign {
       display: flex;
     }
   }
 
-  @media (max-width: 820px) {
+  @media (max-width: 880px) {
     .site-header__inner {
       padding-top: 0.8rem;
       padding-bottom: 0.8rem;

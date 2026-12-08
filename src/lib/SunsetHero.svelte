@@ -1,9 +1,12 @@
 <script>
   /**
-   * Sunset glass hero matching the approved golden-hour artwork.
+   * Sunset glass hero matching the approved golden-hour artwork (light)
+   * and a midnight architectural glass treatment (dark).
    * Three freestanding frosted glass panels act as subtle interactive surfaces
    * that reveal translucent interfaces on hover, keyboard focus, or tap.
    */
+
+  let { variant = "light" } = $props();
 
   let hoveredPanel = $state(null);
   let focusedPanel = $state(null);
@@ -60,6 +63,7 @@
 
 <section
   class="sunset-hero"
+  class:sunset-hero--dark={variant === "dark"}
   id="hero"
   aria-labelledby="hero-title"
 >
@@ -251,6 +255,47 @@
     object-fit: cover;
     user-select: none;
     pointer-events: none;
+    transition: filter 0.45s var(--ease-out);
+  }
+
+  /* Midnight architectural glass grading for Dark theme */
+  .sunset-hero--dark {
+    background: #090b0f;
+  }
+
+  .sunset-hero--dark .sunset-bg {
+    filter: brightness(0.56) contrast(1.16) saturate(0.62) hue-rotate(-14deg);
+  }
+
+  .sunset-hero--dark .sunset-scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(
+        95deg,
+        rgb(6 9 14 / 0.72) 0%,
+        rgb(8 13 22 / 0.34) 38%,
+        rgb(12 20 34 / 0.18) 68%,
+        rgb(8 14 24 / 0.32) 100%
+      ),
+      radial-gradient(
+        ellipse 46% 52% at 66% 52%,
+        rgb(124 228 220 / 0.1) 0%,
+        transparent 72%
+      );
+  }
+
+  .sunset-hero--dark .sunset-btn {
+    background: rgb(14 18 26 / 0.52);
+    border-color: rgb(228 238 248 / 0.44);
+  }
+
+  .sunset-hero--dark .sunset-btn:hover {
+    background: rgb(124 228 220 / 0.16);
+    border-color: rgb(124 228 220 / 0.88);
+    box-shadow: 0 0 24px rgb(124 228 220 / 0.22);
   }
 
   /* ── Interactive frosted glass panels ── */

@@ -537,11 +537,15 @@
 
 <style>
   .agents {
-    /* two-employee accent pair, inside the locked triad: green + mint */
+    /* two-employee accent pair */
     --acquisition: var(--green);
-    --operations: var(--mint);
+    --operations: var(--accent-cyan);
     padding-bottom: 0;
     overflow: hidden;
+  }
+
+  :global([data-theme="original"]) .agents {
+    --operations: var(--mint);
   }
 
   h1 {
@@ -586,7 +590,7 @@
   .ahero__glow {
     position: absolute;
     inset: 0;
-    background: radial-gradient(ellipse at 50% 0%, rgb(0 255 65 / 0.08), transparent 55%);
+    background: radial-gradient(ellipse at 50% 0%, var(--green-tint), transparent 55%);
     z-index: 0;
   }
 
@@ -676,7 +680,7 @@
     left: 12.5%;
     right: 12.5%;
     height: 1px;
-    background: linear-gradient(90deg, rgb(0 255 65 / 0.12), rgb(0 255 65 / 0.45), rgb(0 255 65 / 0.12));
+    background: linear-gradient(90deg, var(--green-tint), var(--green-soft), var(--green-tint));
   }
 
   .timeline__step {
@@ -782,20 +786,20 @@
     gap: var(--sp-4);
     align-items: center;
     padding: var(--sp-4);
-    border-radius: 24px;
+    border-radius: var(--card-radius);
     border: 1px solid var(--line);
-    background: rgb(0 0 0 / 0.5);
+    background: var(--surface-glass);
     margin-bottom: var(--sp-4);
   }
 
   .agent--acquisition {
     --accent-color: var(--acquisition);
-    --accent-soft: rgb(0 255 65 / 0.1);
+    --accent-soft: var(--green-tint);
   }
 
   .agent--operations {
     --accent-color: var(--operations);
-    --accent-soft: rgb(224 255 224 / 0.1);
+    --accent-soft: var(--green-tint);
   }
 
   .agent__visual {
@@ -1135,7 +1139,7 @@
   .final__glow {
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at bottom, rgb(0 255 65 / 0.1), transparent 60%);
+    background: radial-gradient(circle at bottom, var(--green-tint), transparent 60%);
     z-index: 0;
   }
 

@@ -79,7 +79,7 @@
     font-size: var(--text-display);
     font-weight: 500;
     max-width: 16ch;
-    color: #f6f1ea;
+    color: var(--text-hi);
   }
 
   .re-hero__lead {
@@ -87,7 +87,7 @@
     max-width: 52ch;
     font-size: var(--text-lg);
     line-height: 1.65;
-    color: rgb(246 241 234 / 0.78);
+    color: var(--text);
   }
 
   .re-hero__actions {
@@ -101,28 +101,30 @@
     align-items: center;
     justify-content: center;
     padding: 0.9rem 1.8rem;
-    border: 1px solid rgb(246 241 234 / 0.45);
-    border-radius: 2px;
-    background: rgb(255 255 255 / 0.06);
-    color: #f6f1ea;
+    border: 1px solid var(--btn-solid-bg);
+    border-radius: var(--btn-radius);
+    background: var(--btn-solid-bg);
+    color: var(--btn-solid-color);
     text-decoration: none;
     font-family: var(--font-display);
     font-size: 0.95rem;
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: 0.02em;
     transition: background var(--dur-micro) var(--ease-out),
-      border-color var(--dur-micro) var(--ease-out);
+      border-color var(--dur-micro) var(--ease-out),
+      color var(--dur-micro) var(--ease-out);
   }
 
   .re-cta:hover {
-    background: rgb(255 255 255 / 0.14);
-    border-color: rgb(246 241 234 / 0.85);
+    background: var(--btn-solid-hover-bg);
+    border-color: var(--btn-solid-hover-bg);
+    color: var(--btn-solid-hover-color);
   }
 
   .re-hero__note {
     margin: 0;
     font-size: var(--text-sm);
-    color: rgb(246 241 234 / 0.58);
+    color: var(--text-dim);
   }
 
   .re-grid-band {
@@ -141,11 +143,15 @@
   .re-card {
     padding: 2rem;
     border: 1px solid var(--line);
-    border-radius: 2px;
-    background: rgb(255 255 255 / 0.02);
+    border-radius: var(--card-radius);
+    background: var(--surface-card);
     display: grid;
     gap: 0.85rem;
     align-content: start;
+  }
+
+  :global([data-theme="original"]) .re-card {
+    background: rgb(255 255 255 / 0.02);
   }
 
   .re-card__tag {
@@ -159,7 +165,7 @@
   .re-card h2 {
     font-size: var(--text-xl);
     font-weight: 500;
-    color: #f6f1ea;
+    color: var(--text-hi);
   }
 
   .re-card p {

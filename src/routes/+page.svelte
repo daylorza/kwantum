@@ -1,13 +1,18 @@
 <script>
   import Seo from "$lib/Seo.svelte";
   import SunsetHero from "$lib/SunsetHero.svelte";
+  import OriginalHero from "$lib/OriginalHero.svelte";
   import MobileActionBar from "$lib/MobileActionBar.svelte";
   import { reveal, revealChildren, rollNumber } from "$lib/motion.js";
+  import { themeState } from "$lib/theme.svelte.js";
   import {
     organizationSchema,
     websiteSchema,
     professionalServiceSchema,
   } from "$lib/seo/schema.js";
+
+  const calendly = "https://calendly.com/kwantumconsulting/30min";
+  let theme = $derived(themeState.current);
 
   const industries = [
     "Real Estate & Brokerages",
@@ -80,8 +85,12 @@
 </svelte:head>
 
 <main class="page">
-  <!-- ══ 1 · HERO — sunset glass ══ -->
-  <SunsetHero />
+  <!-- ══ 1 · HERO — adapts to Light (Sunset), Dark (Midnight Glass), or Original ══ -->
+  {#if theme === "original"}
+    <OriginalHero />
+  {:else}
+    <SunsetHero variant={theme} />
+  {/if}
 
   <!-- ══ 2 · PROOF — tone: paper ══ -->
   <section class="proof" aria-labelledby="proof-title">
@@ -250,7 +259,10 @@
   </section>
 </main>
 
-<MobileActionBar href="/audit" label="Book My AI Audit" />
+<MobileActionBar
+  href={theme === "original" ? calendly : "/audit"}
+  label={theme === "original" ? "Book a Strategy Call" : "Book My AI Audit"}
+/>
 
 <style>
   .page {
@@ -258,7 +270,7 @@
   }
 
   .hero__tick-sep {
-    color: rgb(0 255 65 / 0.55);
+    color: var(--green-soft);
   }
 
   /* ═══ PROOF (paper) ═══ */
@@ -287,13 +299,12 @@
   }
 
   .proof__eyebrow {
-    /* green on white fails contrast — ink eyebrow with a green tick instead */
     color: var(--ink-dim);
   }
 
   .proof__eyebrow::before {
     content: "▸ ";
-    color: #00a32b;
+    color: var(--green-on-paper);
   }
 
   .proof__lead {
@@ -309,7 +320,7 @@
     margin-top: 0.8rem;
     color: var(--ink);
     font-weight: 600;
-    text-decoration-color: #00a32b;
+    text-decoration-color: var(--green-on-paper);
     text-underline-offset: 3px;
   }
 
@@ -331,14 +342,14 @@
 
   .proof__facts li::before {
     content: "✓ ";
-    color: #00a32b;
+    color: var(--green-on-paper);
   }
 
-  /* the report artifact — white card, grades on black chips */
+  /* the report artifact — card surface adapts per theme */
   .report {
-    background: #ffffff;
+    background: var(--surface-card);
     border: 1px solid var(--line-ink);
-    border-radius: 14px;
+    border-radius: var(--card-radius);
     box-shadow: 0 24px 60px -30px rgb(11 19 13 / 0.25);
     overflow: hidden;
   }
@@ -348,19 +359,19 @@
     justify-content: space-between;
     align-items: center;
     padding: 0.9rem 1.4rem;
-    background: var(--black);
-    color: var(--mint);
+    background: var(--chip-bg);
+    color: var(--chip-text);
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     letter-spacing: 0.2em;
   }
 
   .report__tag {
-    color: rgb(224 255 224 / 0.55);
+    color: var(--chip-muted);
     font-size: 0.62rem;
-    border: 1px solid rgb(224 255 224 / 0.3);
+    border: 1px solid var(--chip-border);
     padding: 0.15rem 0.5rem;
-    border-radius: 3px;
+    border-radius: 2px;
   }
 
   .report__rows {
@@ -375,7 +386,7 @@
     justify-content: space-between;
     gap: 1rem;
     padding: 0.85rem 0;
-    border-bottom: 1px solid rgb(11 19 13 / 0.08);
+    border-bottom: 1px solid var(--line-ink);
     font-size: var(--text-sm);
     font-weight: 600;
   }
@@ -396,21 +407,20 @@
     min-width: 2rem;
     height: 2rem;
     padding: 0 0.4rem;
-    border-radius: 6px;
+    border-radius: 3px;
     font-family: var(--font-mono);
     font-size: 0.85rem;
   }
 
-  .grade--f { background: #fdecea; color: #b3261e; }
-  .grade--d { background: #fdf3e0; color: #9a6a00; }
-  .grade--c { background: #fbf7dc; color: #7d7000; }
+  .grade--f { background: var(--grade-f-bg); color: var(--grade-f-color); }
+  .grade--d { background: var(--grade-d-bg); color: var(--grade-d-color); }
+  .grade--c { background: var(--grade-c-bg); color: var(--grade-c-color); }
 
-  /* green metric on a black chip — never green on white */
-  .grade--a { background: var(--black); color: var(--green); }
+  .grade--a { background: var(--chip-bg); color: var(--chip-accent); }
 
   .grade__arrow {
     width: 22px;
-    color: rgb(11 19 13 / 0.35);
+    color: var(--ink-faint);
   }
 
   .report__strip {
@@ -419,9 +429,9 @@
     justify-content: space-between;
     margin: 0.6rem 1.4rem 0;
     padding: 1rem 1.2rem;
-    border-radius: 10px;
-    background: var(--black);
-    color: var(--mint);
+    border-radius: var(--card-radius);
+    background: var(--chip-bg);
+    color: var(--chip-text);
   }
 
   .report__strip-label {
@@ -429,18 +439,18 @@
     font-size: var(--text-xs);
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: rgb(224 255 224 / 0.6);
+    color: var(--chip-muted);
   }
 
   .report__strip-value {
     font-family: var(--font-display);
     font-size: var(--text-xl);
     font-weight: 600;
-    color: var(--mint);
+    color: var(--chip-text);
   }
 
   .report__strip-value b {
-    color: var(--green);
+    color: var(--chip-accent);
     font-size: 1.25em;
   }
 
@@ -451,7 +461,7 @@
     color: var(--ink-faint);
   }
 
-  /* ═══ SERVICES (dark) ═══ */
+  /* ═══ SERVICES ═══ */
   .services {
     background: var(--tone-panel);
     border-block: 1px solid var(--line);
@@ -483,7 +493,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     background: var(--line);
     border: 1px solid var(--line);
-    border-radius: 16px;
+    border-radius: var(--card-radius);
     overflow: hidden;
   }
 
@@ -496,7 +506,6 @@
     align-content: start;
   }
 
-  /* row-hover rule drawing over the static hairline */
   .services__grid article::after {
     content: "";
     position: absolute;
@@ -516,7 +525,7 @@
 
   .services__no {
     font-family: var(--font-mono);
-    color: rgb(0 255 65 / 0.7);
+    color: var(--green-soft);
     letter-spacing: 0.2em;
     font-size: var(--text-sm);
   }
@@ -664,9 +673,9 @@
     display: inline-grid;
     place-items: center;
     padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    background: var(--black);
-    color: var(--green);
+    border-radius: var(--btn-radius);
+    background: var(--chip-bg);
+    color: var(--chip-accent);
     font-family: var(--font-mono);
     font-size: var(--text-sm);
   }
@@ -686,15 +695,13 @@
   .process__more a {
     color: var(--ink);
     font-weight: 600;
-    text-decoration-color: #00a32b;
+    text-decoration-color: var(--green-on-paper);
     text-underline-offset: 3px;
   }
 
   /* ═══ AI AUDIT (void) ═══ */
   .audit {
-    background:
-      radial-gradient(ellipse 60% 80% at 85% 50%, rgb(0 255 65 / 0.09), transparent 70%),
-      var(--tone-void);
+    background: var(--audit-glow), var(--tone-void);
   }
 
   .audit__inner {
@@ -731,8 +738,8 @@
     gap: 0.6rem;
     text-align: center;
     padding: var(--sp-4) var(--sp-4);
-    border-radius: 16px;
-    background: var(--black);
+    border-radius: var(--card-radius);
+    background: var(--chip-bg);
     border: 1px solid var(--line-green);
   }
 
@@ -741,24 +748,24 @@
     font-size: var(--text-xs);
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--text-dim);
+    color: var(--chip-muted);
   }
 
   .audit__stat-value {
     font-family: var(--font-display);
     font-size: var(--text-2xl);
     font-weight: 600;
-    color: var(--text-hi);
+    color: var(--chip-text);
   }
 
   .audit__stat-value b {
-    color: var(--green);
+    color: var(--chip-accent);
     font-size: 1.3em;
   }
 
   .audit__stat-note {
     font-size: 0.72rem;
-    color: var(--text-faint);
+    color: var(--chip-muted);
     max-width: 24ch;
     margin: 0 auto;
     line-height: 1.45;
