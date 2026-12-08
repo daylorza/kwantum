@@ -58,8 +58,8 @@
         class="re-hero__img"
         src="/assets/images/hero-real-estate-villa.jpg"
         alt=""
-        width="1024"
-        height="768"
+        width="2720"
+        height="1530"
         fetchpriority="high"
         decoding="async"
       />
@@ -205,7 +205,7 @@
     overflow: hidden;
     display: flex;
     align-items: center;
-    background: #141824;
+    background: #1b1315;
     isolation: isolate;
   }
 
@@ -220,31 +220,31 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 64% 58%;
+    object-position: 58% 50%;
     user-select: none;
     pointer-events: none;
     transition: filter 0.45s var(--ease-out);
   }
 
-  /* Subtle left atmospheric scrim keeps white editorial type crisp over twilight sky
-     while preserving the glowing architectural glass villa on the right. */
+  /* Subtle warm left atmospheric scrim keeps white editorial type crisp over golden sunset
+     while preserving the glowing cantilevered glass villa on the right. */
   .re-hero__scrim {
     position: absolute;
     inset: 0;
     background:
       linear-gradient(
         102deg,
-        rgb(16 18 30 / 0.68) 0%,
-        rgb(20 22 36 / 0.44) 38%,
-        rgb(20 22 36 / 0.14) 64%,
-        rgb(16 14 24 / 0.12) 100%
+        rgb(24 15 19 / 0.64) 0%,
+        rgb(28 17 21 / 0.42) 38%,
+        rgb(24 15 18 / 0.12) 64%,
+        rgb(18 12 16 / 0.08) 100%
       ),
       linear-gradient(
         to bottom,
-        rgb(14 16 26 / 0.36) 0%,
+        rgb(20 13 17 / 0.34) 0%,
         transparent 24%,
         transparent 80%,
-        rgb(16 14 24 / 0.45) 100%
+        rgb(22 14 17 / 0.38) 100%
       );
   }
 
