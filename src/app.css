@@ -88,11 +88,11 @@
   /* surfaces, chips & geometry */
   --surface-card: rgb(255 255 255 / 0.72);
   --surface-glass: rgb(255 251 247 / 0.72);
-  --chip-bg: #171112;
-  --chip-text: #fffaf6;
-  --chip-accent: #38e8de;
-  --chip-muted: rgb(255 250 246 / 0.68);
-  --chip-border: rgb(255 212 178 / 0.28);
+  --chip-bg: linear-gradient(135deg, rgb(14 176 168 / 0.14) 0%, rgb(56 232 222 / 0.24) 100%);
+  --chip-text: #151010;
+  --chip-accent: #057871;
+  --chip-muted: rgb(21 16 16 / 0.62);
+  --chip-border: rgb(11 158 150 / 0.34);
 
   --btn-radius: 2px;
   --card-radius: 3px;
@@ -539,7 +539,32 @@ img, video { max-width: 100%; height: auto; }
 :root[data-theme="light"] .report__strip-value b,
 :root[data-theme="light"] .savings__num,
 :root[data-theme="light"] .result__num {
-  color: var(--accent-cyan-hi) !important;
+  color: #078c84 !important;
+}
+
+/* Light-glass scorecard variant on /audit (removes dark black chips/bars without editing /audit/+page.svelte) */
+:root[data-theme="light"] .report .after,
+:root[data-theme="light"] .report .grade--a {
+  background: linear-gradient(135deg, rgb(14 176 168 / 0.14) 0%, rgb(56 232 222 / 0.24) 100%) !important;
+  color: #056f69 !important;
+  border: 1px solid rgb(11 158 150 / 0.38) !important;
+}
+
+:root[data-theme="light"] .report .result,
+:root[data-theme="light"] .report .savings {
+  background: linear-gradient(112deg, rgb(255 246 238 / 0.92) 0%, rgb(255 234 226 / 0.8) 48%, rgb(220 250 248 / 0.9) 100%) !important;
+  color: #151010 !important;
+  border: 1px solid rgb(224 148 114 / 0.36) !important;
+}
+
+:root[data-theme="light"] .report .result__label,
+:root[data-theme="light"] .report .savings__label {
+  color: rgb(21 16 16 / 0.66) !important;
+}
+
+:root[data-theme="light"] .report .result__unit,
+:root[data-theme="light"] .report .savings__unit {
+  color: #151010 !important;
 }
 
 /* ── Audit page dark-mode card support (without editing src/routes/audit/+page.svelte) ── */

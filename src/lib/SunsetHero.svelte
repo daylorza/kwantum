@@ -1,65 +1,60 @@
 <script>
+  import RevolvingGlassScene from "$lib/RevolvingGlassScene.svelte";
+
   /**
    * Sunset glass hero matching the approved golden-hour artwork (light)
    * and a midnight architectural glass treatment (dark).
-   * Three freestanding frosted glass panels act as subtle interactive surfaces
-   * that reveal translucent interfaces on hover, keyboard focus, or tap.
+   * The shorter left glass sliver behind the concrete wall is static (no hover).
+   * The freestanding right-side glass sculpture is a real Three.js 3D revolving
+   * frosted glass door with 3 live 3D WebGL animations (AI Employees, Custom Software, AI Audits).
    */
 
   let { variant = "light" } = $props();
 
-  let hoveredPanel = $state(null);
-  let focusedPanel = $state(null);
-  let tappedPanel = $state(null);
+  const WINGS = [
+    {
+      id: "ai-employees",
+      no: "01",
+      title: "AI Employees",
+      line: "Answers leads, books showings & follows up 24/7.",
+      href: "/ai-agents",
+      cta: "Explore AI Employees",
+      accent: "fuchsia",
+    },
+    {
+      id: "custom-software",
+      no: "02",
+      title: "Custom Software",
+      line: "SaaS, web & mobile apps built to your spec.",
+      href: "/apps",
+      cta: "Explore SaaS & Apps",
+      accent: "turquoise",
+    },
+    {
+      id: "ai-audits",
+      no: "03",
+      title: "AI Audits",
+      line: "5+ hours found or you don't pay.",
+      href: "/audit",
+      cta: "About the AI Audit",
+      accent: "gold",
+    },
+  ];
 
-  let activePanel = $derived(hoveredPanel ?? focusedPanel ?? tappedPanel);
+  let activeIndex = $state(0);
+  let controlsHovered = $state(false);
+  let sceneRef = $state(null);
 
-  function handlePointerEnter(id, e) {
-    if (e.pointerType === "mouse") {
-      hoveredPanel = id;
-    }
-  }
-
-  function handlePointerLeave(id, e) {
-    if (e.pointerType === "mouse" && hoveredPanel === id) {
-      hoveredPanel = null;
-    }
-  }
-
-  function handleFocus(id) {
-    focusedPanel = id;
-  }
-
-  function handleBlur(id) {
-    if (focusedPanel === id) {
-      focusedPanel = null;
-    }
-  }
-
-  function handleClick(id, e) {
-    e.stopPropagation();
-    tappedPanel = tappedPanel === id ? null : id;
-  }
-
-  function handleWindowClick(e) {
-    if (tappedPanel && !(e.target instanceof Element && e.target.closest(".glass-panel"))) {
-      tappedPanel = null;
-    }
-  }
+  let activeWing = $derived(WINGS[activeIndex] ?? WINGS[0]);
 
   function handleKeydown(e) {
-    if (e.key === "Escape") {
-      tappedPanel = null;
-      hoveredPanel = null;
-      focusedPanel = null;
-      if (document.activeElement instanceof HTMLElement) {
-        document.activeElement.blur();
-      }
+    if (e.key === "ArrowRight") {
+      sceneRef?.stepBy(1);
+    } else if (e.key === "ArrowLeft") {
+      sceneRef?.stepBy(-1);
     }
   }
 </script>
-
-<svelte:window onkeydown={handleKeydown} onclick={handleWindowClick} />
 
 <section
   class="sunset-hero"
@@ -67,135 +62,26 @@
   id="hero"
   aria-labelledby="hero-title"
 >
-  <!-- Aspect-locked 16:9 stage so the background photo and panel hit areas
-       share one exact coordinate space at every viewport size. -->
+  <!-- Aspect-locked 16:9 stage: room plate + Three.js 3D revolving glass door share
+       one exact perspective coordinate space at every viewport size. -->
   <div class="sunset-scene">
     <div class="sunset-stage">
       <img
         class="sunset-bg"
-        src="/assets/images/hero-sunset-glass-clean.jpg"
+        src="/assets/images/hero-sunset-room-empty.jpg"
         alt=""
-        width="2720"
-        height="1530"
+        width="1344"
+        height="756"
         fetchpriority="high"
         decoding="async"
       />
 
-      <!-- ── Panel 1: Left shorter panel (partly behind concrete wall) ── -->
-      <button
-        type="button"
-        class="glass-panel glass-panel--left"
-        class:is-active={activePanel === "left"}
-        aria-label="Show AI Employee reply"
-        aria-expanded={activePanel === "left"}
-        onpointerenter={(e) => handlePointerEnter("left", e)}
-        onpointerleave={(e) => handlePointerLeave("left", e)}
-        onfocus={() => handleFocus("left")}
-        onblur={() => handleBlur("left")}
-        onclick={(e) => handleClick("left", e)}
-      >
-        <span class="glass-panel__sheen" aria-hidden="true"></span>
-        <svg
-          class="glass-panel__outline"
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <polygon points="0,0 100,4 100,95 0,100" />
-        </svg>
-
-        <span class="glass-ui glass-ui--left" aria-hidden={activePanel !== "left"}>
-          <span class="glass-ui__head">
-            <span class="glass-ui__dot glass-ui__dot--fuchsia"></span>
-            <span class="glass-ui__label">AI Employee</span>
-          </span>
-          <span class="glass-ui__line glass-ui__line--muted">New lead · 11:47 PM</span>
-          <span class="glass-ui__rule"></span>
-          <span class="glass-ui__reply">
-            Thanks for reaching out. I can book a showing.
-          </span>
-          <span class="glass-ui__foot">
-            <span class="glass-ui__status">Replied</span>
-            <span class="glass-ui__tag">Illustrative</span>
-          </span>
-        </span>
-      </button>
-
-      <!-- ── Panel 2: Tall center panel with warm light streak ── -->
-      <button
-        type="button"
-        class="glass-panel glass-panel--center"
-        class:is-active={activePanel === "center"}
-        aria-label="Show booked showing confirmation"
-        aria-expanded={activePanel === "center"}
-        onpointerenter={(e) => handlePointerEnter("center", e)}
-        onpointerleave={(e) => handlePointerLeave("center", e)}
-        onfocus={() => handleFocus("center")}
-        onblur={() => handleBlur("center")}
-        onclick={(e) => handleClick("center", e)}
-      >
-        <span class="glass-panel__sheen" aria-hidden="true"></span>
-        <svg
-          class="glass-panel__outline"
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <polygon points="0,0 100,10.5 100,89.5 0,100" />
-        </svg>
-
-        <span class="glass-ui glass-ui--center" aria-hidden={activePanel !== "center"}>
-          <span class="glass-ui__head">
-            <span class="glass-ui__dot glass-ui__dot--turquoise"></span>
-            <span class="glass-ui__label">Showing</span>
-          </span>
-          <span class="glass-ui__primary">Tomorrow · 4:30 PM</span>
-          <span class="glass-ui__confirmed">Confirmed</span>
-          <span class="glass-ui__lit-rule" aria-hidden="true"></span>
-          <span class="glass-ui__foot">
-            <span class="glass-ui__tag">Illustrative</span>
-          </span>
-        </span>
-      </button>
-
-      <!-- ── Panel 3: Right frosted glass panel ── -->
-      <button
-        type="button"
-        class="glass-panel glass-panel--right"
-        class:is-active={activePanel === "right"}
-        aria-label="Show follow-up activity"
-        aria-expanded={activePanel === "right"}
-        onpointerenter={(e) => handlePointerEnter("right", e)}
-        onpointerleave={(e) => handlePointerLeave("right", e)}
-        onfocus={() => handleFocus("right")}
-        onblur={() => handleBlur("right")}
-        onclick={(e) => handleClick("right", e)}
-      >
-        <span class="glass-panel__sheen" aria-hidden="true"></span>
-        <svg
-          class="glass-panel__outline"
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <polygon points="0,3.8 100,0 100,100 0,94.8" />
-        </svg>
-
-        <span class="glass-ui glass-ui--right" aria-hidden={activePanel !== "right"}>
-          <span class="glass-ui__head">
-            <span class="glass-ui__dot glass-ui__dot--fuchsia"></span>
-            <span class="glass-ui__label">Follow-up</span>
-          </span>
-          <span class="glass-ui__rows">
-            <span class="glass-ui__row">Past lead</span>
-            <span class="glass-ui__row">Checked in</span>
-            <span class="glass-ui__row">Still warm</span>
-          </span>
-          <span class="glass-ui__foot">
-            <span class="glass-ui__tag">Illustrative</span>
-          </span>
-        </span>
-      </button>
+      <RevolvingGlassScene
+        bind:this={sceneRef}
+        bind:activeIndex
+        {variant}
+        paused={controlsHovered}
+      />
     </div>
   </div>
 
@@ -216,6 +102,62 @@
       </div>
     </div>
   </div>
+
+  <!-- Viewport-anchored etched glass HUD & revolving door controls (bottom-right on desktop, bottom-center on mobile) -->
+  <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+  <div
+    class="revolver-ui"
+    role="region"
+    aria-label="Revolving glass showcase controls"
+    onkeydown={handleKeydown}
+    onmouseenter={() => (controlsHovered = true)}
+    onmouseleave={() => (controlsHovered = false)}
+  >
+    <div class="wing-hud wing-hud--{activeWing.accent}" aria-live="polite">
+      <div class="wing-hud__top">
+        <span class="wing-hud__dot" aria-hidden="true"></span>
+        <span class="wing-hud__no">{activeWing.no}</span>
+        <span class="wing-hud__title">{activeWing.title}</span>
+        <span class="wing-hud__tag">Illustrative</span>
+      </div>
+      <p class="wing-hud__line">{activeWing.line}</p>
+      <a class="wing-hud__link" href={activeWing.href}>
+        {activeWing.cta} <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="revolver-controls" role="tablist" aria-label="Revolve glass panels">
+      <button
+        type="button"
+        class="revolver-arrow"
+        aria-label="Previous glass panel"
+        onclick={() => sceneRef?.stepBy(-1)}
+      >
+        ‹
+      </button>
+      {#each WINGS as wing, idx}
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeIndex === idx}
+          class="revolver-tab"
+          class:revolver-tab--active={activeIndex === idx}
+          onclick={() => sceneRef?.goToIndex(idx)}
+        >
+          <span class="revolver-tab__no">{wing.no}</span>
+          <span class="revolver-tab__label">{wing.title}</span>
+        </button>
+      {/each}
+      <button
+        type="button"
+        class="revolver-arrow"
+        aria-label="Next glass panel"
+        onclick={() => sceneRef?.stepBy(1)}
+      >
+        ›
+      </button>
+    </div>
+  </div>
 </section>
 
 <style>
@@ -230,7 +172,7 @@
     isolation: isolate;
   }
 
-  /* ── Aspect-locked background & interactive glass stage ── */
+  /* ── Aspect-locked background & 3D revolving glass stage ── */
   .sunset-scene {
     position: absolute;
     inset: 0;
@@ -243,8 +185,8 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    width: max(100cqw, calc(100cqh * 2720 / 1530));
-    height: max(100cqh, calc(100cqw * 1530 / 2720));
+    width: max(100cqw, calc(100cqh * 16 / 9));
+    height: max(100cqh, calc(100cqw * 9 / 16));
     transform: translate(-50%, -50%);
   }
 
@@ -296,316 +238,6 @@
     background: rgb(124 228 220 / 0.16);
     border-color: rgb(124 228 220 / 0.88);
     box-shadow: 0 0 24px rgb(124 228 220 / 0.22);
-  }
-
-  /* ── Interactive frosted glass panels ── */
-  .glass-panel {
-    position: absolute;
-    padding: 0;
-    margin: 0;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
-    text-align: left;
-    color: #fbf6ef;
-    -webkit-tap-highlight-color: transparent;
-    outline: none;
-    z-index: 2;
-  }
-
-  /* Exact coordinates measured against hero-sunset-glass-clean.jpg (2720x1530) */
-  .glass-panel--left {
-    left: 33.6%;
-    top: 36.4%;
-    width: 7.3%;
-    height: 36.2%;
-    z-index: 2;
-  }
-
-  .glass-panel--center {
-    left: 58.8%;
-    top: 15.6%;
-    width: 15.1%;
-    height: 75.2%;
-    z-index: 4;
-  }
-
-  .glass-panel--right {
-    left: 73.9%;
-    top: 26.8%;
-    width: 15.1%;
-    height: 57%;
-    z-index: 3;
-  }
-
-  .glass-panel__sheen {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    background: linear-gradient(
-      145deg,
-      rgb(255 246 238 / 0.14) 0%,
-      rgb(240 126 184 / 0.06) 52%,
-      rgb(108 229 220 / 0.08) 100%
-    );
-    backdrop-filter: blur(4px) brightness(1.07);
-    -webkit-backdrop-filter: blur(4px) brightness(1.07);
-    transition: opacity 0.45s var(--ease-out);
-    pointer-events: none;
-  }
-
-  .glass-panel--left .glass-panel__sheen {
-    clip-path: polygon(0% 0%, 100% 4%, 100% 95%, 0% 100%);
-  }
-
-  .glass-panel--center .glass-panel__sheen {
-    clip-path: polygon(0% 0%, 100% 10.5%, 100% 89.5%, 0% 100%);
-  }
-
-  .glass-panel--right .glass-panel__sheen {
-    clip-path: polygon(0% 3.8%, 100% 0%, 100% 100%, 0% 94.8%);
-  }
-
-  .glass-panel.is-active .glass-panel__sheen {
-    opacity: 1;
-  }
-
-  /* Subtle hairline edge at rest; catches soft fuchsia/turquoise glow on hover/focus */
-  .glass-panel__outline {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-    pointer-events: none;
-  }
-
-  .glass-panel__outline polygon {
-    fill: transparent;
-    stroke: rgb(255 247 238 / 0.14);
-    stroke-width: 1;
-    vector-effect: non-scaling-stroke;
-    transition: stroke 0.45s var(--ease-out), filter 0.45s var(--ease-out);
-  }
-
-  .glass-panel--left.is-active .glass-panel__outline polygon {
-    stroke: rgb(242 150 198 / 0.68);
-    filter: drop-shadow(0 0 8px rgb(242 150 198 / 0.45));
-  }
-
-  .glass-panel--center.is-active .glass-panel__outline polygon {
-    stroke: rgb(138 232 224 / 0.72);
-    filter: drop-shadow(0 0 10px rgb(138 232 224 / 0.42));
-  }
-
-  .glass-panel--right.is-active .glass-panel__outline polygon {
-    stroke: rgb(242 156 196 / 0.65);
-    filter: drop-shadow(0 0 8px rgb(242 156 196 / 0.38));
-  }
-
-  .glass-panel:focus-visible .glass-panel__outline polygon {
-    stroke-width: 1.6;
-  }
-
-  /* ── Translucent interfaces etched onto the glass ── */
-  .glass-ui {
-    position: absolute;
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-    opacity: 0;
-    transform: translateY(5px);
-    transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out);
-    pointer-events: none;
-    color: rgb(252 246 239 / 0.94);
-    text-shadow: 0 1px 10px rgb(18 10 12 / 0.55);
-  }
-
-  .glass-panel.is-active .glass-ui {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* Left panel is narrow; anchor its frosted readout in the lower clear zone
-     so it stays on the glass and never covers the headline, subcopy, or button. */
-  .glass-ui--left {
-    left: 10%;
-    top: 56%;
-    width: clamp(172px, 13.5vw, 208px);
-    padding: 0.72rem 0.8rem;
-    background: linear-gradient(
-      155deg,
-      rgb(22 14 18 / 0.36) 0%,
-      rgb(22 14 18 / 0.22) 100%
-    );
-    border-top: 1px solid rgb(242 150 198 / 0.42);
-    border-bottom: 1px solid rgb(255 247 238 / 0.16);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-  }
-
-  .glass-ui--center {
-    left: 10%;
-    right: 10%;
-    top: 40%;
-    padding: 0.85rem 0.9rem;
-    background: linear-gradient(
-      165deg,
-      rgb(18 13 17 / 0.26) 0%,
-      rgb(18 13 17 / 0.14) 100%
-    );
-    border-top: 1px solid rgb(138 232 224 / 0.36);
-    border-bottom: 1px solid rgb(255 247 238 / 0.16);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-  }
-
-  .glass-ui--right {
-    left: 10%;
-    right: 10%;
-    top: 34%;
-    padding: 0.8rem 0.85rem;
-    background: linear-gradient(
-      165deg,
-      rgb(20 13 18 / 0.28) 0%,
-      rgb(20 13 18 / 0.15) 100%
-    );
-    border-top: 1px solid rgb(242 156 196 / 0.34);
-    border-bottom: 1px solid rgb(255 247 238 / 0.16);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-  }
-
-  .glass-ui__head {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.42rem;
-  }
-
-  .glass-ui__dot {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  .glass-ui__dot--fuchsia {
-    background: #f28ec2;
-    box-shadow: 0 0 8px rgb(242 142 194 / 0.8);
-  }
-
-  .glass-ui__dot--turquoise {
-    background: #7ee4dc;
-    box-shadow: 0 0 8px rgb(126 228 220 / 0.8);
-  }
-
-  .glass-ui__label {
-    font-family: var(--font-mono);
-    font-size: 0.64rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgb(252 246 239 / 0.74);
-  }
-
-  .glass-ui__line--muted {
-    font-family: var(--font-display);
-    font-size: 0.72rem;
-    font-weight: 400;
-    color: rgb(252 246 239 / 0.76);
-    letter-spacing: 0.01em;
-  }
-
-  .glass-ui__rule {
-    display: block;
-    height: 1px;
-    width: 100%;
-    background: rgb(252 246 239 / 0.2);
-  }
-
-  .glass-ui__reply {
-    font-family: var(--font-display);
-    font-size: 0.76rem;
-    font-weight: 300;
-    line-height: 1.4;
-    color: rgb(255 250 245 / 0.94);
-  }
-
-  .glass-ui__primary {
-    font-family: var(--font-display);
-    font-size: 0.92rem;
-    font-weight: 400;
-    letter-spacing: 0.01em;
-    color: #fffaf4;
-    margin-top: 0.15rem;
-  }
-
-  .glass-ui__confirmed {
-    font-family: var(--font-display);
-    font-size: 0.78rem;
-    font-weight: 300;
-    color: rgb(168 240 233 / 0.92);
-    letter-spacing: 0.03em;
-  }
-
-  /* Thin horizontal rule lit softly at one end */
-  .glass-ui__lit-rule {
-    display: block;
-    height: 1px;
-    width: 100%;
-    margin: 0.25rem 0 0.1rem;
-    background: linear-gradient(
-      90deg,
-      rgb(138 232 224 / 0.95) 0%,
-      rgb(255 244 235 / 0.45) 32%,
-      rgb(255 244 235 / 0.08) 100%
-    );
-    box-shadow: -2px 0 10px rgb(138 232 224 / 0.55);
-  }
-
-  .glass-ui__rows {
-    display: flex;
-    flex-direction: column;
-    margin-top: 0.1rem;
-  }
-
-  .glass-ui__row {
-    font-family: var(--font-display);
-    font-size: 0.78rem;
-    font-weight: 300;
-    padding: 0.36rem 0;
-    border-bottom: 1px solid rgb(252 246 239 / 0.16);
-    color: rgb(255 249 243 / 0.9);
-    letter-spacing: 0.01em;
-  }
-
-  .glass-ui__row:last-child {
-    border-bottom: 0;
-    padding-bottom: 0.1rem;
-  }
-
-  .glass-ui__foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    margin-top: 0.15rem;
-  }
-
-  .glass-ui__status {
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: rgb(246 174 210 / 0.9);
-  }
-
-  .glass-ui__tag {
-    font-family: var(--font-mono);
-    font-size: 0.58rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: rgb(255 249 243 / 0.72);
-    text-shadow: 0 1px 6px rgb(16 10 12 / 0.65);
   }
 
   /* ── Hero copy over concrete wall ── */
@@ -705,40 +337,227 @@
     text-shadow: 0 1px 10px rgb(16 10 8 / 0.35);
   }
 
+  /* ── Revolving glass HUD & selector controls ── */
+  .revolver-ui {
+    position: absolute;
+    right: clamp(1.25rem, 4.5vw, 4.5rem);
+    bottom: clamp(1.4rem, 4vh, 2.75rem);
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.65rem;
+    pointer-events: none;
+  }
+
+  .wing-hud {
+    width: min(336px, 28vw);
+    padding: 0.88rem 1.05rem;
+    background: linear-gradient(
+      148deg,
+      rgb(20 14 18 / 0.48) 0%,
+      rgb(20 14 18 / 0.28) 100%
+    );
+    border-top: 1px solid rgb(255 246 238 / 0.36);
+    border-bottom: 1px solid rgb(255 246 238 / 0.18);
+    backdrop-filter: blur(14px) saturate(1.3);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    color: #fff9f2;
+    pointer-events: auto;
+    display: grid;
+    gap: 0.38rem;
+    text-shadow: 0 1px 10px rgb(12 8 10 / 0.55);
+  }
+
+  .wing-hud--fuchsia {
+    border-top-color: rgb(244 114 182 / 0.78);
+  }
+
+  .wing-hud--turquoise {
+    border-top-color: rgb(56 232 222 / 0.82);
+  }
+
+  .wing-hud--gold {
+    border-top-color: rgb(251 191 36 / 0.82);
+  }
+
+  .wing-hud__top {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .wing-hud__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .wing-hud--fuchsia .wing-hud__dot {
+    background: #f472b6;
+    box-shadow: 0 0 9px rgb(244 114 182 / 0.9);
+  }
+
+  .wing-hud--turquoise .wing-hud__dot {
+    background: #38e8de;
+    box-shadow: 0 0 9px rgb(56 232 222 / 0.9);
+  }
+
+  .wing-hud--gold .wing-hud__dot {
+    background: #fbbf24;
+    box-shadow: 0 0 9px rgb(251 191 36 / 0.9);
+  }
+
+  .wing-hud__no {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.16em;
+    color: rgb(255 246 238 / 0.65);
+  }
+
+  .wing-hud__title {
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: #fffaf4;
+  }
+
+  .wing-hud__tag {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgb(255 246 238 / 0.65);
+  }
+
+  .wing-hud__line {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 300;
+    line-height: 1.45;
+    color: rgb(255 246 238 / 0.9);
+  }
+
+  .wing-hud__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    width: fit-content;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #fffaf4;
+    text-decoration: none;
+    border-bottom: 1px solid rgb(255 246 238 / 0.38);
+    padding-bottom: 0.1rem;
+    transition: border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+  }
+
+  .wing-hud__link:hover {
+    color: #38e8de;
+    border-bottom-color: #38e8de;
+  }
+
+  .revolver-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.22rem;
+    padding: 0.28rem;
+    background: rgb(18 12 16 / 0.5);
+    border: 1px solid rgb(255 244 234 / 0.26);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    pointer-events: auto;
+  }
+
+  .revolver-arrow,
+  .revolver-tab {
+    background: transparent;
+    border: 1px solid transparent;
+    color: rgb(255 246 238 / 0.74);
+    font-family: var(--font-display);
+    font-size: 0.74rem;
+    padding: 0.4rem 0.66rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.36rem;
+    border-radius: 1px;
+    white-space: nowrap;
+    transition: background 0.2s var(--ease-out),
+      border-color 0.2s var(--ease-out),
+      color 0.2s var(--ease-out);
+  }
+
+  .revolver-arrow {
+    font-size: 1rem;
+    line-height: 1;
+    padding: 0.3rem 0.54rem;
+  }
+
+  .revolver-arrow:hover,
+  .revolver-tab:hover {
+    color: #fffaf4;
+    background: rgb(255 246 238 / 0.1);
+  }
+
+  .revolver-tab--active {
+    color: #fffaf4;
+    background: rgb(255 246 238 / 0.15);
+    border-color: rgb(255 212 164 / 0.55);
+  }
+
+  .revolver-tab__no {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    opacity: 0.66;
+  }
+
+  .revolver-tab:focus-visible,
+  .revolver-arrow:focus-visible,
+  .wing-hud__link:focus-visible {
+    outline: 1.5px solid #38e8de;
+    outline-offset: 2px;
+  }
+
   /* ── Responsive: tablet & mobile ── */
   @media (max-width: 1100px) {
     .sunset-copy__inner {
       max-width: min(48vw, 440px);
     }
 
-    .glass-ui--left {
-      width: 165px;
-      left: 8%;
+    .wing-hud {
+      width: 280px;
     }
   }
 
   @media (max-width: 760px) {
     .sunset-hero {
       height: 100svh;
-      min-height: 660px;
+      min-height: 700px;
       max-height: none;
     }
 
-    /* Frame the stage on portrait mobile so the glowing center glass panel
-       sits cleanly inside the 375px viewport with no right-edge clipping. */
+    /* Frame the stage on portrait mobile so the active 3D revolving glass wing
+       sits cleanly framed in the lower half of the 375px viewport. */
     .sunset-stage {
       left: 50%;
-      transform: translate(-66%, -50%);
+      transform: translate(-71%, -50%);
     }
 
     .sunset-copy {
       align-items: flex-start;
-      padding: 5.75rem 1.35rem 2.25rem;
+      padding: 5.5rem 1.35rem 2.25rem;
       background: linear-gradient(
         to bottom,
-        rgb(18 12 12 / 0.68) 0%,
-        rgb(18 12 12 / 0.42) 48%,
-        rgb(18 12 12 / 0) 72%
+        rgb(16 11 12 / 0.78) 0%,
+        rgb(16 11 12 / 0.52) 44%,
+        rgb(16 11 12 / 0) 70%
       );
     }
 
@@ -747,48 +566,49 @@
     }
 
     .sunset-title {
-      font-size: clamp(2.25rem, 10vw, 3.1rem);
-      margin-bottom: 0.85rem;
+      font-size: clamp(2.15rem, 9.5vw, 3rem);
+      margin-bottom: 0.75rem;
     }
 
     .sunset-sub {
-      font-size: 0.96rem;
-      margin-bottom: 1.25rem;
+      font-size: 0.94rem;
+      margin-bottom: 1.1rem;
       max-width: 34ch;
     }
 
     .sunset-btn {
-      padding: 0.82rem 1.65rem;
-      font-size: 0.95rem;
+      padding: 0.78rem 1.55rem;
+      font-size: 0.92rem;
     }
 
     .sunset-guarantee {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: rgb(252 246 239 / 0.86);
     }
 
-    /* Keep visible center panel interface anchored cleanly inside the 375px frame
-       below the CTA so it never overlaps copy or clips off the right edge. */
-    .glass-ui--center {
-      top: 53%;
-      left: 6%;
-      right: 10%;
-      padding: 0.7rem 0.75rem;
+    .revolver-ui {
+      left: 1rem;
+      right: 1rem;
+      bottom: 1.1rem;
+      align-items: stretch;
     }
 
-    .glass-ui--right {
-      top: 46%;
-      left: 6%;
-      right: 10%;
+    .wing-hud {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
     }
-  }
 
-  @media (prefers-reduced-motion: reduce) {
-    .glass-panel__sheen,
-    .glass-panel__outline polygon,
-    .glass-ui {
-      transition: none !important;
-      transform: none !important;
+    .revolver-controls {
+      justify-content: space-between;
+    }
+
+    .revolver-tab {
+      padding: 0.36rem 0.42rem;
+      font-size: 0.68rem;
+    }
+
+    .revolver-tab__no {
+      display: none;
     }
   }
 </style>

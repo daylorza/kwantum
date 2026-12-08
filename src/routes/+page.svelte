@@ -79,7 +79,7 @@
   <link
     rel="preload"
     as="image"
-    href="/assets/images/hero-sunset-glass-clean.jpg"
+    href="/assets/images/hero-sunset-room-empty.jpg"
     fetchpriority="high"
   />
 </svelte:head>
@@ -887,32 +887,55 @@
 
   :global([data-theme="light"]) .report__bar {
     background: linear-gradient(
-      115deg,
-      rgb(23 17 18 / 0.94) 0%,
-      rgb(42 24 32 / 0.92) 70%,
-      rgb(18 36 38 / 0.92) 100%
+      112deg,
+      rgb(255 246 238 / 0.92) 0%,
+      rgb(255 234 226 / 0.84) 52%,
+      rgb(226 250 248 / 0.9) 100%
     );
-    border-bottom: 1px solid rgb(255 198 134 / 0.28);
+    color: #151010;
+    border-bottom: 1px solid rgb(224 148 114 / 0.3);
+  }
+
+  :global([data-theme="light"]) .report__tag {
+    background: rgb(255 255 255 / 0.72);
+    color: var(--accent-fuchsia);
+    border-color: rgb(196 40 116 / 0.3);
   }
 
   :global([data-theme="light"]) .report__row {
     border-bottom-color: rgb(168 96 76 / 0.14);
   }
 
+  :global([data-theme="light"]) .grade--a {
+    background: linear-gradient(135deg, rgb(14 176 168 / 0.13) 0%, rgb(56 232 222 / 0.24) 100%);
+    color: #056f69;
+    border: 1px solid rgb(11 158 150 / 0.38);
+  }
+
   :global([data-theme="light"]) .report__strip {
     background: linear-gradient(
-      115deg,
-      rgb(23 17 18 / 0.94) 0%,
-      rgb(36 22 30 / 0.92) 64%,
-      rgb(16 38 40 / 0.94) 100%
+      112deg,
+      rgb(255 245 236 / 0.92) 0%,
+      rgb(255 234 226 / 0.8) 46%,
+      rgb(218 250 248 / 0.9) 100%
     );
-    border: 1px solid rgb(56 232 222 / 0.28);
+    color: #151010;
+    border: 1px solid rgb(11 158 150 / 0.32);
     border-radius: 2px;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.85);
+  }
+
+  :global([data-theme="light"]) .report__strip-label {
+    color: rgb(21 16 16 / 0.64);
+  }
+
+  :global([data-theme="light"]) .report__strip-value {
+    color: #151010;
   }
 
   :global([data-theme="light"]) .report__strip-value b {
-    color: #38e8de;
-    text-shadow: 0 0 18px rgb(56 232 222 / 0.34);
+    color: #078c84;
+    text-shadow: 0 0 16px rgb(16 196 186 / 0.24);
   }
 
   /* Services: sunset glass gallery with floating frosted glass cards */
@@ -1053,16 +1076,16 @@
   }
 
   :global([data-theme="light"]) .process__pay {
-    background: #171112;
-    color: #38e8de;
-    border: 1px solid rgb(56 232 222 / 0.32);
+    background: linear-gradient(135deg, rgb(196 40 116 / 0.10) 0%, rgb(255 186 116 / 0.16) 100%);
+    color: #a61d60;
+    border: 1px solid rgb(196 40 116 / 0.34);
     border-radius: 2px;
   }
 
   :global([data-theme="light"]) .process__pay--zero {
-    background: rgb(255 255 255 / 0.6);
-    border: 1px solid rgb(196 40 116 / 0.32);
-    color: var(--ink);
+    background: rgb(255 255 255 / 0.72);
+    border: 1px solid rgb(11 158 150 / 0.34);
+    color: #067871;
   }
 
   /* Closing AI Audit band + frosted glass turquoise stat card */
