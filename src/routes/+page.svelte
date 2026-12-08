@@ -79,7 +79,7 @@
   <link
     rel="preload"
     as="image"
-    href="/assets/images/hero-sunset-room-empty.jpg"
+    href="/assets/images/hero-sunset-glass-clean.jpg"
     fetchpriority="high"
   />
 </svelte:head>

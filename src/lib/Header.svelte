@@ -34,7 +34,7 @@
   };
 
   let currentPath = $derived($page.url.pathname);
-  let isHome = $derived(currentPath === "/");
+  let isHome = $derived(currentPath === "/" || currentPath === "/preview");
   let theme = $derived(themeState.current);
   let isOriginal = $derived(theme === "original");
   let isRedesign = $derived(!isOriginal);
