@@ -34,7 +34,9 @@
   };
 
   let currentPath = $derived($page.url.pathname);
-  let isHome = $derived(currentPath === "/" || currentPath === "/preview");
+  let isHome = $derived(
+    currentPath === "/" || currentPath === "/preview" || currentPath === "/real-estate"
+  );
   let theme = $derived(themeState.current);
   let isOriginal = $derived(theme === "original");
   let isRedesign = $derived(!isOriginal);
