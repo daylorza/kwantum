@@ -433,6 +433,11 @@
     padding-right: 2.4rem;
   }
 
+  .inquiry-form__field select option {
+    background: var(--tone-paper);
+    color: var(--ink);
+  }
+
   .inquiry-form__field input::placeholder,
   .inquiry-form__field textarea::placeholder {
     color: var(--ink-faint);

@@ -487,18 +487,368 @@ img, video { max-width: 100%; height: auto; }
   box-shadow: 0 16px 34px -14px rgb(120 52 38 / 0.5), 0 0 22px -4px rgb(34 202 192 / 0.34);
 }
 
-/* Light theme /audit styling (without editing src/routes/audit/+page.svelte) */
-:root[data-theme="light"] .audit-page,
-:root[data-theme="light"] main.page:has(.hero__glow) {
+/* ═══════════════════════════════════════════════════════════════════════
+   /audit PAGE — Complete Light & Dark Theme Styling
+   Scoped strictly to [data-theme="light"] / [data-theme="dark"] so
+   src/routes/audit/+page.svelte and Original theme remain 100% untouched.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── /audit LIGHT THEME (Luminous Sunset Glass — zero dark boxes or green glows) ── */
+:root[data-theme="light"] main.audit {
+  background: #fffcfa;
+}
+
+:root[data-theme="light"] main.audit .ahero {
   background: var(--light-ground-a);
+  border-bottom-color: rgb(224 148 114 / 0.28);
 }
 
-:root[data-theme="light"] .hero__glow {
+:root[data-theme="light"] main.audit .ahero__glow {
   background:
-    radial-gradient(ellipse 64% 58% at 72% 38%, rgb(255 188 108 / 0.32) 0%, rgb(232 76 148 / 0.14) 44%, transparent 72%),
-    radial-gradient(ellipse 52% 48% at 24% 72%, rgb(30 206 196 / 0.18) 0%, transparent 70%) !important;
+    radial-gradient(ellipse 62% 58% at 72% 40%, rgb(255 188 108 / 0.30) 0%, rgb(232 76 148 / 0.14) 44%, transparent 72%),
+    radial-gradient(ellipse 50% 48% at 24% 72%, rgb(30 206 196 / 0.18) 0%, transparent 70%) !important;
 }
 
+:root[data-theme="light"] main.audit .report {
+  position: relative;
+  background: var(--glass-bg-strong) !important;
+  backdrop-filter: blur(22px) saturate(1.45);
+  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+  border: 1px solid transparent !important;
+  border-radius: 3px !important;
+  box-shadow: var(--glass-shadow) !important;
+  color: var(--ink) !important;
+  transition: box-shadow 0.3s var(--ease-out);
+}
+
+:root[data-theme="light"] main.audit .report::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--glass-edge);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 3;
+}
+
+:root[data-theme="light"] main.audit .report:hover,
+:root[data-theme="light"] main.audit .report:focus-within {
+  box-shadow: var(--glass-shadow-hover) !important;
+}
+
+:root[data-theme="light"] main.audit .report:hover::before,
+:root[data-theme="light"] main.audit .report:focus-within::before {
+  background: var(--glass-edge-hover);
+}
+
+:root[data-theme="light"] main.audit .report__mark {
+  background: linear-gradient(135deg, #c42874 0%, #0b9e96 100%) !important;
+  border-radius: 2px !important;
+}
+
+:root[data-theme="light"] main.audit .report__tag {
+  border-radius: 2px !important;
+  background: rgb(255 255 255 / 0.72) !important;
+  color: var(--accent-fuchsia) !important;
+  border-color: rgb(196 40 116 / 0.32) !important;
+}
+
+:root[data-theme="light"] main.audit .report__cols,
+:root[data-theme="light"] main.audit .report__row {
+  border-bottom-color: rgb(186 116 94 / 0.16) !important;
+}
+
+:root[data-theme="light"] main.audit .report__label {
+  color: #151010 !important;
+}
+
+:root[data-theme="light"] main.audit .report__arrow {
+  color: rgb(21 16 16 / 0.42) !important;
+}
+
+:root[data-theme="light"] main.audit .grade {
+  border-radius: 3px !important;
+}
+
+:root[data-theme="light"] main.audit .grade--pass {
+  background: linear-gradient(135deg, rgb(14 176 168 / 0.14) 0%, rgb(56 232 222 / 0.24) 100%) !important;
+  color: #056f69 !important;
+  border: 1px solid rgb(11 158 150 / 0.4) !important;
+}
+
+:root[data-theme="light"] main.audit .report__result {
+  background: linear-gradient(112deg, rgb(255 245 236 / 0.92) 0%, rgb(255 234 226 / 0.8) 46%, rgb(218 250 248 / 0.9) 100%) !important;
+  border: 1px solid rgb(11 158 150 / 0.34) !important;
+  border-radius: 2px !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.85);
+}
+
+:root[data-theme="light"] main.audit .report__result-label {
+  color: rgb(21 16 16 / 0.66) !important;
+}
+
+:root[data-theme="light"] main.audit .report__result-value {
+  color: #078c84 !important;
+}
+
+:root[data-theme="light"] main.audit .report__note {
+  color: rgb(21 16 16 / 0.6) !important;
+}
+
+:root[data-theme="light"] main.audit .trust {
+  background: var(--light-ground-b);
+  border-bottom-color: rgb(224 148 114 / 0.28);
+}
+
+:root[data-theme="light"] main.audit .trust__row li + li::before {
+  color: var(--accent-cyan) !important;
+}
+
+:root[data-theme="light"] main.audit .ladder__track::before {
+  background: linear-gradient(90deg, rgb(232 155 60 / 0.55), rgb(196 40 116 / 0.45), rgb(11 158 150 / 0.35)) !important;
+}
+
+:root[data-theme="light"] main.audit .rung,
+:root[data-theme="light"] main.audit .leak,
+:root[data-theme="light"] main.audit .step {
+  position: relative;
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(22px) saturate(1.45);
+  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+  border: 0 !important;
+  border-radius: 3px !important;
+  box-shadow: var(--glass-shadow) !important;
+  transition: box-shadow 0.35s var(--ease-out);
+}
+
+:root[data-theme="light"] main.audit .rung::after,
+:root[data-theme="light"] main.audit .leak::before,
+:root[data-theme="light"] main.audit .step::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--glass-edge);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+:root[data-theme="light"] main.audit .rung:hover,
+:root[data-theme="light"] main.audit .leak:hover,
+:root[data-theme="light"] main.audit .step:hover,
+:root[data-theme="light"] main.audit .rung--active {
+  box-shadow: var(--glass-shadow-hover) !important;
+}
+
+:root[data-theme="light"] main.audit .rung--active::after,
+:root[data-theme="light"] main.audit .rung:hover::after,
+:root[data-theme="light"] main.audit .leak:hover::before,
+:root[data-theme="light"] main.audit .step:hover::before {
+  background: var(--glass-edge-hover);
+}
+
+:root[data-theme="light"] main.audit .rung::before {
+  background: #fffaf6 !important;
+  border-color: rgb(196 40 116 / 0.45) !important;
+  z-index: 2;
+}
+
+:root[data-theme="light"] main.audit .rung--active::before {
+  background: linear-gradient(135deg, #c42874 0%, #0b9e96 100%) !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 0 12px rgb(196 40 116 / 0.45);
+}
+
+:root[data-theme="light"] main.audit .rung--active .rung__tag {
+  color: var(--accent-fuchsia) !important;
+}
+
+:root[data-theme="light"] main.audit .ladder__link a {
+  text-decoration-color: var(--accent-cyan) !important;
+}
+
+:root[data-theme="light"] main.audit .ladder__link a:hover {
+  color: var(--accent-fuchsia) !important;
+}
+
+:root[data-theme="light"] main.audit .leak__num {
+  color: var(--accent-fuchsia) !important;
+}
+
+:root[data-theme="light"] main.audit .step__num {
+  border-radius: 2px !important;
+  background: linear-gradient(135deg, rgb(196 40 116 / 0.12) 0%, rgb(255 186 116 / 0.2) 100%) !important;
+  border: 1px solid rgb(196 40 116 / 0.38) !important;
+  color: #a61d60 !important;
+}
+
+:root[data-theme="light"] main.audit .final {
+  background: var(--light-ground-c) !important;
+  border-top-color: rgb(224 148 114 / 0.28) !important;
+}
+
+:root[data-theme="light"] main.audit .final__glow {
+  background: radial-gradient(circle at bottom, rgb(30 206 196 / 0.18), rgb(224 72 148 / 0.1) 46%, transparent 70%) !important;
+}
+
+:root[data-theme="light"] main.audit .lead-form__field input,
+:root[data-theme="light"] main.audit .lead-form__field textarea {
+  background: rgb(255 255 255 / 0.86) !important;
+  border-color: rgb(186 116 94 / 0.3) !important;
+  border-radius: 2px !important;
+  color: #151010 !important;
+}
+
+:root[data-theme="light"] main.audit .lead-form__field input:focus-visible,
+:root[data-theme="light"] main.audit .lead-form__field textarea:focus-visible {
+  border-color: var(--accent-fuchsia) !important;
+  box-shadow: 0 2px 0 0 var(--accent-cyan) !important;
+}
+
+:root[data-theme="light"] .lead-form__error,
+:root[data-theme="light"] .tb__error {
+  color: #b51f46 !important;
+}
+
+/* ── /audit DARK THEME (Midnight Architectural Glass — fixes white cards & dark text) ── */
+:root[data-theme="dark"] main.audit .ahero__glow {
+  background: radial-gradient(circle, rgb(124 228 220 / 0.12) 0%, rgb(232 139 186 / 0.05) 38%, transparent 68%) !important;
+}
+
+:root[data-theme="dark"] main.audit .report {
+  background: var(--surface-card) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: var(--card-radius) !important;
+  box-shadow: 0 28px 70px -30px rgb(0 0 0 / 0.8) !important;
+}
+
+:root[data-theme="dark"] main.audit .report__tag {
+  color: var(--ink-dim) !important;
+  border-color: var(--line-strong) !important;
+  border-radius: 2px !important;
+}
+
+:root[data-theme="dark"] main.audit .report__cols,
+:root[data-theme="dark"] main.audit .report__row {
+  border-bottom-color: var(--line) !important;
+}
+
+:root[data-theme="dark"] main.audit .report__label {
+  color: var(--text-hi) !important;
+}
+
+:root[data-theme="dark"] main.audit .report__arrow {
+  color: var(--text-faint) !important;
+}
+
+:root[data-theme="dark"] main.audit .grade {
+  border-radius: 3px !important;
+}
+
+:root[data-theme="dark"] main.audit .grade--orange {
+  background: var(--grade-d-bg) !important;
+  color: var(--grade-d-color) !important;
+}
+
+:root[data-theme="dark"] main.audit .grade--yellow {
+  background: var(--grade-c-bg) !important;
+  color: var(--grade-c-color) !important;
+}
+
+:root[data-theme="dark"] main.audit .grade--red {
+  background: var(--grade-f-bg) !important;
+  color: var(--grade-f-color) !important;
+}
+
+:root[data-theme="dark"] main.audit .grade--pass {
+  background: #070609 !important;
+  color: #7ce4dc !important;
+  border: 1px solid rgb(124 228 220 / 0.35) !important;
+}
+
+:root[data-theme="dark"] main.audit .report__result {
+  background: #070609 !important;
+  border: 1px solid rgb(124 228 220 / 0.28) !important;
+  border-radius: 3px !important;
+}
+
+:root[data-theme="dark"] main.audit .report__result-label {
+  color: var(--text-dim) !important;
+}
+
+:root[data-theme="dark"] main.audit .report__result-value {
+  color: #7ce4dc !important;
+}
+
+:root[data-theme="dark"] main.audit .report__note {
+  color: var(--text-dim) !important;
+}
+
+:root[data-theme="dark"] main.audit .trust__row li + li::before {
+  color: rgb(124 228 220 / 0.55) !important;
+}
+
+:root[data-theme="dark"] main.audit .ladder__track::before {
+  background: linear-gradient(90deg, rgb(124 228 220 / 0.5), rgb(232 139 186 / 0.35), rgb(248 243 236 / 0.1)) !important;
+}
+
+:root[data-theme="dark"] main.audit .rung,
+:root[data-theme="dark"] main.audit .leak,
+:root[data-theme="dark"] main.audit .step {
+  background: var(--surface-card) !important;
+  border-color: var(--line-strong) !important;
+  border-radius: var(--card-radius) !important;
+}
+
+:root[data-theme="dark"] main.audit .rung--active {
+  border-color: rgb(124 228 220 / 0.55) !important;
+  box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.7), 0 0 24px -8px rgb(124 228 220 / 0.18) !important;
+}
+
+:root[data-theme="dark"] main.audit .rung::before {
+  background: var(--tone-paper) !important;
+  border-color: var(--line-strong) !important;
+}
+
+:root[data-theme="dark"] main.audit .rung--active::before {
+  background: #7ce4dc !important;
+  border-color: #070609 !important;
+}
+
+:root[data-theme="dark"] main.audit .ladder__link a {
+  text-decoration-color: #7ce4dc !important;
+}
+
+:root[data-theme="dark"] main.audit .leak__num {
+  color: #7ce4dc !important;
+}
+
+:root[data-theme="dark"] main.audit .step__num {
+  border-radius: 3px !important;
+  background: #070609 !important;
+  border: 1px solid rgb(124 228 220 / 0.38) !important;
+  color: #7ce4dc !important;
+}
+
+:root[data-theme="dark"] main.audit .final__glow {
+  background: radial-gradient(circle at bottom, rgb(124 228 220 / 0.12), transparent 60%) !important;
+}
+
+:root[data-theme="dark"] main.audit .lead-form__field input,
+:root[data-theme="dark"] main.audit .lead-form__field textarea {
+  background: rgb(255 255 255 / 0.04) !important;
+  border-radius: 2px !important;
+}
+
+/* Shared Light-theme frosted scorecard rules (homepage + general .report) */
 :root[data-theme="light"] .report {
   position: relative;
   background: var(--glass-bg-strong) !important;
@@ -535,39 +885,6 @@ img, video { max-width: 100%; height: auto; }
   background: var(--glass-edge-hover);
 }
 
-/* Hours handed back number in turquoise on /audit & homepage in Light */
-:root[data-theme="light"] .report__strip-value b,
-:root[data-theme="light"] .savings__num,
-:root[data-theme="light"] .result__num {
-  color: #078c84 !important;
-}
-
-/* Light-glass scorecard variant on /audit (removes dark black chips/bars without editing /audit/+page.svelte) */
-:root[data-theme="light"] .report .after,
-:root[data-theme="light"] .report .grade--a {
-  background: linear-gradient(135deg, rgb(14 176 168 / 0.14) 0%, rgb(56 232 222 / 0.24) 100%) !important;
-  color: #056f69 !important;
-  border: 1px solid rgb(11 158 150 / 0.38) !important;
-}
-
-:root[data-theme="light"] .report .result,
-:root[data-theme="light"] .report .savings {
-  background: linear-gradient(112deg, rgb(255 246 238 / 0.92) 0%, rgb(255 234 226 / 0.8) 48%, rgb(220 250 248 / 0.9) 100%) !important;
-  color: #151010 !important;
-  border: 1px solid rgb(224 148 114 / 0.36) !important;
-}
-
-:root[data-theme="light"] .report .result__label,
-:root[data-theme="light"] .report .savings__label {
-  color: rgb(21 16 16 / 0.66) !important;
-}
-
-:root[data-theme="light"] .report .result__unit,
-:root[data-theme="light"] .report .savings__unit {
-  color: #151010 !important;
-}
-
-/* ── Audit page dark-mode card support (without editing src/routes/audit/+page.svelte) ── */
 :root[data-theme="dark"] .report {
   background: var(--surface-card) !important;
   color: var(--ink) !important;
@@ -576,10 +893,6 @@ img, video { max-width: 100%; height: auto; }
 
 :root[data-theme="dark"] .report__row {
   border-bottom-color: var(--line) !important;
-}
-
-:root[data-theme="dark"] .hero__glow {
-  background: radial-gradient(circle, var(--green-tint) 0%, transparent 64%) !important;
 }
 
 /* ── Reveal system ──────────────────────────────────────────────────── */

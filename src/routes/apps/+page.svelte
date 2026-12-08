@@ -1784,9 +1784,9 @@
       width: 2px;
       background: linear-gradient(
         180deg,
-        rgba(0, 255, 65, 0.55),
-        rgba(0, 255, 65, 0.25),
-        rgba(0, 255, 65, 0.1)
+        var(--green-soft),
+        var(--green-tint),
+        transparent
       );
     }
     .node {
@@ -1900,6 +1900,19 @@
     border-color: var(--accent-cyan);
     color: var(--accent-cyan);
     box-shadow: 0 0 18px rgb(24 198 188 / 0.24);
+  }
+
+  :global([data-theme="light"]) .node .pay {
+    background: linear-gradient(135deg, rgb(196 40 116 / 0.11) 0%, rgb(255 186 116 / 0.18) 100%);
+    color: #a31b5e;
+    border: 1px solid rgb(196 40 116 / 0.34);
+    border-radius: 2px;
+  }
+
+  :global([data-theme="light"]) .node .pay--ghost {
+    background: rgb(255 255 255 / 0.72);
+    color: #067871;
+    border-color: rgb(11 158 150 / 0.34);
   }
 
   :global([data-theme="light"]) .tl__svg .fill {
