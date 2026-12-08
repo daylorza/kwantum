@@ -179,4 +179,58 @@
       grid-template-columns: 1fr;
     }
   }
+
+  /* ── Light theme: luminous sunset glass ── */
+  :global([data-theme="light"]) .re-hero {
+    background: var(--light-ground-a);
+    border-bottom-color: rgb(224 148 114 / 0.28);
+  }
+
+  :global([data-theme="light"]) .re-grid-band {
+    background: var(--light-ground-b);
+  }
+
+  :global([data-theme="light"]) .re-card {
+    position: relative;
+    background: var(--glass-bg);
+    backdrop-filter: blur(22px) saturate(1.45);
+    -webkit-backdrop-filter: blur(22px) saturate(1.45);
+    border: 0;
+    border-radius: 3px;
+    box-shadow: var(--glass-shadow);
+    transition: box-shadow 0.35s var(--ease-out);
+  }
+
+  :global([data-theme="light"]) .re-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: var(--glass-edge);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  :global([data-theme="light"]) .re-card:hover,
+  :global([data-theme="light"]) .re-card:focus-within {
+    box-shadow: var(--glass-shadow-hover);
+  }
+
+  :global([data-theme="light"]) .re-card:hover::before,
+  :global([data-theme="light"]) .re-card:focus-within::before {
+    background: var(--glass-edge-hover);
+  }
+
+  :global([data-theme="light"]) .re-cta {
+    border-color: rgb(255 186 116 / 0.45);
+    box-shadow: 0 12px 28px -14px rgb(120 52 38 / 0.42), 0 0 16px -6px rgb(224 72 148 / 0.24);
+  }
+
+  :global([data-theme="light"]) .re-cta:hover {
+    border-color: rgb(56 232 222 / 0.78);
+    box-shadow: 0 16px 34px -14px rgb(120 52 38 / 0.48), 0 0 22px -4px rgb(34 202 192 / 0.34);
+  }
 </style>

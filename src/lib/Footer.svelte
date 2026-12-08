@@ -32,8 +32,26 @@
 
 <style>
   .site-footer {
+    position: relative;
     border-top: 1px solid var(--line);
     background: var(--tone-panel);
+  }
+
+  :global([data-theme="light"]) .site-footer {
+    background: var(--light-ground-b);
+    border-top-color: transparent;
+  }
+
+  :global([data-theme="light"]) .site-footer::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: var(--glass-edge);
+    opacity: 0.7;
+    pointer-events: none;
   }
 
   .site-footer__inner {

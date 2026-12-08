@@ -11,7 +11,7 @@ export const THEMES = [
 const VALID_THEMES = new Set(THEMES.map((t) => t.id));
 
 const META_COLORS = {
-  light: { colorScheme: "light", themeColor: "#f5f0e8" },
+  light: { colorScheme: "light", themeColor: "#fffcfa" },
   dark: { colorScheme: "dark", themeColor: "#0c0b0e" },
   original: { colorScheme: "dark", themeColor: "#000000" },
 };

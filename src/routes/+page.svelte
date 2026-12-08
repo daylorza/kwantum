@@ -820,4 +820,317 @@
     .process__step h3 { grid-area: title; }
     .process__step p { grid-area: copy; margin: 0; }
   }
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     LIGHT THEME ONLY — Golden-Hour Sunset Glass Below the Hero
+     Strictly scoped to [data-theme="light"] so Dark & Original stay untouched.
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  :global([data-theme="light"]) .page {
+    background: #fffcfa;
+  }
+
+  /* Seamless warm golden-hour fade from the bottom of the sunset hero into Proof */
+  :global([data-theme="light"]) .proof {
+    position: relative;
+    background: var(--light-ground-a);
+    border-top: 1px solid rgb(255 206 146 / 0.55);
+  }
+
+  :global([data-theme="light"]) .proof::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 112px;
+    background: linear-gradient(
+      to bottom,
+      rgb(104 62 36 / 0.24) 0%,
+      rgb(255 186 112 / 0.22) 34%,
+      rgb(255 152 132 / 0.08) 68%,
+      transparent 100%
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  :global([data-theme="light"]) .proof__inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  :global([data-theme="light"]) .proof__eyebrow {
+    color: var(--accent-fuchsia);
+  }
+
+  :global([data-theme="light"]) .proof__eyebrow::before {
+    color: var(--accent-cyan);
+  }
+
+  :global([data-theme="light"]) .proof__link {
+    text-decoration-color: var(--accent-cyan);
+    transition: color var(--dur-micro) var(--ease-out);
+  }
+
+  :global([data-theme="light"]) .proof__link:hover {
+    color: var(--accent-fuchsia);
+  }
+
+  :global([data-theme="light"]) .proof__facts {
+    border-top-color: rgb(220 144 114 / 0.26);
+  }
+
+  :global([data-theme="light"]) .proof__facts li::before {
+    color: var(--accent-cyan);
+  }
+
+  :global([data-theme="light"]) .report__bar {
+    background: linear-gradient(
+      115deg,
+      rgb(23 17 18 / 0.94) 0%,
+      rgb(42 24 32 / 0.92) 70%,
+      rgb(18 36 38 / 0.92) 100%
+    );
+    border-bottom: 1px solid rgb(255 198 134 / 0.28);
+  }
+
+  :global([data-theme="light"]) .report__row {
+    border-bottom-color: rgb(168 96 76 / 0.14);
+  }
+
+  :global([data-theme="light"]) .report__strip {
+    background: linear-gradient(
+      115deg,
+      rgb(23 17 18 / 0.94) 0%,
+      rgb(36 22 30 / 0.92) 64%,
+      rgb(16 38 40 / 0.94) 100%
+    );
+    border: 1px solid rgb(56 232 222 / 0.28);
+    border-radius: 2px;
+  }
+
+  :global([data-theme="light"]) .report__strip-value b {
+    color: #38e8de;
+    text-shadow: 0 0 18px rgb(56 232 222 / 0.34);
+  }
+
+  /* Services: sunset glass gallery with floating frosted glass cards */
+  :global([data-theme="light"]) .services {
+    position: relative;
+    background: var(--light-ground-b);
+    border-block: 1px solid rgb(224 148 114 / 0.28);
+  }
+
+  :global([data-theme="light"]) .services__grid {
+    gap: 1.35rem;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  :global([data-theme="light"]) .services__grid article {
+    position: relative;
+    background: var(--glass-bg);
+    backdrop-filter: blur(22px) saturate(1.45);
+    -webkit-backdrop-filter: blur(22px) saturate(1.45);
+    border-radius: 3px;
+    box-shadow: var(--glass-shadow);
+    transition: box-shadow 0.35s var(--ease-out);
+  }
+
+  :global([data-theme="light"]) .services__grid article::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: var(--glass-edge);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    transition: opacity 0.35s var(--ease-out);
+  }
+
+  :global([data-theme="light"]) .services__grid article:hover,
+  :global([data-theme="light"]) .services__grid article:focus-within {
+    box-shadow: var(--glass-shadow-hover);
+  }
+
+  :global([data-theme="light"]) .services__grid article:hover::before,
+  :global([data-theme="light"]) .services__grid article:focus-within::before {
+    background: var(--glass-edge-hover);
+  }
+
+  :global([data-theme="light"]) .services__grid article::after {
+    background: linear-gradient(90deg, #e89b3c 0%, #c42874 52%, #0b9e96 100%);
+  }
+
+  :global([data-theme="light"]) .services__no {
+    color: var(--accent-fuchsia);
+  }
+
+  :global([data-theme="light"]) .services__link {
+    color: var(--accent-fuchsia);
+  }
+
+  :global([data-theme="light"]) .services__link:hover {
+    color: var(--accent-cyan);
+  }
+
+  :global([data-theme="light"]) .services__industries {
+    border-top-color: rgb(220 144 114 / 0.28);
+  }
+
+  :global([data-theme="light"]) .services__industries-label {
+    color: var(--accent-fuchsia);
+  }
+
+  :global([data-theme="light"]) .hero__tick-sep {
+    color: var(--accent-cyan);
+  }
+
+  /* Process: luminous sunset wash + frosted glass timeline steps */
+  :global([data-theme="light"]) .process {
+    background: var(--light-ground-a);
+    border-bottom: 1px solid rgb(224 148 114 / 0.26);
+  }
+
+  :global([data-theme="light"]) .process__steps {
+    gap: 1.25rem;
+  }
+
+  :global([data-theme="light"]) .process__step {
+    position: relative;
+    padding: 1.65rem 1.4rem 1.5rem;
+    border-top: 0;
+    border-radius: 3px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(1.42);
+    -webkit-backdrop-filter: blur(20px) saturate(1.42);
+    box-shadow: var(--glass-shadow);
+    transition: box-shadow 0.35s var(--ease-out);
+  }
+
+  :global([data-theme="light"]) .process__step::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: var(--glass-edge);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  :global([data-theme="light"]) .process__step::after {
+    content: "";
+    position: absolute;
+    left: 1px;
+    right: 1px;
+    top: 1px;
+    height: 2px;
+    background: linear-gradient(90deg, rgb(232 155 60 / 0.85) 0%, rgb(196 40 116 / 0.55) 45%, rgb(11 158 150 / 0.15) 100%);
+    pointer-events: none;
+  }
+
+  :global([data-theme="light"]) .process__step:hover,
+  :global([data-theme="light"]) .process__step:focus-within {
+    box-shadow: var(--glass-shadow-hover);
+  }
+
+  :global([data-theme="light"]) .process__step:hover::before,
+  :global([data-theme="light"]) .process__step:focus-within::before {
+    background: var(--glass-edge-hover);
+  }
+
+  :global([data-theme="light"]) .process__day {
+    color: var(--accent-fuchsia);
+  }
+
+  :global([data-theme="light"]) .process__pay {
+    background: #171112;
+    color: #38e8de;
+    border: 1px solid rgb(56 232 222 / 0.32);
+    border-radius: 2px;
+  }
+
+  :global([data-theme="light"]) .process__pay--zero {
+    background: rgb(255 255 255 / 0.6);
+    border: 1px solid rgb(196 40 116 / 0.32);
+    color: var(--ink);
+  }
+
+  /* Closing AI Audit band + frosted glass turquoise stat card */
+  :global([data-theme="light"]) .audit {
+    background: var(--light-ground-c);
+  }
+
+  :global([data-theme="light"]) .audit__key {
+    color: var(--accent-fuchsia);
+  }
+
+  :global([data-theme="light"]) .audit__stat {
+    position: relative;
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(24px) saturate(1.5);
+    -webkit-backdrop-filter: blur(24px) saturate(1.5);
+    border: 0;
+    border-radius: 3px;
+    box-shadow: var(--glass-shadow);
+    padding: var(--sp-4) clamp(2rem, 4vw, 3.2rem);
+    transition: box-shadow 0.35s var(--ease-out);
+  }
+
+  :global([data-theme="light"]) .audit__stat::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: var(--glass-edge);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  :global([data-theme="light"]) .audit__stat:hover,
+  :global([data-theme="light"]) .audit__stat:focus-within {
+    box-shadow: var(--glass-shadow-hover);
+  }
+
+  :global([data-theme="light"]) .audit__stat:hover::before,
+  :global([data-theme="light"]) .audit__stat:focus-within::before {
+    background: var(--glass-edge-hover);
+  }
+
+  :global([data-theme="light"]) .audit__stat-label {
+    color: var(--accent-fuchsia);
+  }
+
+  :global([data-theme="light"]) .audit__stat-value {
+    color: var(--text-hi);
+  }
+
+  :global([data-theme="light"]) .audit__stat-value b {
+    color: #089c94;
+    text-shadow: 0 0 22px rgb(16 196 186 / 0.26);
+  }
+
+  :global([data-theme="light"]) .audit__stat-note {
+    color: var(--text-dim);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global([data-theme="light"]) .services__grid article,
+    :global([data-theme="light"]) .process__step,
+    :global([data-theme="light"]) .audit__stat {
+      transition: none;
+    }
+  }
 </style>

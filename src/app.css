@@ -10,70 +10,107 @@
 :root[data-theme="light"] {
   color-scheme: light;
 
-  /* ── Colour (Warm Golden-Hour Architectural Light) ── */
-  --black: #1c1614;                        /* deep architectural espresso for dark chips */
-  --green: #9c3d68;                        /* editorial rose-fuchsia accent (6.4:1+ on alabaster) */
-  --green-on-paper: #167a75;               /* coastal architectural teal on warm ivory */
-  --green-hover: #b34a79;
-  --green-tint: rgb(156 61 104 / 0.1);
-  --green-soft: rgb(156 61 104 / 0.65);
-  --mint: #f7f2eb;                         /* warm ivory text inside dark chips */
+  /* ── Colour (Luminous Golden-Hour Sunset Glass Light) ── */
+  --black: #171112;                        /* deep obsidian-espresso for dark chips & contrast buttons */
+  --green: #c42874;                        /* rich sunset fuchsia accent (5.4:1+ on luminous warm white) */
+  --green-on-paper: #08857e;               /* clear coastal turquoise on light glass (4.5:1+) */
+  --green-hover: #d83684;
+  --green-tint: rgb(230 82 152 / 0.14);
+  --green-soft: rgb(196 40 116 / 0.78);
+  --mint: #fffaf6;                         /* luminous warm white text inside dark chips */
 
-  --accent-cyan: #167a75;
-  --accent-fuchsia: #9c3d68;
+  --accent-cyan: #0b9e96;
+  --accent-cyan-hi: #38e8de;
+  --accent-fuchsia: #c42874;
+  --accent-gold: #e89b3c;
 
-  /* text on primary grounds */
-  --text-hi: #191412;
-  --text: rgb(25 20 18 / 0.84);
-  --text-dim: rgb(25 20 18 / 0.62);
-  --text-faint: rgb(25 20 18 / 0.46);
+  /* text on luminous warm grounds — sharp & readable, never washed out */
+  --text-hi: #151010;
+  --text: rgb(21 16 16 / 0.86);
+  --text-dim: rgb(21 16 16 / 0.68);
+  --text-faint: rgb(21 16 16 / 0.52);
 
-  /* alternating section grounds — cohesive warm architectural tones */
-  --tone-void: #f5f0e8;                    /* gallery limestone / alabaster */
-  --tone-panel: #ebe3d7;                   /* warm travertine / sand */
-  --tone-paper: #fbf8f3;                   /* crisp warm ivory */
+  /* clean luminous warm-white base tones (never flat beige/limestone/travertine) */
+  --tone-void: #fffcfa;
+  --tone-panel: #fff8f3;
+  --tone-paper: #fffdfb;
+
+  /* sunset atmospheric grounds with subtle diagonal light streak & turquoise edges */
+  --light-ground-a:
+    linear-gradient(124deg, transparent 20%, rgb(255 206 132 / 0.22) 45%, rgb(255 162 128 / 0.16) 52%, transparent 70%),
+    radial-gradient(ellipse 68% 58% at 88% 12%, rgb(255 194 114 / 0.30) 0%, rgb(255 150 122 / 0.14) 44%, transparent 74%),
+    radial-gradient(ellipse 56% 54% at 10% 76%, rgb(255 160 132 / 0.22) 0%, rgb(224 72 148 / 0.09) 46%, transparent 72%),
+    radial-gradient(ellipse 52% 48% at 88% 92%, rgb(34 206 196 / 0.20) 0%, transparent 68%),
+    #fffcfa;
+  --light-ground-b:
+    linear-gradient(118deg, transparent 16%, rgb(255 198 118 / 0.28) 43%, rgb(255 148 134 / 0.19) 52%, rgb(228 78 152 / 0.09) 58%, transparent 74%),
+    radial-gradient(ellipse 64% 62% at 14% 16%, rgb(255 184 116 / 0.30) 0%, rgb(255 138 128 / 0.15) 45%, transparent 74%),
+    radial-gradient(ellipse 58% 54% at 92% 78%, rgb(30 206 196 / 0.22) 0%, rgb(30 206 196 / 0.06) 48%, transparent 72%),
+    radial-gradient(ellipse 46% 42% at 54% 100%, rgb(228 76 150 / 0.12) 0%, transparent 70%),
+    #fff7f2;
+  --light-ground-c:
+    linear-gradient(128deg, transparent 18%, rgb(255 204 126 / 0.26) 46%, rgb(255 154 134 / 0.16) 54%, transparent 72%),
+    radial-gradient(ellipse 62% 66% at 86% 46%, rgb(32 208 198 / 0.22) 0%, rgb(224 72 148 / 0.11) 46%, transparent 74%),
+    radial-gradient(ellipse 60% 60% at 12% 30%, rgb(255 186 112 / 0.28) 0%, transparent 72%),
+    #fffaf7;
+
+  /* frosted glass panels with thin prismatic lit edge */
+  --glass-bg: linear-gradient(148deg, rgb(255 255 255 / 0.76) 0%, rgb(255 247 240 / 0.58) 56%, rgb(242 253 252 / 0.56) 100%);
+  --glass-bg-strong: linear-gradient(148deg, rgb(255 255 255 / 0.84) 0%, rgb(255 249 244 / 0.68) 58%, rgb(244 253 252 / 0.66) 100%);
+  --glass-edge: linear-gradient(132deg, rgb(255 188 96 / 0.92) 0%, rgb(255 142 122 / 0.78) 38%, rgb(222 68 146 / 0.66) 70%, rgb(24 198 188 / 0.86) 100%);
+  --glass-edge-hover: linear-gradient(132deg, rgb(255 182 78 / 1) 0%, rgb(236 74 152 / 0.94) 50%, rgb(20 206 196 / 0.98) 100%);
+  --glass-shadow:
+    0 20px 48px -24px rgb(116 54 38 / 0.18),
+    0 0 26px -6px rgb(255 170 104 / 0.30),
+    0 0 20px -8px rgb(28 200 190 / 0.22),
+    inset 0 1px 0 rgb(255 255 255 / 0.88);
+  --glass-shadow-hover:
+    0 26px 56px -22px rgb(116 54 38 / 0.22),
+    0 0 34px -4px rgb(224 70 148 / 0.26),
+    0 0 28px -6px rgb(24 202 192 / 0.32),
+    inset 0 1px 0 rgb(255 255 255 / 0.96);
 
   /* text on paper grounds */
-  --ink: #191412;
-  --ink-dim: rgb(25 20 18 / 0.66);
-  --ink-faint: rgb(25 20 18 / 0.46);
+  --ink: #151010;
+  --ink-dim: rgb(21 16 16 / 0.7);
+  --ink-faint: rgb(21 16 16 / 0.52);
 
   /* hairlines */
-  --line: rgb(25 20 18 / 0.12);
-  --line-strong: rgb(25 20 18 / 0.24);
-  --line-ink: rgb(25 20 18 / 0.14);
-  --line-green: rgb(156 61 104 / 0.34);
+  --line: rgb(156 84 68 / 0.16);
+  --line-strong: rgb(156 84 68 / 0.28);
+  --line-ink: rgb(156 84 68 / 0.18);
+  --line-green: rgb(196 40 116 / 0.42);
 
   /* subtle accent effect */
-  --glow: 0 0 20px rgb(156 61 104 / 0.14);
-  --audit-glow: radial-gradient(ellipse 60% 80% at 85% 50%, rgb(156 61 104 / 0.08), transparent 70%);
+  --glow: 0 0 22px rgb(196 40 116 / 0.22);
+  --audit-glow: var(--light-ground-c);
 
   /* surfaces, chips & geometry */
-  --surface-card: #ffffff;
-  --surface-glass: rgb(251 248 243 / 0.86);
-  --chip-bg: #1c1614;
-  --chip-text: #f7f2eb;
-  --chip-accent: #7ee4dc;
-  --chip-muted: rgb(247 242 235 / 0.64);
-  --chip-border: rgb(247 242 235 / 0.24);
+  --surface-card: rgb(255 255 255 / 0.72);
+  --surface-glass: rgb(255 251 247 / 0.72);
+  --chip-bg: #171112;
+  --chip-text: #fffaf6;
+  --chip-accent: #38e8de;
+  --chip-muted: rgb(255 250 246 / 0.68);
+  --chip-border: rgb(255 212 178 / 0.28);
 
   --btn-radius: 2px;
-  --card-radius: 4px;
-  --btn-solid-bg: #1c1614;
-  --btn-solid-color: #fbf8f3;
-  --btn-solid-hover-bg: #322724;
+  --card-radius: 3px;
+  --btn-solid-bg: #171112;
+  --btn-solid-color: #fffaf6;
+  --btn-solid-hover-bg: #2a1c20;
   --btn-solid-hover-color: #ffffff;
-  --btn-ink-bg: #1c1614;
-  --btn-ink-color: #fbf8f3;
-  --btn-ink-hover-bg: #322724;
+  --btn-ink-bg: #171112;
+  --btn-ink-color: #fffaf6;
+  --btn-ink-hover-bg: #2a1c20;
 
   /* grade chips */
-  --grade-f-bg: #fdecea;
-  --grade-f-color: #b3261e;
-  --grade-d-bg: #fdf3e0;
-  --grade-d-color: #8c5d00;
-  --grade-c-bg: #fbf7dc;
-  --grade-c-color: #706400;
+  --grade-f-bg: rgb(238 72 104 / 0.13);
+  --grade-f-color: #b51f46;
+  --grade-d-bg: rgb(244 158 58 / 0.16);
+  --grade-d-color: #9b5500;
+  --grade-c-bg: rgb(236 188 48 / 0.17);
+  --grade-c-color: #7c5f00;
 
   /* ── Type ── */
   --font-display: 'Space Grotesk Variable', 'Space Grotesk', 'Avenir Next', system-ui, sans-serif;
@@ -425,6 +462,86 @@ img, video { max-width: 100%; height: auto; }
   color: var(--ink-dim);
 }
 
+/* ── Light theme: luminous sunset glass bands & cards across all pages ── */
+:root[data-theme="light"] .band {
+  background: var(--light-ground-a);
+}
+
+:root[data-theme="light"] .band--panel {
+  background: var(--light-ground-b);
+  border-block: 1px solid rgb(224 148 114 / 0.24);
+}
+
+:root[data-theme="light"] .band--paper {
+  background: var(--light-ground-a);
+}
+
+/* Sharp rectangular buttons in Light with thin lit edge */
+:root[data-theme="light"] .btn--solid {
+  border-color: rgb(255 186 116 / 0.45);
+  box-shadow: 0 12px 28px -14px rgb(120 52 38 / 0.45), 0 0 16px -6px rgb(224 72 148 / 0.24);
+}
+
+:root[data-theme="light"] .btn--solid:hover {
+  border-color: rgb(56 232 222 / 0.78);
+  box-shadow: 0 16px 34px -14px rgb(120 52 38 / 0.5), 0 0 22px -4px rgb(34 202 192 / 0.34);
+}
+
+/* Light theme /audit styling (without editing src/routes/audit/+page.svelte) */
+:root[data-theme="light"] .audit-page,
+:root[data-theme="light"] main.page:has(.hero__glow) {
+  background: var(--light-ground-a);
+}
+
+:root[data-theme="light"] .hero__glow {
+  background:
+    radial-gradient(ellipse 64% 58% at 72% 38%, rgb(255 188 108 / 0.32) 0%, rgb(232 76 148 / 0.14) 44%, transparent 72%),
+    radial-gradient(ellipse 52% 48% at 24% 72%, rgb(30 206 196 / 0.18) 0%, transparent 70%) !important;
+}
+
+:root[data-theme="light"] .report {
+  position: relative;
+  background: var(--glass-bg-strong) !important;
+  backdrop-filter: blur(22px) saturate(1.45);
+  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+  border: 1px solid transparent !important;
+  border-radius: 3px !important;
+  box-shadow: var(--glass-shadow) !important;
+  transition: box-shadow 0.3s var(--ease-out);
+}
+
+:root[data-theme="light"] .report::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--glass-edge);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 0.3s var(--ease-out), filter 0.3s var(--ease-out);
+}
+
+:root[data-theme="light"] .report:hover,
+:root[data-theme="light"] .report:focus-within {
+  box-shadow: var(--glass-shadow-hover) !important;
+}
+
+:root[data-theme="light"] .report:hover::before,
+:root[data-theme="light"] .report:focus-within::before {
+  background: var(--glass-edge-hover);
+}
+
+/* Hours handed back number in turquoise on /audit & homepage in Light */
+:root[data-theme="light"] .report__strip-value b,
+:root[data-theme="light"] .savings__num,
+:root[data-theme="light"] .result__num {
+  color: var(--accent-cyan-hi) !important;
+}
+
 /* ── Audit page dark-mode card support (without editing src/routes/audit/+page.svelte) ── */
 :root[data-theme="dark"] .report {
   background: var(--surface-card) !important;
@@ -436,7 +553,6 @@ img, video { max-width: 100%; height: auto; }
   border-bottom-color: var(--line) !important;
 }
 
-:root[data-theme="light"] .hero__glow,
 :root[data-theme="dark"] .hero__glow {
   background: radial-gradient(circle, var(--green-tint) 0%, transparent 64%) !important;
 }

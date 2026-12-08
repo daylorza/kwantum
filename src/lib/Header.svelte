@@ -534,10 +534,16 @@
   }
 
   .site-header--light-surface {
-    background: rgb(245 240 232 / 0.9);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgb(25 20 18 / 0.14);
+    background: linear-gradient(
+      90deg,
+      rgb(255 253 251 / 0.86) 0%,
+      rgb(255 247 240 / 0.84) 55%,
+      rgb(244 253 252 / 0.86) 100%
+    );
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    border-bottom: 1px solid rgb(224 148 114 / 0.28);
+    box-shadow: 0 8px 28px -18px rgb(120 56 40 / 0.16);
   }
 
   .site-header--dark-surface {
@@ -669,21 +675,22 @@
   }
 
   .site-header--light-surface .sunset-cta {
-    border-color: rgb(25 20 18 / 0.42);
-    background: rgb(25 20 18 / 0.05);
-    color: #191412;
+    border-color: rgb(196 40 116 / 0.42);
+    background: rgb(255 255 255 / 0.62);
+    color: #151010;
   }
 
   .site-header--light-surface .sunset-cta:hover {
-    background: #1c1614;
-    border-color: #1c1614;
-    color: #fbf8f3;
+    background: #171112;
+    border-color: #171112;
+    color: #fffaf6;
+    box-shadow: 0 0 18px rgb(28 198 188 / 0.26);
   }
 
   .site-header--light-surface .theme-submenu {
-    background: rgb(251 248 243 / 0.98);
-    border-color: rgb(25 20 18 / 0.18);
-    box-shadow: 0 18px 40px rgb(25 20 18 / 0.14);
+    background: linear-gradient(155deg, rgb(255 255 255 / 0.96) 0%, rgb(255 248 242 / 0.96) 100%);
+    border-color: rgb(224 148 114 / 0.34);
+    box-shadow: 0 18px 40px rgb(116 54 38 / 0.16);
   }
 
   .site-header--light-surface .theme-submenu__item {
@@ -913,24 +920,24 @@
   }
 
   .mobile-nav--light {
-    background: #fbf8f3;
-    border-bottom-color: rgb(25 20 18 / 0.16);
-    color: #191412;
+    background: linear-gradient(165deg, #fffdfb 0%, #fff7f1 68%, #f4fcfb 100%);
+    border-bottom-color: rgb(224 148 114 / 0.32);
+    color: #151010;
   }
 
   .mobile-nav--light .mobile-nav__link {
-    color: #191412;
-    border-bottom-color: rgb(25 20 18 / 0.12);
+    color: #151010;
+    border-bottom-color: rgb(156 84 68 / 0.14);
   }
 
   .mobile-nav--light .mobile-theme__option {
-    border-color: rgb(25 20 18 / 0.16);
+    border-color: rgb(156 84 68 / 0.2);
   }
 
   .mobile-nav--light .mobile-nav__cta--redesign {
-    background: #1c1614;
-    border-color: #1c1614;
-    color: #fbf8f3;
+    background: #171112;
+    border-color: #171112;
+    color: #fffaf6;
   }
 
   /* ── Breakpoints ── */

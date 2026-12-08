@@ -1332,4 +1332,57 @@
       grid-template-columns: 1fr;
     }
   }
+
+  /* ── Light theme: luminous sunset glass ── */
+  :global([data-theme="light"]) .ahero {
+    background: var(--light-ground-a);
+    border-bottom-color: rgb(224 148 114 / 0.28);
+  }
+
+  :global([data-theme="light"]) .ahero__glow {
+    background: radial-gradient(ellipse 62% 54% at 72% 32%, rgb(255 184 106 / 0.28), rgb(224 72 148 / 0.1) 48%, transparent 72%);
+  }
+
+  :global([data-theme="light"]) .agent {
+    position: relative;
+    background: var(--glass-bg);
+    backdrop-filter: blur(22px) saturate(1.45);
+    -webkit-backdrop-filter: blur(22px) saturate(1.45);
+    border: 0;
+    border-radius: 3px;
+    box-shadow: var(--glass-shadow);
+    transition: box-shadow 0.35s var(--ease-out);
+  }
+
+  :global([data-theme="light"]) .agent::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: var(--glass-edge);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  :global([data-theme="light"]) .agent:hover,
+  :global([data-theme="light"]) .agent:focus-within {
+    box-shadow: var(--glass-shadow-hover);
+  }
+
+  :global([data-theme="light"]) .agent:hover::before,
+  :global([data-theme="light"]) .agent:focus-within::before {
+    background: var(--glass-edge-hover);
+  }
+
+  :global([data-theme="light"]) .final {
+    background: var(--light-ground-c);
+    border-top-color: rgb(224 148 114 / 0.28);
+  }
+
+  :global([data-theme="light"]) .final__glow {
+    background: radial-gradient(circle at bottom, rgb(30 206 196 / 0.18), rgb(224 72 148 / 0.1) 45%, transparent 70%);
+  }
 </style>

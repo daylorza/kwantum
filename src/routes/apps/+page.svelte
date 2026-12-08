@@ -1832,4 +1832,81 @@
   @media (prefers-reduced-motion: reduce) {
     .spec { opacity: 1 !important; }
   }
+
+  /* ── Light theme: luminous sunset glass drafting studio ── */
+  :global([data-theme="light"]) .v2 {
+    background: var(--light-ground-a);
+    --v2-line: rgb(186 112 88 / 0.13);
+    --v2-line-strong: rgb(186 112 88 / 0.26);
+  }
+
+  :global([data-theme="light"]) .scope__grid {
+    gap: 1.2rem;
+    background: transparent;
+    border: 0;
+  }
+
+  :global([data-theme="light"]) .scopecard,
+  :global([data-theme="light"]) .door,
+  :global([data-theme="light"]) .stampzone__inner,
+  :global([data-theme="light"]) .titleblock {
+    position: relative;
+    background: var(--glass-bg);
+    backdrop-filter: blur(22px) saturate(1.45);
+    -webkit-backdrop-filter: blur(22px) saturate(1.45);
+    border: 0;
+    border-radius: 3px;
+    box-shadow: var(--glass-shadow);
+    transition: box-shadow 0.35s var(--ease-out);
+  }
+
+  :global([data-theme="light"]) .scopecard::before,
+  :global([data-theme="light"]) .door::before,
+  :global([data-theme="light"]) .titleblock::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: var(--glass-edge);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  :global([data-theme="light"]) .scopecard:hover,
+  :global([data-theme="light"]) .door:hover,
+  :global([data-theme="light"]) .titleblock:focus-within {
+    box-shadow: var(--glass-shadow-hover);
+  }
+
+  :global([data-theme="light"]) .scopecard:hover::before,
+  :global([data-theme="light"]) .door:hover::before,
+  :global([data-theme="light"]) .titleblock:focus-within::before {
+    background: var(--glass-edge-hover);
+  }
+
+  :global([data-theme="light"]) .stampzone__inner {
+    border: 1px solid rgb(232 146 116 / 0.48);
+  }
+
+  :global([data-theme="light"]) .btn--ghost {
+    background: rgb(255 255 255 / 0.68);
+    border-color: rgb(196 40 116 / 0.38);
+  }
+
+  :global([data-theme="light"]) .btn--ghost:hover {
+    border-color: var(--accent-cyan);
+    color: var(--accent-cyan);
+    box-shadow: 0 0 18px rgb(24 198 188 / 0.24);
+  }
+
+  :global([data-theme="light"]) .tl__svg .fill {
+    stroke: var(--accent-cyan);
+  }
+
+  :global([data-theme="light"]) .node__dot {
+    border-color: var(--accent-cyan);
+  }
 </style>
