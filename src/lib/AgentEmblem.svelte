@@ -52,13 +52,45 @@
   }
 
   .emblem--acquisition {
-    --emblem: #00ff41;
-    --emblem-soft: rgba(0, 255, 65, 0.5);
+    --emblem: #c42874;
+    --emblem-soft: rgba(196, 40, 116, 0.28);
+    --emblem-core-fill: rgba(255, 255, 255, 0.78);
+    --emblem-ring-glow: rgba(232, 155, 60, 0.32);
   }
 
   .emblem--operations {
+    --emblem: #08968e;
+    --emblem-soft: rgba(8, 150, 142, 0.28);
+    --emblem-core-fill: rgba(255, 255, 255, 0.78);
+    --emblem-ring-glow: rgba(56, 232, 222, 0.34);
+  }
+
+  :global([data-theme="dark"]) .emblem--acquisition {
+    --emblem: #f07ab6;
+    --emblem-soft: rgba(240, 122, 182, 0.48);
+    --emblem-core-fill: rgba(16, 12, 22, 0.68);
+    --emblem-ring-glow: rgba(240, 122, 182, 0.42);
+  }
+
+  :global([data-theme="dark"]) .emblem--operations {
+    --emblem: #6ce8df;
+    --emblem-soft: rgba(108, 232, 223, 0.48);
+    --emblem-core-fill: rgba(12, 16, 22, 0.68);
+    --emblem-ring-glow: rgba(108, 232, 223, 0.42);
+  }
+
+  :global([data-theme="original"]) .emblem--acquisition {
+    --emblem: #00ff41;
+    --emblem-soft: rgba(0, 255, 65, 0.5);
+    --emblem-core-fill: rgba(0, 0, 0, 0.4);
+    --emblem-ring-glow: rgba(0, 255, 65, 0.5);
+  }
+
+  :global([data-theme="original"]) .emblem--operations {
     --emblem: #e0ffe0;
     --emblem-soft: rgba(224, 255, 224, 0.5);
+    --emblem-core-fill: rgba(0, 0, 0, 0.4);
+    --emblem-ring-glow: rgba(224, 255, 224, 0.5);
   }
 
   .emblem svg {
@@ -71,7 +103,7 @@
   .pulse {
     fill: none;
     stroke: var(--emblem);
-    stroke-width: 1;
+    stroke-width: 1.1;
     transform-box: fill-box;
     transform-origin: center;
     opacity: 0;
@@ -96,22 +128,22 @@
   .orbit__track {
     fill: none;
     stroke: var(--emblem);
-    stroke-width: 0.75;
+    stroke-width: 0.9;
     stroke-dasharray: 3 9;
-    opacity: 0.5;
+    opacity: 0.52;
   }
 
   .orbit__dot {
     fill: var(--emblem);
-    filter: drop-shadow(0 0 5px var(--emblem));
+    filter: drop-shadow(0 0 4px var(--emblem-soft));
   }
 
   /* Core ring */
   .core {
-    fill: rgba(0, 0, 0, 0.4);
+    fill: var(--emblem-core-fill);
     stroke: var(--emblem);
-    stroke-width: 1.25;
-    filter: drop-shadow(0 0 12px var(--emblem-soft));
+    stroke-width: 1.35;
+    filter: drop-shadow(0 6px 16px var(--emblem-ring-glow));
   }
 
   /* Glyph shared */
@@ -124,10 +156,10 @@
   .glyph path {
     fill: none;
     stroke: var(--emblem);
-    stroke-width: 2.5;
+    stroke-width: 2.3;
     stroke-linecap: round;
     stroke-linejoin: round;
-    filter: drop-shadow(0 0 6px var(--emblem-soft));
+    filter: drop-shadow(0 0 5px var(--emblem-soft));
   }
 
   .glyph__send {

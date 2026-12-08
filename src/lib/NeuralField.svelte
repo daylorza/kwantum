@@ -150,11 +150,21 @@
     filter: drop-shadow(0 0 4px var(--green-soft));
   }
 
+  :global([data-theme="light"]) .node--green,
+  :global([data-theme="light"]) .node--cyan,
+  :global([data-theme="light"]) .node--violet {
+    filter: none;
+  }
+
   .edge {
-    stroke-width: 0.8;
+    stroke-width: 0.85;
     opacity: 0.14;
     animation: edge-pulse 7s ease-in-out infinite;
     animation-delay: var(--delay);
+  }
+
+  :global([data-theme="light"]) .edge {
+    opacity: 0.18;
   }
 
   .edge--green {

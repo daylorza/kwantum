@@ -24,7 +24,7 @@
     { from: "ai",   text: "On your calendar for 11. Summary's in your inbox.", typing: 1050, pause: 900 },
   ];
 
-  let visibleCount = $state(0);   // messages revealed so far
+  let visibleCount = $state(1);   // show first message immediately so screen is never blank
   let typingFrom = $state(null);  // "ai" | "boss" | null
   let scroller;                   // messages viewport (for auto-scroll)
   let root;                       // component root (for IntersectionObserver)
@@ -35,11 +35,11 @@
   async function play() {
     const id = ++runId;
     while (id === runId) {
-      visibleCount = 0;
+      visibleCount = 1;
       typingFrom = null;
-      await wait(600);
+      await wait(900);
 
-      for (let i = 0; i < script.length; i++) {
+      for (let i = 1; i < script.length; i++) {
         if (id !== runId) return;
         typingFrom = script[i].from;
         await wait(script[i].typing ?? 900);
@@ -91,7 +91,7 @@
 
 <div class="demo" bind:this={root}>
   <div class="phone" role="img"
-       aria-label="Sample text conversation at 7:02 AM: Haven, the realtor's AI employee, gives Dana an overnight recap — a new lead answered in under two minutes, pre-approved, with a Saturday slot held. Dana moves it to 12pm and Haven confirms the booking. Haven adds that the Miami Beach follow-up is sent and the Hendersons' inspection is back with three items — roof, A/C, and an open permit — and asks to review. Dana defers to after her 9am. She replies in a few calm words; her business ran while she slept.">
+       aria-label="Sample text conversation at 7:02 AM: The realtor's AI Employee gives Dana an overnight recap — a new lead answered in under two minutes, pre-approved, with a Saturday slot held. Dana moves it to 12pm and the AI Employee confirms the booking. It adds that the Miami Beach follow-up is sent and the Hendersons' inspection is back with three items — roof, A/C, and an open permit — and asks to review. Dana defers to after her 9am.">
     <div class="phone__island" aria-hidden="true"></div>
     <div class="phone__screen">
       <div class="statusbar" aria-hidden="true">
@@ -109,7 +109,7 @@
           <div class="thread__avatar" aria-hidden="true">
             <img src={mark} alt="" width="30" height="30" />
           </div>
-          <span class="thread__name">Haven: AI employee <span class="thread__chevron">›</span></span>
+          <span class="thread__name">AI Employee <span class="thread__chevron">›</span></span>
         </div>
         <svg class="thread__video" viewBox="0 0 26 18" width="24" height="17" aria-hidden="true"><rect x="1" y="3" width="16" height="12" rx="3.5" fill="none" stroke="#111" stroke-width="2"/><path d="M18 7 L25 3 L25 15 L18 11 Z" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>
       </div>
@@ -236,6 +236,16 @@
     background: #0a0f0c;
     border: 1px solid rgba(0, 255, 65, 0.35);
   }
+
+  :global([data-theme="light"]) .thread__avatar {
+    background: linear-gradient(135deg, #fff4eb 0%, #e4faf8 100%);
+    border-color: rgb(196 40 116 / 0.36);
+  }
+
+  :global([data-theme="dark"]) .thread__avatar {
+    background: #14121a;
+    border-color: rgb(124 228 220 / 0.42);
+  }
   .thread__avatar img { display: block; width: 68%; height: 68%; object-fit: contain; }
 
   .thread__name {
@@ -355,7 +365,15 @@
     font-family: "Share Tech Mono", ui-monospace, monospace;
     font-size: 0.66rem;
     letter-spacing: 0.04em;
-    color: rgba(224, 255, 224, 0.4);
+    color: var(--text-dim);
+  }
+
+  :global([data-theme="light"]) .phone {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.85) inset,
+      0 0 0 1.5px rgba(224, 148, 114, 0.38),
+      0 26px 60px -18px rgba(116, 54, 38, 0.24),
+      0 0 32px -6px rgba(255, 174, 110, 0.28);
   }
 
   @keyframes pop {

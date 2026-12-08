@@ -96,8 +96,8 @@
       a: "Most AI employees go from strategy to deployment in a matter of weeks, not months. We start with your highest-impact workflow, get it working, and expand from there. You'll have a clear timeline before we begin."
     },
     {
-      q: "What makes this different from a generic chatbot or automation tool?",
-      a: "Generic bots read from a script. Your AI employees are designed around your business — your offers, your voice, your process — and they take real action: booking meetings, following up, answering accurately, and handing off to a human when it matters. It's built for you, not bolted on."
+      q: "What makes this different from a generic script or automation tool?",
+      a: "Generic tools read from a rigid script. Your AI Employees are designed around your business — your offers, your voice, your process — and they take real action: booking meetings, following up, answering accurately, and handing off to a human when it matters. It's built for you, not bolted on."
     }
   ];
 </script>
@@ -234,8 +234,8 @@
       <p class="eyebrow">A Better Way to Scale</p>
       <h2>Meet your new AI employees.</h2>
       <p class="solution__lead">
-        Kwantum Tech builds custom <strong>AI employees</strong> — not generic
-        chatbots or off-the-shelf software, but agents trained on your business,
+        Kwantum Tech builds custom <strong>AI Employees</strong> — not generic
+        scripts or off-the-shelf software, but AI Employees trained on your business,
         your voice, and your goals. They work every hour of every day, never call
         in sick, and get sharper the longer they're with you.
       </p>
@@ -278,7 +278,7 @@
           <span>Sales Teams</span>
         </div>
         <a class="btn btn--accent" href="#book">
-          Build my AI employee
+          Build my AI Employee
         </a>
       </div>
     </article>
@@ -315,7 +315,7 @@
           <span>Operations</span>
         </div>
         <a class="btn btn--accent" href="#book">
-          Build your assistant
+          Build my AI Employee
         </a>
       </div>
     </article>
@@ -735,9 +735,9 @@
   }
 
   .pain {
-    background: #ffffff;
+    background: var(--surface-card);
     border: 1px solid var(--line-ink);
-    border-radius: 18px;
+    border-radius: var(--card-radius);
     padding: 2rem 1.8rem;
   }
 
@@ -888,9 +888,9 @@
 
   .industry {
     position: relative;
-    background: #ffffff;
+    background: var(--surface-card);
     border: 1px solid var(--line-ink);
-    border-radius: 18px;
+    border-radius: var(--card-radius);
     padding: 1.8rem;
     overflow: hidden;
     transition: transform var(--dur-micro) var(--ease-out),
@@ -936,10 +936,15 @@
 
   .step {
     position: relative;
-    background: rgb(0 0 0 / 0.5);
+    background: var(--surface-card);
     border: 1px solid var(--line);
-    border-radius: 20px;
+    border-radius: var(--card-radius);
     padding: 2.4rem 1.8rem 2rem;
+  }
+
+  :global([data-theme="original"]) .step {
+    background: rgb(0 0 0 / 0.5);
+    border-radius: 20px;
   }
 
   .step__num {
@@ -970,9 +975,9 @@
 
   .quote {
     margin: 0;
-    background: #ffffff;
+    background: var(--surface-card);
     border: 1px solid var(--line-ink);
-    border-radius: 16px;
+    border-radius: var(--card-radius);
     padding: 2rem 1.8rem;
     display: flex;
     flex-direction: column;
@@ -1025,11 +1030,16 @@
   }
 
   .faq__item {
-    background: rgb(0 0 0 / 0.5);
+    background: var(--surface-card);
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: var(--card-radius);
     padding: 0 1.5rem;
     transition: border-color var(--dur-micro) var(--ease-out);
+  }
+
+  :global([data-theme="original"]) .faq__item {
+    background: rgb(0 0 0 / 0.5);
+    border-radius: 14px;
   }
 
   .faq__item[open] {
@@ -1120,8 +1130,8 @@
   .boundaries__list li {
     padding: 1.6rem 1.4rem;
     border: 1px solid var(--line-ink);
-    border-radius: 14px;
-    background: #ffffff;
+    border-radius: var(--card-radius);
+    background: var(--surface-card);
     font-size: 1rem;
     line-height: 1.5;
     color: var(--ink-dim);
@@ -1333,7 +1343,7 @@
     }
   }
 
-  /* ── Light theme: luminous sunset glass ── */
+  /* ── Light theme: luminous sunset glass across EVERY section & card ── */
   :global([data-theme="light"]) .ahero {
     background: var(--light-ground-a);
     border-bottom-color: rgb(224 148 114 / 0.28);
@@ -1343,7 +1353,36 @@
     background: radial-gradient(ellipse 62% 54% at 72% 32%, rgb(255 184 106 / 0.28), rgb(224 72 148 / 0.1) 48%, transparent 72%);
   }
 
-  :global([data-theme="light"]) .agent {
+  :global([data-theme="light"]) .ahero__backdrop {
+    opacity: 0.36;
+  }
+
+  :global([data-theme="light"]) .timeline {
+    background: var(--light-ground-b);
+    border-bottom-color: rgb(224 148 114 / 0.28);
+  }
+
+  :global([data-theme="light"]) .timeline__track::before {
+    background: linear-gradient(90deg, rgb(232 155 60 / 0.45), rgb(196 40 116 / 0.65), rgb(11 158 150 / 0.55));
+  }
+
+  :global([data-theme="light"]) .timeline__step::before {
+    background: linear-gradient(135deg, #c42874 0%, #0b9e96 100%);
+    box-shadow: 0 0 12px rgb(196 40 116 / 0.36);
+  }
+
+  :global([data-theme="light"]) .btn--accent:hover {
+    color: #fffaf6;
+  }
+
+  /* Frosted sunset glass panels with prismatic lit edges (zero dark/black boxes!) */
+  :global([data-theme="light"]) .agent,
+  :global([data-theme="light"]) .pain,
+  :global([data-theme="light"]) .industry,
+  :global([data-theme="light"]) .step,
+  :global([data-theme="light"]) .quote,
+  :global([data-theme="light"]) .faq__item,
+  :global([data-theme="light"]) .boundaries__list li {
     position: relative;
     background: var(--glass-bg);
     backdrop-filter: blur(22px) saturate(1.45);
@@ -1354,7 +1393,13 @@
     transition: box-shadow 0.35s var(--ease-out);
   }
 
-  :global([data-theme="light"]) .agent::before {
+  :global([data-theme="light"]) .agent::before,
+  :global([data-theme="light"]) .pain::before,
+  :global([data-theme="light"]) .industry::before,
+  :global([data-theme="light"]) .step::before,
+  :global([data-theme="light"]) .quote::before,
+  :global([data-theme="light"]) .faq__item::before,
+  :global([data-theme="light"]) .boundaries__list li::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -1368,13 +1413,76 @@
   }
 
   :global([data-theme="light"]) .agent:hover,
-  :global([data-theme="light"]) .agent:focus-within {
+  :global([data-theme="light"]) .agent:focus-within,
+  :global([data-theme="light"]) .pain:hover,
+  :global([data-theme="light"]) .industry:hover,
+  :global([data-theme="light"]) .step:hover,
+  :global([data-theme="light"]) .quote:hover,
+  :global([data-theme="light"]) .faq__item[open],
+  :global([data-theme="light"]) .faq__item:hover {
     box-shadow: var(--glass-shadow-hover);
   }
 
   :global([data-theme="light"]) .agent:hover::before,
-  :global([data-theme="light"]) .agent:focus-within::before {
+  :global([data-theme="light"]) .agent:focus-within::before,
+  :global([data-theme="light"]) .pain:hover::before,
+  :global([data-theme="light"]) .industry:hover::before,
+  :global([data-theme="light"]) .step:hover::before,
+  :global([data-theme="light"]) .quote:hover::before,
+  :global([data-theme="light"]) .faq__item[open]::before,
+  :global([data-theme="light"]) .faq__item:hover::before {
     background: var(--glass-edge-hover);
+  }
+
+  :global([data-theme="light"]) .agent__visual {
+    background: radial-gradient(circle, rgb(255 186 116 / 0.24) 0%, rgb(224 72 148 / 0.1) 46%, transparent 72%);
+    border-radius: 3px;
+  }
+
+  :global([data-theme="light"]) .agent--operations .agent__visual {
+    background: radial-gradient(circle, rgb(34 206 196 / 0.22) 0%, rgb(255 186 116 / 0.1) 46%, transparent 72%);
+  }
+
+  :global([data-theme="light"]) .agent__tags span {
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.68);
+    border-color: rgb(196 40 116 / 0.26);
+    color: var(--ink);
+  }
+
+  :global([data-theme="light"]) .agent--operations .agent__tags span {
+    border-color: rgb(11 158 150 / 0.3);
+  }
+
+  :global([data-theme="light"]) .pain__num {
+    color: var(--accent-fuchsia);
+  }
+
+  :global([data-theme="light"]) .industry::after {
+    background: linear-gradient(90deg, #e89b3c 0%, #c42874 52%, #0b9e96 100%);
+  }
+
+  :global([data-theme="light"]) .step__num {
+    border-radius: 2px;
+    background: linear-gradient(135deg, rgb(196 40 116 / 0.12) 0%, rgb(255 186 116 / 0.2) 100%);
+    border: 1px solid rgb(196 40 116 / 0.38);
+    color: #a61d60;
+  }
+
+  :global([data-theme="light"]) .quote__agent {
+    border-radius: 2px;
+  }
+
+  :global([data-theme="light"]) .quote__agent--acquisition {
+    background: linear-gradient(135deg, rgb(196 40 116 / 0.11) 0%, rgb(255 186 116 / 0.18) 100%);
+    border: 1px solid rgb(196 40 116 / 0.34);
+    color: #a31b5e;
+  }
+
+  :global([data-theme="light"]) .quote__agent--operations {
+    background: linear-gradient(135deg, rgb(14 176 168 / 0.13) 0%, rgb(56 232 222 / 0.22) 100%);
+    border: 1px solid rgb(11 158 150 / 0.38);
+    color: #056f69;
   }
 
   :global([data-theme="light"]) .final {
@@ -1384,5 +1492,19 @@
 
   :global([data-theme="light"]) .final__glow {
     background: radial-gradient(circle at bottom, rgb(30 206 196 / 0.18), rgb(224 72 148 / 0.1) 45%, transparent 70%);
+  }
+
+  :global([data-theme="light"]) .lead-form__field input,
+  :global([data-theme="light"]) .lead-form__field textarea {
+    background: rgb(255 255 255 / 0.86);
+    border-color: rgb(186 116 94 / 0.3);
+    border-radius: 2px;
+    color: var(--ink);
+  }
+
+  :global([data-theme="light"]) .lead-form__field input:focus-visible,
+  :global([data-theme="light"]) .lead-form__field textarea:focus-visible {
+    border-color: var(--accent-fuchsia);
+    box-shadow: 0 2px 0 0 var(--accent-cyan);
   }
 </style>
