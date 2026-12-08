@@ -1,24 +1,13 @@
 <script>
   import Seo from "$lib/Seo.svelte";
-  import VideoPanel from "$lib/VideoPanel.svelte";
+  import SunsetHero from "$lib/SunsetHero.svelte";
   import MobileActionBar from "$lib/MobileActionBar.svelte";
-  import { reveal, revealChildren, tilt, rollNumber } from "$lib/motion.js";
-  import { posterSrcset } from "$lib/videoTier.js";
+  import { reveal, revealChildren, rollNumber } from "$lib/motion.js";
   import {
     organizationSchema,
     websiteSchema,
     professionalServiceSchema,
   } from "$lib/seo/schema.js";
-
-  const calendly = "https://calendly.com/kwantumconsulting/30min";
-
-  const capabilities = [
-    "AI Audit & Efficiency Assessment",
-    "AI Employees & Agents",
-    "Workflow Automation",
-    "Mobile & Web Engineering",
-    "Security & Privacy",
-  ];
 
   const industries = [
     "Real Estate & Brokerages",
@@ -66,20 +55,17 @@
 </script>
 
 <Seo
-  title="Kwantum Tech | Software Engineering & AI Employees"
-  description="Custom web & mobile apps, AI agents, and secure infrastructure for elite fintech, crypto, and luxury teams."
+  title="Kwantum Tech | SaaS & AI Employees for Real Estate"
+  description="Custom software and AI Employees for real estate teams — answering leads, booking showings, and following up."
   image="/assets/og/og-home.png"
   keywords={[
     "software engineering firm",
-    "IT consulting",
-    "AI employees",
-    "AI agents",
+    "SaaS for real estate",
+    "AI Employees",
+    "real estate automation",
     "custom web development",
     "custom mobile app development",
-    "infrastructure architecture",
-    "performance optimization",
-    "cybersecurity consulting",
-    "fintech software development",
+    "AI Audit",
   ]}
   schema={[organizationSchema, websiteSchema, professionalServiceSchema]}
 />
@@ -88,61 +74,14 @@
   <link
     rel="preload"
     as="image"
-    imagesrcset={posterSrcset("avif")}
-    imagesizes="(max-width: 640px) 100vw, 50vw"
-    type="image/avif"
+    href="/assets/images/hero-sunset-glass-clean.jpg"
+    fetchpriority="high"
   />
 </svelte:head>
 
 <main class="page">
-  <!-- ══ 1 · HERO — tone: void ══ -->
-  <section class="hero" id="hero" aria-labelledby="hero-title">
-    <!-- The portrait master at its native aspect: a full-height window on the
-         right, cut with a sharp hairline edge. Type lives on solid black — it
-         never negotiates with the picture; only the frosted CTA plate crosses
-         the seam (measured). -->
-    <div class="hero__media" aria-hidden="true">
-      <VideoPanel sizes="(max-width: 640px) 100vw, 44vw" position="50% 42%" />
-    </div>
-
-    <div class="hero__inner">
-      <div class="hero__copy" use:revealChildren={{ step: 110 }}>
-        <p class="eyebrow hero__eyebrow">
-          Kwantum Tech <span class="hero__sep">·</span> Premium Software Engineering
-        </p>
-        <h1 id="hero-title">
-          Elevating ambition through
-          <em class="hero__key">flawless</em> digital execution.
-        </h1>
-        <p class="hero__lead">
-          Custom-built mobile and web applications engineered for visionary
-          leaders and high-impact enterprises where performance, security, and
-          discretion are non-negotiable.
-        </p>
-      </div>
-
-      <div class="hero__panel-zone">
-        <div class="cta-panel" use:tilt={{ zone: ".hero", max: 8 }} use:reveal={{ delay: 300 }}>
-          <span class="cta-panel__eyebrow">Ready to start?</span>
-          <h2 class="cta-panel__title">Make your idea a reality.</h2>
-          <p class="cta-panel__copy">
-            A 30-minute walkthrough tailored to your business — no pressure,
-            just possibilities.
-          </p>
-          <a class="btn btn--solid" href={calendly}>
-            Book a Strategy Call
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero__ticker" aria-label="Capabilities">
-      {#each capabilities as cap, i}
-        {#if i > 0}<span class="hero__tick-sep" aria-hidden="true">/</span>{/if}
-        <span>{cap}</span>
-      {/each}
-    </div>
-  </section>
+  <!-- ══ 1 · HERO — sunset glass ══ -->
+  <SunsetHero />
 
   <!-- ══ 2 · PROOF — tone: paper ══ -->
   <section class="proof" aria-labelledby="proof-title">
@@ -223,11 +162,11 @@
           <span class="services__no">02</span>
           <h3>AI Customization</h3>
           <p>
-            Custom AI assistants trained on your documents and workflows to cut
+            Custom AI Employees trained on your documents and workflows to cut
             busywork and help your team focus on higher-value work.
           </p>
           <a class="services__link" href="/ai-agents">
-            Meet the AI employees
+            Meet the AI Employees
             <span class="services__arrows" aria-hidden="true"><i>→</i><i>→</i></span>
           </a>
         </article>
@@ -311,156 +250,11 @@
   </section>
 </main>
 
-<MobileActionBar href={calendly} label="Book a Strategy Call" />
+<MobileActionBar href="/audit" label="Book My AI Audit" />
 
 <style>
   .page {
     background: var(--tone-void);
-  }
-
-  /* ═══ HERO ═══ */
-  .hero {
-    position: relative;
-    min-height: min(88vh, 980px);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    overflow: hidden;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .hero__media {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    right: 0;
-    width: min(44vw, 760px);
-    background: var(--black);
-    /* sharp edge, no gradient blend — the window is cut, not faded */
-    border-left: 1px solid var(--line-strong);
-  }
-
-  .hero__inner {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(300px, 400px);
-    align-items: center;
-    column-gap: var(--sp-5);
-    width: 100%;
-    max-width: 1360px;
-    margin: 0 auto;
-    padding: var(--sp-section) var(--gutter);
-    flex: 1;
-  }
-
-  /* keep the copy column clear of the media seam on mid-width screens */
-  .hero__copy {
-    max-width: calc(56vw - var(--gutter));
-  }
-
-  .hero__eyebrow {
-    margin-bottom: var(--sp-3);
-  }
-
-  .hero__sep {
-    color: var(--text-faint);
-    margin: 0 0.4rem;
-  }
-
-  .hero h1 {
-    font-size: var(--text-display);
-    font-weight: 600;
-    max-width: 14ch;
-    margin: 0 0 var(--sp-3);
-  }
-
-  /* the page's one highlighted word */
-  .hero__key {
-    font-style: normal;
-    color: var(--green);
-    text-shadow: var(--glow);
-  }
-
-  .hero__lead {
-    font-size: var(--text-lg);
-    line-height: 1.65;
-    max-width: 46ch;
-    color: var(--text);
-    margin: 0;
-  }
-
-  .hero__panel-zone {
-    justify-self: end;
-    width: 100%;
-    max-width: 400px;
-    /* tilt writes an inline transform on .cta-panel; the perspective lives here */
-    perspective: 900px;
-  }
-
-  /* Frosted plate, not a wash: dense enough for small type because the
-     backdrop blur makes the ground statistically flat (measured in README). */
-  .cta-panel {
-    display: grid;
-    gap: var(--sp-2);
-    justify-items: start;
-    padding: var(--sp-4) var(--sp-4) var(--sp-4);
-    border-radius: 20px;
-    border: 1px solid var(--line-strong);
-    background: rgb(0 0 0 / 0.62);
-    backdrop-filter: blur(26px) saturate(1.55);
-    -webkit-backdrop-filter: blur(26px) saturate(1.55);
-    will-change: transform;
-  }
-
-  @supports not (backdrop-filter: blur(1px)) {
-    .cta-panel {
-      background: rgb(2 6 3 / 0.96);
-    }
-  }
-
-  .cta-panel__eyebrow {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: var(--green);
-  }
-
-  .cta-panel__title {
-    font-size: var(--text-xl);
-    letter-spacing: -0.02em;
-  }
-
-  .cta-panel__copy {
-    color: var(--text-dim);
-    font-size: var(--text-sm);
-    line-height: 1.6;
-    margin: 0;
-  }
-
-  .hero__ticker {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 0.9rem;
-    padding: 1.1rem var(--gutter);
-    border-top: 1px solid var(--line);
-    background: rgb(0 0 0 / 0.55);
-    backdrop-filter: blur(20px) saturate(1.4);
-    -webkit-backdrop-filter: blur(20px) saturate(1.4);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-dim);
-  }
-
-  @supports not (backdrop-filter: blur(1px)) {
-    .hero__ticker {
-      background: rgb(0 0 0 / 0.94);
-    }
   }
 
   .hero__tick-sep {
@@ -979,33 +773,6 @@
   }
 
   @media (max-width: 900px) {
-    .hero {
-      display: block;
-    }
-
-    /* tablets down: media leaves the side and becomes a portrait band,
-       cut with the same sharp hairline */
-    .hero__media {
-      position: relative;
-      width: 100%;
-      height: 46vh;
-      border-left: 0;
-      border-bottom: 1px solid var(--line-strong);
-    }
-
-    .hero__inner {
-      grid-template-columns: 1fr;
-      row-gap: var(--sp-4);
-    }
-
-    .hero__copy {
-      max-width: none;
-    }
-
-    .hero__panel-zone {
-      justify-self: start;
-    }
-
     .proof__inner {
       grid-template-columns: 1fr;
       gap: var(--sp-4);
@@ -1028,38 +795,6 @@
   }
 
   @media (max-width: 640px) {
-    /* phone: recomposed, not shrunk — the portrait master becomes a native
-       portrait band up top, copy sits on solid void below it, and the sticky
-       action bar carries the CTA */
-    .hero {
-      min-height: 0;
-    }
-
-    .hero__media {
-      height: 42vh;
-    }
-
-    .hero__inner {
-      padding-block: clamp(2.2rem, 6vh, 4rem);
-    }
-
-    .hero h1 {
-      font-size: clamp(2.1rem, 8.6vw, 2.7rem);
-    }
-
-    .hero__lead {
-      font-size: var(--text-base);
-    }
-
-    .hero__ticker {
-      display: none;
-    }
-
-    .cta-panel {
-      max-width: none;
-      padding: var(--sp-3);
-    }
-
     .process__steps {
       grid-template-columns: 1fr;
       gap: var(--sp-3);
