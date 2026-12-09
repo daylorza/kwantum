@@ -126,15 +126,15 @@
           preserveAspectRatio="none"
           aria-hidden="true"
         >
-          <polygon points="0,0 100,10.5 100,89.5 0,100" />
+          <polygon points="0,0 100,10.7 100,89.3 0,100" />
         </svg>
 
-        <div
-          class="glass-sync"
-          class:glass-sync--reduced={reducedMotion}
-          data-phase={phase}
-          aria-hidden="true"
-        >
+        <div class="glass-plane" aria-hidden="true">
+          <div
+            class="glass-sync"
+            class:glass-sync--reduced={reducedMotion}
+            data-phase={phase}
+          >
           <div class="sync-head">
             <span class="sync-head__dot"></span>
             <span class="sync-head__label">Live Sync</span>
@@ -261,6 +261,7 @@
             </span>
             <span class="sync-tag">Illustrative</span>
           </div>
+          </div>
         </div>
       </div>
     </div>
@@ -368,16 +369,26 @@
   /* ── Tall front-center frosted glass panel (exact 2720x1530 bounds) ── */
   .glass-panel--center {
     position: absolute;
-    left: 58.8%;
-    top: 15.6%;
-    width: 15.1%;
-    height: 75.2%;
+    left: 59.4%;
+    top: 15.8%;
+    width: 16.4%;
+    height: 74.8%;
     z-index: 4;
     pointer-events: none;
+    container-type: size;
+  }
+
+  /* Child of the container-type: size slab so cqw = exact pixel width of the glass pane.
+     Vanishing point of the physical glass slab is 4.25 * W_slab from center:
+     perspective(472cqw) * cot(48deg) = 472 * 0.9004 = 425cqw (exact match at every viewport). */
+  .glass-plane {
+    position: absolute;
+    inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    perspective: 760px;
+    perspective: 472cqw;
+    perspective-origin: 50% 50%;
   }
 
   .glass-panel__outline {
@@ -391,41 +402,41 @@
 
   .glass-panel__outline polygon {
     fill: transparent;
-    stroke: rgb(255 247 238 / 0.16);
+    stroke: rgb(255 247 238 / 0.14);
     stroke-width: 1;
     vector-effect: non-scaling-stroke;
   }
 
   .sunset-hero--dark .glass-panel__outline polygon {
-    stroke: rgb(156 234 228 / 0.2);
+    stroke: rgb(156 234 228 / 0.18);
   }
 
-  /* ── Etched vertical integration pipeline aligned in perspective on the glass ── */
+  /* ── Etched vertical integration pipeline locked flush to the 3D glass plane ── */
   .glass-sync {
     position: relative;
-    width: 82%;
-    max-width: 214px;
-    padding: 0.9rem 0.78rem 0.78rem;
+    width: 118%;
+    padding: 1.05rem 0.9rem 0.9rem;
     display: flex;
     flex-direction: column;
-    gap: 0.72rem;
-    transform: rotateY(17deg) translateY(1%);
+    gap: 0.78rem;
+    transform: rotateY(48deg);
     transform-origin: center center;
-    color: rgb(255 250 245 / 0.94);
+    backface-visibility: hidden;
+    color: rgb(255 250 245 / 0.95);
     background: linear-gradient(
       165deg,
-      rgb(22 14 17 / 0.36) 0%,
-      rgb(22 14 17 / 0.2) 52%,
-      rgb(16 14 20 / 0.34) 100%
+      rgb(22 14 17 / 0.3) 0%,
+      rgb(22 14 17 / 0.16) 52%,
+      rgb(16 14 20 / 0.28) 100%
     );
-    border: 1px solid rgb(255 248 240 / 0.22);
-    border-top-color: rgb(255 220 184 / 0.44);
-    border-bottom-color: rgb(134 232 224 / 0.34);
-    backdrop-filter: blur(7px) saturate(1.12);
-    -webkit-backdrop-filter: blur(7px) saturate(1.12);
+    border: 1px solid rgb(255 248 240 / 0.24);
+    border-top-color: rgb(255 220 184 / 0.46);
+    border-bottom-color: rgb(134 232 224 / 0.36);
+    backdrop-filter: blur(6px) saturate(1.1);
+    -webkit-backdrop-filter: blur(6px) saturate(1.1);
     box-shadow:
-      inset 0 1px 0 rgb(255 252 248 / 0.18),
-      0 14px 36px -18px rgb(12 6 8 / 0.55);
+      inset 0 1px 0 rgb(255 252 248 / 0.2),
+      0 14px 36px -20px rgb(12 6 8 / 0.48);
   }
 
   .sunset-hero--dark .glass-sync {
@@ -476,8 +487,8 @@
   .sync-node {
     display: flex;
     align-items: center;
-    gap: 0.62rem;
-    padding: 0.5rem 0.56rem;
+    gap: 0.66rem;
+    padding: 0.62rem 0.62rem;
     border: 1px solid rgb(255 248 240 / 0.16);
     background: rgb(255 250 245 / 0.04);
     transition:
@@ -633,7 +644,7 @@
   /* Vertical etched connector tracks with gliding light packet */
   .sync-track {
     position: relative;
-    height: 30px;
+    height: 36px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -892,15 +903,15 @@
     }
 
     .glass-sync {
-      width: 90%;
-      padding: 0.72rem 0.62rem 0.64rem;
+      width: 118%;
+      padding: 0.78rem 0.68rem 0.68rem;
       gap: 0.56rem;
-      transform: rotateY(12deg);
+      transform: rotateY(48deg);
     }
 
     .sync-node {
-      gap: 0.48rem;
-      padding: 0.42rem 0.44rem;
+      gap: 0.5rem;
+      padding: 0.48rem 0.48rem;
     }
 
     .sync-icon {
@@ -914,11 +925,11 @@
     }
 
     .sync-node__title {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
     }
 
     .sync-track {
-      height: 22px;
+      height: 24px;
     }
 
     .sync-track__line {
@@ -948,21 +959,33 @@
       transform: translate(-66%, -50%);
     }
 
-    .glass-panel--center {
+    .glass-plane {
       align-items: flex-end;
-      padding-bottom: 5%;
+      padding-bottom: 15%;
     }
 
     .glass-sync {
-      width: 92%;
-      max-width: 196px;
-      transform: rotateY(8deg);
-      padding: 0.65rem 0.58rem 0.58rem;
-      gap: 0.48rem;
+      width: 114%;
+      transform: rotateY(48deg);
+      padding: 0.58rem 0.54rem 0.54rem;
+      gap: 0.42rem;
+    }
+
+    .sync-head {
+      padding-bottom: 0.34rem;
+    }
+
+    .sync-node {
+      padding: 0.38rem 0.44rem;
+      gap: 0.46rem;
     }
 
     .sync-track {
-      height: 18px;
+      height: 16px;
+    }
+
+    .sync-foot {
+      padding-top: 0.32rem;
     }
 
     .sunset-copy {
