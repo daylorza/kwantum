@@ -272,8 +272,7 @@
     <div class="sunset-copy__inner">
       <div class="sunset-copy__top">
         <h1 id="hero-title" class="sunset-title">
-          SaaS and<br />
-          AI Tools<br />
+          <span class="sunset-title__lead">SaaS and AI Tools</span><br />
           for your small business.
         </h1>
         <p class="sunset-sub">
@@ -839,13 +838,17 @@
 
   .sunset-title {
     font-family: var(--font-display);
-    font-size: clamp(2.85rem, 4.45vw, 4.7rem);
+    font-size: clamp(2.55rem, 4.1vw, 4.35rem);
     font-weight: 300;
-    line-height: 1.06;
+    line-height: 1.07;
     letter-spacing: -0.025em;
     color: #f7f1e8;
     margin: 0 0 1.25rem;
     text-shadow: 0 2px 24px rgb(16 10 8 / 0.24);
+  }
+
+  .sunset-title__lead {
+    white-space: nowrap;
   }
 
   .sunset-sub {
@@ -980,7 +983,7 @@
     /* Place etched animation squarely in the midpoint between top copy and bottom CTA */
     .glass-plane {
       align-items: center;
-      padding-top: 14%;
+      padding-top: 8%;
       padding-bottom: 0;
     }
 
@@ -1039,8 +1042,8 @@
     }
 
     .sunset-title {
-      font-size: clamp(1.98rem, 8.2vw, 2.38rem);
-      line-height: 1.04;
+      font-size: clamp(1.75rem, 7.6vw, 2.25rem);
+      line-height: 1.08;
       margin: 0;
     }
 
