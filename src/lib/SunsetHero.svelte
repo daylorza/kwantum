@@ -1577,16 +1577,16 @@
       padding-top: 0.3rem;
     }
 
-    /* 3-tier mobile rhythm: top copy over ceiling/transom, middle flat glass sync, bottom CTA inside glass slab */
+    /* 3-tier mobile rhythm: H1 balanced cleanly in ceiling band, middle flat glass sync, bottom CTA inside glass slab */
     .sunset-copy {
       align-items: stretch;
       justify-content: center;
-      padding: 4.7rem 1.25rem 11.4rem;
+      padding: clamp(5.35rem, 10.7svh, 5.9rem) 1.25rem 11.4rem;
       background: linear-gradient(
         to bottom,
-        rgb(16 11 11 / 0.72) 0%,
-        rgb(16 11 11 / 0.48) 22%,
-        rgb(16 11 11 / 0.04) 34%,
+        rgb(16 11 11 / 0.68) 0%,
+        rgb(16 11 11 / 0.42) 22%,
+        rgb(16 11 11 / 0.04) 32%,
         rgb(16 11 11 / 0) 72%,
         rgb(16 11 11 / 0.22) 100%
       );
@@ -1604,20 +1604,17 @@
 
     .sunset-copy__top {
       align-items: center;
-      gap: 0.4rem;
+      gap: 0;
     }
 
     .sunset-title {
-      font-size: clamp(1.62rem, 7vw, 2.1rem);
-      line-height: 1.05;
+      font-size: clamp(1.75rem, 7.6vw, 2.22rem);
+      line-height: 1.07;
       margin: 0;
     }
 
     .sunset-sub {
-      font-size: 0.82rem;
-      line-height: 1.4;
-      margin: 0;
-      max-width: 32ch;
+      display: none;
     }
 
     /* Keep CTA + guarantee neatly within both vertical edges & above bottom rail of the glass slab */
