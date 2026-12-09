@@ -15,28 +15,61 @@
     { href: "/contact", label: "Contact" },
   ];
 
+  const aiToolsLinks = [
+    { href: "/ai-agents", label: "AI Employees", note: "24/7 automation" },
+    { href: "/audit", label: "AI Audit", note: "Workflow scorecard" },
+  ];
+
   const redesignLinks = [
     { href: "/apps", label: "SaaS & Apps" },
-    { href: "/ai-agents", label: "AI Employees" },
+    { id: "ai-tools", label: "AI Tools", children: aiToolsLinks },
     { href: "/real-estate", label: "Real Estate" },
-    { href: "/audit", label: "AI Audit" },
     { href: "/contact", label: "Contact" },
   ];
 
   let open = $state(false);
+  let aiToolsOpen = $state(false);
+  let mobileAiToolsOpen = $state(false);
   let themeOpen = $state(false);
   let mobileThemeOpen = $state(false);
   let scrolled = $state(false);
+  let aiToolsCloseTimer = 0;
 
   const closeAll = () => {
     open = false;
+    aiToolsOpen = false;
+    mobileAiToolsOpen = false;
     themeOpen = false;
     mobileThemeOpen = false;
+    if (aiToolsCloseTimer) {
+      window.clearTimeout(aiToolsCloseTimer);
+      aiToolsCloseTimer = 0;
+    }
   };
+
+  function openAiTools() {
+    if (aiToolsCloseTimer) {
+      window.clearTimeout(aiToolsCloseTimer);
+      aiToolsCloseTimer = 0;
+    }
+    themeOpen = false;
+    aiToolsOpen = true;
+  }
+
+  function scheduleCloseAiTools() {
+    if (aiToolsCloseTimer) window.clearTimeout(aiToolsCloseTimer);
+    aiToolsCloseTimer = window.setTimeout(() => {
+      aiToolsOpen = false;
+      aiToolsCloseTimer = 0;
+    }, 130);
+  }
 
   let currentPath = $derived($page.url.pathname);
   let isHome = $derived(
     currentPath === "/" || currentPath === "/preview" || currentPath === "/real-estate"
+  );
+  let isAiToolsActive = $derived(
+    aiToolsLinks.some((child) => currentPath === child.href)
   );
   let theme = $derived(themeState.current);
   let isOriginal = $derived(theme === "original");
@@ -53,6 +86,9 @@
   function handleWindowClick(e) {
     if (themeOpen && !(e.target instanceof Element && e.target.closest(".theme-menu"))) {
       themeOpen = false;
+    }
+    if (aiToolsOpen && !(e.target instanceof Element && e.target.closest(".nav-dropdown"))) {
+      aiToolsOpen = false;
     }
   }
 
@@ -99,14 +135,71 @@
         {#if isRedesign && i > 0}
           <span class="site-nav__dot" aria-hidden="true">·</span>
         {/if}
-        <a
-          class="site-nav__link"
-          class:site-nav__link--active={currentPath === link.href}
-          aria-current={currentPath === link.href ? "page" : undefined}
-          href={link.href}
-        >
-          {link.label}
-        </a>
+
+        {#if link.children}
+          <!-- Hoverable & clickable AI Tools dropdown -->
+          <div
+            class="nav-dropdown"
+            role="presentation"
+            onmouseenter={openAiTools}
+            onmouseleave={scheduleCloseAiTools}
+          >
+            <button
+              type="button"
+              class="site-nav__link nav-dropdown__trigger"
+              class:site-nav__link--active={isAiToolsActive}
+              class:theme-menu__trigger--open={aiToolsOpen}
+              aria-haspopup="menu"
+              aria-expanded={aiToolsOpen}
+              aria-controls="desktop-ai-tools-submenu"
+              onclick={(e) => {
+                e.stopPropagation();
+                themeOpen = false;
+                aiToolsOpen = !aiToolsOpen;
+              }}
+            >
+              <span>{link.label}</span>
+              <svg class="theme-menu__chev" viewBox="0 0 10 6" aria-hidden="true">
+                <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" />
+              </svg>
+            </button>
+
+            {#if aiToolsOpen}
+              <div
+                id="desktop-ai-tools-submenu"
+                class="theme-submenu nav-dropdown__menu"
+                role="menu"
+                aria-label="AI Tools"
+              >
+                {#each link.children as child}
+                  <a
+                    href={child.href}
+                    role="menuitem"
+                    class="theme-submenu__item nav-dropdown__item"
+                    class:theme-submenu__item--active={currentPath === child.href}
+                    aria-current={currentPath === child.href ? "page" : undefined}
+                    onclick={closeAll}
+                  >
+                    <span class="theme-submenu__text">
+                      <span class="theme-submenu__label">{child.label}</span>
+                      <span class="theme-submenu__note">{child.note}</span>
+                    </span>
+                    <span class="nav-dropdown__arrow" aria-hidden="true">→</span>
+                  </a>
+                {/each}
+              </div>
+            {/if}
+          </div>
+        {:else}
+          <a
+            class="site-nav__link"
+            class:site-nav__link--active={currentPath === link.href}
+            aria-current={currentPath === link.href ? "page" : undefined}
+            href={link.href}
+          >
+            {link.label}
+          </a>
+        {/if}
       {/each}
 
       {#if isRedesign}
@@ -124,6 +217,7 @@
           aria-controls="desktop-theme-submenu"
           onclick={(e) => {
             e.stopPropagation();
+            aiToolsOpen = false;
             themeOpen = !themeOpen;
           }}
         >
@@ -200,15 +294,57 @@
       aria-label="Mobile"
     >
       {#each activeLinks as link}
-        <a
-          class="mobile-nav__link"
-          class:mobile-nav__link--active={currentPath === link.href}
-          aria-current={currentPath === link.href ? "page" : undefined}
-          href={link.href}
-          onclick={closeAll}
-        >
-          {link.label}
-        </a>
+        {#if link.children}
+          <div class="mobile-theme">
+            <button
+              type="button"
+              class="mobile-nav__link mobile-theme__trigger"
+              class:mobile-nav__link--active={isAiToolsActive}
+              aria-expanded={mobileAiToolsOpen}
+              aria-controls="mobile-ai-tools-submenu"
+              onclick={() => (mobileAiToolsOpen = !mobileAiToolsOpen)}
+            >
+              <span class="mobile-theme__left">
+                <span>{link.label}</span>
+              </span>
+              <svg
+                class="theme-menu__chev"
+                class:theme-menu__chev--open={mobileAiToolsOpen}
+                viewBox="0 0 10 6"
+                aria-hidden="true"
+              >
+                <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" />
+              </svg>
+            </button>
+
+            {#if mobileAiToolsOpen}
+              <div id="mobile-ai-tools-submenu" class="mobile-theme__list">
+                {#each link.children as child}
+                  <a
+                    href={child.href}
+                    class="mobile-theme__option mobile-subnav__link"
+                    class:mobile-theme__option--active={currentPath === child.href}
+                    aria-current={currentPath === child.href ? "page" : undefined}
+                    onclick={closeAll}
+                  >
+                    <span>{child.label}</span>
+                    <span class="mobile-theme__note">{child.note}</span>
+                  </a>
+                {/each}
+              </div>
+            {/if}
+          </div>
+        {:else}
+          <a
+            class="mobile-nav__link"
+            class:mobile-nav__link--active={currentPath === link.href}
+            aria-current={currentPath === link.href ? "page" : undefined}
+            href={link.href}
+            onclick={closeAll}
+          >
+            {link.label}
+          </a>
+        {/if}
       {/each}
 
       <!-- Mobile Theme submenu -->
@@ -388,18 +524,52 @@
     color: var(--black);
   }
 
-  /* ── Theme Submenu (desktop) ── */
+  /* ── Desktop Dropdowns (AI Tools + Theme) ── */
+  .nav-dropdown,
   .theme-menu {
     position: relative;
     display: inline-flex;
     align-items: center;
   }
 
+  .nav-dropdown__trigger,
   .theme-menu__trigger {
     display: inline-flex;
     align-items: center;
     gap: 0.42rem;
     white-space: nowrap;
+  }
+
+  .nav-dropdown__menu {
+    left: 0;
+    right: auto;
+    min-width: 224px;
+  }
+
+  /* Invisible hover bridge across the vertical gap so moving cursor from trigger
+     down into submenu items never flickers or closes the dropdown. */
+  .nav-dropdown__menu::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -0.85rem;
+    height: 0.85rem;
+  }
+
+  .nav-dropdown__item {
+    text-decoration: none;
+  }
+
+  .nav-dropdown__arrow {
+    font-size: 0.78rem;
+    opacity: 0.48;
+    transition: transform 0.18s var(--ease-out), opacity 0.18s var(--ease-out);
+  }
+
+  .nav-dropdown__item:hover .nav-dropdown__arrow {
+    opacity: 0.92;
+    transform: translateX(2px);
   }
 
   .theme-menu__chev {
@@ -849,6 +1019,7 @@
     font-size: 0.88rem;
     cursor: pointer;
     text-align: left;
+    text-decoration: none;
   }
 
   .mobile-theme__option--active {
