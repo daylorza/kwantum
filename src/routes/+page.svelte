@@ -249,7 +249,7 @@
           business more efficient — 45 minutes, one written plan, 5+ hours back
           a week.
         </p>
-        <a class="btn btn--solid" href="/audit">Get your AI Audit</a>
+        <a class="btn btn--solid" href="/audit#book">Get your AI Audit</a>
       </div>
       <div class="audit__stat" use:reveal={{ delay: 150 }}>
         <span class="audit__stat-label">Hours handed back</span>
@@ -261,7 +261,7 @@
 </main>
 
 <MobileActionBar
-  href={theme === "original" ? calendly : "/audit"}
+  href={theme === "original" ? calendly : "/audit#book"}
   label={theme === "original" ? "Book a Strategy Call" : "Book My AI Audit"}
 />
 

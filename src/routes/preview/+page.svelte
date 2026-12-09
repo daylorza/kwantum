@@ -104,7 +104,7 @@
           Custom software that answers leads, books showings, and follows up.
         </p>
         <div class="sunset-action">
-          <a class="sunset-btn" href="/audit">Book My AI Audit</a>
+          <a class="sunset-btn" href="/audit#book">Book My AI Audit</a>
           <p class="sunset-guarantee">
             Drag or click any glass wing to revolve · <a href="/">Back to homepage</a>
           </p>

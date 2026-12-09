@@ -86,7 +86,7 @@
           built for brokerages and teams that cannot afford missed inquiries.
         </p>
         <div class="re-hero__actions">
-          <a class="re-cta" href="/audit">Book My AI Audit</a>
+          <a class="re-cta" href="/audit#book">Book My AI Audit</a>
           <p class="re-hero__note">5+ hours found or you don't pay.</p>
         </div>
       </div>
@@ -196,7 +196,7 @@
   </section>
 </main>
 
-<MobileActionBar href="/audit" label="Book My AI Audit" />
+<MobileActionBar href="/audit#book" label="Book My AI Audit" />
 
 <style>
   .re-page {

@@ -3,7 +3,7 @@
   import mark from "$lib/assets/logo/kwantum-mark.svg";
   import markWhite from "$lib/assets/logo/kwantum-mark-white.svg";
   import { page } from "$app/stores";
-  import { themeState, THEMES } from "$lib/theme.svelte.js";
+  import { themeState } from "$lib/theme.svelte.js";
 
   const calendly = "https://calendly.com/kwantumconsulting/30min";
 
@@ -30,8 +30,6 @@
   let open = $state(false);
   let aiToolsOpen = $state(false);
   let mobileAiToolsOpen = $state(false);
-  let themeOpen = $state(false);
-  let mobileThemeOpen = $state(false);
   let scrolled = $state(false);
   let aiToolsCloseTimer = 0;
 
@@ -39,8 +37,6 @@
     open = false;
     aiToolsOpen = false;
     mobileAiToolsOpen = false;
-    themeOpen = false;
-    mobileThemeOpen = false;
     if (aiToolsCloseTimer) {
       window.clearTimeout(aiToolsCloseTimer);
       aiToolsCloseTimer = 0;
@@ -52,7 +48,6 @@
       window.clearTimeout(aiToolsCloseTimer);
       aiToolsCloseTimer = 0;
     }
-    themeOpen = false;
     aiToolsOpen = true;
   }
 
@@ -76,17 +71,8 @@
   let isRedesign = $derived(!isOriginal);
   let isHeroOverlay = $derived(isRedesign && isHome && !scrolled);
   let activeLinks = $derived(isOriginal ? originalLinks : redesignLinks);
-  let activeThemeMeta = $derived(THEMES.find((t) => t.id === theme) ?? THEMES[0]);
-
-  function selectTheme(id) {
-    themeState.set(id);
-    themeOpen = false;
-  }
 
   function handleWindowClick(e) {
-    if (themeOpen && !(e.target instanceof Element && e.target.closest(".theme-menu"))) {
-      themeOpen = false;
-    }
     if (aiToolsOpen && !(e.target instanceof Element && e.target.closest(".nav-dropdown"))) {
       aiToolsOpen = false;
     }
@@ -154,7 +140,6 @@
               aria-controls="desktop-ai-tools-submenu"
               onclick={(e) => {
                 e.stopPropagation();
-                themeOpen = false;
                 aiToolsOpen = !aiToolsOpen;
               }}
             >
@@ -202,62 +187,6 @@
         {/if}
       {/each}
 
-      {#if isRedesign}
-        <span class="site-nav__dot" aria-hidden="true">·</span>
-      {/if}
-
-      <!-- Theme submenu inside nav -->
-      <div class="theme-menu">
-        <button
-          type="button"
-          class="site-nav__link theme-menu__trigger"
-          class:theme-menu__trigger--open={themeOpen}
-          aria-haspopup="menu"
-          aria-expanded={themeOpen}
-          aria-controls="desktop-theme-submenu"
-          onclick={(e) => {
-            e.stopPropagation();
-            aiToolsOpen = false;
-            themeOpen = !themeOpen;
-          }}
-        >
-          <span class="theme-dot theme-dot--{theme}" aria-hidden="true"></span>
-          <span>Theme</span>
-          <svg class="theme-menu__chev" viewBox="0 0 10 6" aria-hidden="true">
-            <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" />
-          </svg>
-        </button>
-
-        {#if themeOpen}
-          <div
-            id="desktop-theme-submenu"
-            class="theme-submenu"
-            role="menu"
-            aria-label="Color theme"
-          >
-            {#each THEMES as item}
-              <button
-                type="button"
-                role="menuitemradio"
-                aria-checked={theme === item.id}
-                class="theme-submenu__item"
-                class:theme-submenu__item--active={theme === item.id}
-                onclick={() => selectTheme(item.id)}
-              >
-                <span class="theme-dot theme-dot--{item.id}" aria-hidden="true"></span>
-                <span class="theme-submenu__text">
-                  <span class="theme-submenu__label">{item.label}</span>
-                  <span class="theme-submenu__note">{item.note}</span>
-                </span>
-                {#if theme === item.id}
-                  <span class="theme-submenu__check" aria-hidden="true">✓</span>
-                {/if}
-              </button>
-            {/each}
-          </div>
-        {/if}
-      </div>
-
       {#if isOriginal}
         <a class="site-nav__cta" href={calendly} target="_blank" rel="noopener">
           Book a Call
@@ -266,7 +195,7 @@
     </nav>
 
     {#if isRedesign}
-      <a class="sunset-cta" href="/audit">Book an AI Audit</a>
+      <a class="sunset-cta" href="/audit#book">Book an AI Audit</a>
     {/if}
 
     <button
@@ -347,55 +276,8 @@
         {/if}
       {/each}
 
-      <!-- Mobile Theme submenu -->
-      <div class="mobile-theme">
-        <button
-          type="button"
-          class="mobile-nav__link mobile-theme__trigger"
-          aria-expanded={mobileThemeOpen}
-          aria-controls="mobile-theme-submenu"
-          onclick={() => (mobileThemeOpen = !mobileThemeOpen)}
-        >
-          <span class="mobile-theme__left">
-            <span class="theme-dot theme-dot--{theme}" aria-hidden="true"></span>
-            <span>Theme</span>
-            <span class="mobile-theme__current">{activeThemeMeta.label}</span>
-          </span>
-          <svg
-            class="theme-menu__chev"
-            class:theme-menu__chev--open={mobileThemeOpen}
-            viewBox="0 0 10 6"
-            aria-hidden="true"
-          >
-            <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square" />
-          </svg>
-        </button>
-
-        {#if mobileThemeOpen}
-          <div id="mobile-theme-submenu" class="mobile-theme__list" role="radiogroup" aria-label="Color theme">
-            {#each THEMES as item}
-              <button
-                type="button"
-                role="radio"
-                aria-checked={theme === item.id}
-                class="mobile-theme__option"
-                class:mobile-theme__option--active={theme === item.id}
-                onclick={() => {
-                  selectTheme(item.id);
-                  open = false;
-                }}
-              >
-                <span class="theme-dot theme-dot--{item.id}" aria-hidden="true"></span>
-                <span>{item.label}</span>
-                <span class="mobile-theme__note">{item.note}</span>
-              </button>
-            {/each}
-          </div>
-        {/if}
-      </div>
-
       {#if isRedesign}
-        <a class="mobile-nav__cta mobile-nav__cta--redesign" href="/audit" onclick={closeAll}>
+        <a class="mobile-nav__cta mobile-nav__cta--redesign" href="/audit#book" onclick={closeAll}>
           Book an AI Audit
         </a>
       {:else}
@@ -524,16 +406,14 @@
     color: var(--black);
   }
 
-  /* ── Desktop Dropdowns (AI Tools + Theme) ── */
-  .nav-dropdown,
-  .theme-menu {
+  /* ── Desktop Dropdown (AI Tools) ── */
+  .nav-dropdown {
     position: relative;
     display: inline-flex;
     align-items: center;
   }
 
-  .nav-dropdown__trigger,
-  .theme-menu__trigger {
+  .nav-dropdown__trigger {
     display: inline-flex;
     align-items: center;
     gap: 0.42rem;
@@ -582,29 +462,6 @@
   .theme-menu__trigger--open .theme-menu__chev,
   .theme-menu__chev--open {
     transform: rotate(180deg);
-  }
-
-  .theme-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    border: 1px solid rgb(255 255 255 / 0.35);
-  }
-
-  .theme-dot--light {
-    background: linear-gradient(135deg, #f5cfa0 0%, #d47b96 100%);
-    border-color: rgb(156 61 104 / 0.45);
-  }
-
-  .theme-dot--dark {
-    background: linear-gradient(135deg, #161822 0%, #7ce4dc 100%);
-    border-color: rgb(124 228 220 / 0.6);
-  }
-
-  .theme-dot--original {
-    background: linear-gradient(135deg, #000000 30%, #00ff41 100%);
-    border-color: rgb(0 255 65 / 0.65);
   }
 
   .theme-submenu {
@@ -669,11 +526,6 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     opacity: 0.62;
-  }
-
-  .theme-submenu__check {
-    font-size: 0.78rem;
-    color: var(--green);
   }
 
   /* ── Redesign Header (Light & Dark themes across all pages) ── */
@@ -988,14 +840,6 @@
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-  }
-
-  .mobile-theme__current {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    opacity: 0.62;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
   }
 
   .mobile-theme__list {

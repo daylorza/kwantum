@@ -1,7 +1,7 @@
 <script>
   import mark from "$lib/assets/logo/kwantum-mark.svg";
   import markWhite from "$lib/assets/logo/kwantum-mark-white.svg";
-  import { themeState } from "$lib/theme.svelte.js";
+  import { themeState, THEMES } from "$lib/theme.svelte.js";
 
   let theme = $derived(themeState.current);
   let isOriginal = $derived(theme === "original");
@@ -48,6 +48,27 @@
 
   <div class="footer__base">
     <span>© 2026 Kwantum Consulting LLC. All rights reserved.</span>
+
+    <!-- Subtle, tucked-away theme switcher (persists in localStorage) -->
+    <div class="footer__theme" role="radiogroup" aria-label="Color theme">
+      <span class="footer__theme-label">Theme</span>
+      <div class="footer__theme-group">
+        {#each THEMES as item}
+          <button
+            type="button"
+            role="radio"
+            aria-checked={theme === item.id}
+            class="footer__theme-btn"
+            class:footer__theme-btn--active={theme === item.id}
+            onclick={() => themeState.set(item.id)}
+          >
+            <span class="footer__theme-dot footer__theme-dot--{item.id}" aria-hidden="true"></span>
+            <span>{item.label}</span>
+          </button>
+        {/each}
+      </div>
+    </div>
+
     <span>Built for ambitious teams <b aria-hidden="true">✦</b></span>
   </div>
 </footer>
@@ -176,13 +197,97 @@
     margin: 0 auto;
     padding: 1.25rem var(--gutter);
     display: flex;
+    align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 1rem;
     border-top: 1px solid var(--line);
     color: var(--text-faint);
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     letter-spacing: 0.08em;
+  }
+
+  .footer__theme {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .footer__theme-label {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    opacity: 0.78;
+  }
+
+  .footer__theme-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.18rem;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: rgb(255 255 255 / 0.03);
+  }
+
+  :global([data-theme="light"]) .footer__theme-group {
+    background: rgb(255 255 255 / 0.55);
+    border-color: rgb(206 132 104 / 0.28);
+  }
+
+  .footer__theme-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.34rem;
+    padding: 0.24rem 0.52rem;
+    border: 1px solid transparent;
+    border-radius: 1px;
+    background: transparent;
+    color: var(--text-faint);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.18s var(--ease-out), background 0.18s var(--ease-out), border-color 0.18s var(--ease-out);
+  }
+
+  .footer__theme-btn:hover {
+    color: var(--text);
+  }
+
+  .footer__theme-btn--active {
+    color: var(--text);
+    background: rgb(255 255 255 / 0.08);
+    border-color: var(--line-strong);
+  }
+
+  :global([data-theme="light"]) .footer__theme-btn--active {
+    background: rgb(255 255 255 / 0.9);
+    border-color: rgb(196 40 116 / 0.32);
+    color: #161110;
+  }
+
+  .footer__theme-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .footer__theme-dot--light {
+    background: linear-gradient(135deg, #f5cfa0 0%, #d47b96 100%);
+  }
+
+  .footer__theme-dot--dark {
+    background: linear-gradient(135deg, #161822 0%, #7ce4dc 100%);
+  }
+
+  .footer__theme-dot--original {
+    background: linear-gradient(135deg, #000000 30%, #00ff41 100%);
   }
 
   .footer__base b {
@@ -200,7 +305,8 @@
 
     .footer__base {
       flex-direction: column;
-      gap: 0.4rem;
+      align-items: flex-start;
+      gap: 0.75rem;
     }
   }
 </style>
