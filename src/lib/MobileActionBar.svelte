@@ -63,6 +63,27 @@
       transition: transform 0.45s var(--ease-out);
     }
 
+    :global([data-theme="light"]) .bar {
+      background: linear-gradient(
+        90deg,
+        rgb(255 253 251 / 0.9) 0%,
+        rgb(255 246 238 / 0.88) 54%,
+        rgb(242 253 252 / 0.9) 100%
+      );
+      border-top-color: rgb(224 148 114 / 0.34);
+      box-shadow: 0 -10px 30px -16px rgb(120 56 40 / 0.22);
+    }
+
+    :global([data-theme="light"]) .bar__cta {
+      border-radius: 2px;
+      font-weight: 500;
+      box-shadow: 0 8px 22px -12px rgb(24 18 16 / 0.45);
+    }
+
+    :global([data-theme="dark"]) .bar__cta {
+      border-radius: 2px;
+    }
+
     @supports not (backdrop-filter: blur(1px)) {
       .bar {
         background: var(--tone-void);

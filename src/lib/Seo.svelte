@@ -8,19 +8,19 @@
 	// Site-wide default keywords, used when a page doesn't provide its own.
 	const DEFAULT_KEYWORDS = [
 		'Kwantum Tech',
-		'software engineering',
-		'IT consulting',
-		'AI employees',
-		'AI agents',
-		'business automation'
+		'custom SaaS',
+		'AI Tools',
+		'AI Employees',
+		'AI Audit',
+		'small business automation'
 	];
 
 	let {
-		title = 'Kwantum Tech | IT Consulting & AI Employees',
-		description = 'Kwantum Tech delivers modern IT consulting, cloud architecture, cybersecurity, and premium AI employees that work for your business 24/7.',
+		title = 'Kwantum Tech | SaaS & AI Tools for Your Small Business',
+		description = 'Custom software, AI Tools, and AI Employees for small businesses and real estate teams — answering leads, booking appointments, and following up.',
 		// Path (relative to /static) or absolute URL to the share image (1200x630 recommended)
 		image = '/assets/og/og-home.png',
-		imageAlt = 'Kwantum Tech — AI Employees, IT Consulting & Automation',
+		imageAlt = 'Kwantum Tech — SaaS, AI Tools & Automation',
 		// 'website' for landing pages, 'article' for blog posts, etc.
 		type = 'website',
 		siteName = 'Kwantum Tech',

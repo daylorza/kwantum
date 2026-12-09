@@ -15,16 +15,19 @@
     {
       id: "crm",
       source: "CRM",
+      sub: "Software",
       result: "Lead Synced",
     },
     {
-      id: "portal",
-      source: "Portal",
-      result: "Showing Booked",
+      id: "calendar",
+      source: "Calendar",
+      sub: "Booking",
+      result: "Appt Booked",
     },
     {
       id: "inbox",
       source: "Inbox",
+      sub: "Messages",
       result: "Follow-up Sent",
     },
   ];
@@ -104,21 +107,25 @@
        share one exact coordinate space at every viewport size. -->
   <div class="sunset-scene">
     <div class="sunset-stage">
-      <img
-        class="sunset-bg"
-        src="/assets/images/hero-sunset-glass-clean.jpg"
-        alt=""
-        width="2720"
-        height="1530"
-        fetchpriority="high"
-        decoding="async"
-      />
+      <picture class="sunset-picture">
+        <source srcset="/assets/images/hero-sunset-glass-clean.avif" type="image/avif" />
+        <source srcset="/assets/images/hero-sunset-glass-clean.webp" type="image/webp" />
+        <img
+          class="sunset-bg"
+          src="/assets/images/hero-sunset-glass-clean.jpg"
+          alt=""
+          width="2720"
+          height="1530"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
 
       <!-- ── Tall front-center frosted glass panel: etched live integration flow ── -->
       <div
         class="glass-panel glass-panel--center"
         role="img"
-        aria-label="Illustrative integration flow: software such as CRM, listing portals, and inbox syncs through an AI Employee directly to the broker."
+        aria-label="Illustrative integration flow: software such as CRM, calendar, and inbox syncs through an AI Employee directly to your team."
       >
         <svg
           class="glass-panel__outline"
@@ -141,7 +148,7 @@
           </div>
 
           <div class="sync-pipeline">
-            <!-- Node 1: Source software (CRM / Portal / Inbox) -->
+            <!-- Node 1: Source software (CRM / Calendar / Inbox) -->
             <div
               class="sync-node sync-node--source"
               class:is-active={phase === "source"}
@@ -155,12 +162,12 @@
                     <path d="M5 6.5v5.2c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8V6.5" stroke="currentColor" stroke-width="1.5" />
                     <path d="M5 11.7v5.3c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8v-5.3" stroke="currentColor" stroke-width="1.5" />
                   </svg>
-                {:else if currentBeat.id === "portal"}
-                  <!-- Portal: clean architectural property listing icon -->
+                {:else if currentBeat.id === "calendar"}
+                  <!-- Calendar: crisp appointment booking grid icon -->
                   <svg viewBox="0 0 24 24" fill="none">
-                    <path d="M4 11.2L12 4.5l8 6.7" stroke="currentColor" stroke-width="1.55" stroke-linecap="square" />
-                    <path d="M6.5 9.8V19h11V9.8" stroke="currentColor" stroke-width="1.5" />
-                    <path d="M10.2 19v-4.6h3.6V19" stroke="currentColor" stroke-width="1.45" />
+                    <rect x="3.5" y="5" width="17" height="15" rx="1" stroke="currentColor" stroke-width="1.5" />
+                    <path d="M8 3.2V6.8M16 3.2V6.8M3.5 9.8h17" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+                    <path d="M9 14.2l2 2 4.2-4.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
                   </svg>
                 {:else}
                   <!-- Inbox: crisp envelope icon -->
@@ -172,7 +179,7 @@
               </span>
               <span class="sync-node__meta">
                 <span class="sync-node__title">{currentBeat.source}</span>
-                <span class="sync-node__sub">Software</span>
+                <span class="sync-node__sub">{currentBeat.sub}</span>
               </span>
             </div>
 
@@ -245,7 +252,7 @@
                 </svg>
               </span>
               <span class="sync-node__meta">
-                <span class="sync-node__title">Broker</span>
+                <span class="sync-node__title">Your Team</span>
                 <span class="sync-node__status" class:is-visible={phase === "broker"}>
                   {currentBeat.result}
                 </span>
@@ -316,6 +323,12 @@
     width: max(100cqw, calc(100cqh * 2720 / 1530));
     height: max(100cqh, calc(100cqw * 1530 / 2720));
     transform: translate(-50%, -50%);
+  }
+
+  .sunset-picture {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 
   .sunset-bg {
@@ -444,6 +457,16 @@
       inset 1px 0 0 rgb(255 250 244 / 0.12),
       0 0 22px -5px rgb(255 236 218 / 0.2),
       0 10px 28px -18px rgb(255 240 224 / 0.16);
+    transition: border-color 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out);
+  }
+
+  .glass-sync[data-phase="broker"] {
+    border-bottom-color: rgb(134 234 226 / 0.44);
+    box-shadow:
+      inset 0 1px 0 rgb(255 254 252 / 0.24),
+      inset 1px 0 0 rgb(255 250 244 / 0.14),
+      0 0 28px -6px rgb(134 234 226 / 0.22),
+      0 10px 28px -18px rgb(255 240 224 / 0.18);
   }
 
   .sunset-hero--dark .glass-sync {

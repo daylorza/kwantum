@@ -1,5 +1,6 @@
 <script>
   import Seo from "$lib/Seo.svelte";
+  import MobileActionBar from "$lib/MobileActionBar.svelte";
 
   const integrations = [
     {
@@ -38,14 +39,16 @@
 <Seo
   title="Real Estate SaaS & AI Employees | Kwantum Tech"
   description="Custom SaaS and AI Employees for real estate teams — answering leads, booking showings, and following up automatically with custom brokerage software integrations."
-  image="/assets/og/og-home.png"
+  image="/assets/og/og-real-estate.png"
+  imageAlt="Kwantum Tech — SaaS & AI Employees for Real Estate"
 />
 
 <svelte:head>
   <link
     rel="preload"
     as="image"
-    href="/assets/images/hero-real-estate-villa.jpg"
+    href="/assets/images/hero-real-estate-villa.avif"
+    type="image/avif"
     fetchpriority="high"
   />
 </svelte:head>
@@ -54,15 +57,19 @@
   <!-- ══ 1 · FULL-BLEED ARCHITECTURAL HERO ══ -->
   <section class="re-hero" aria-labelledby="re-hero-title">
     <div class="re-hero__media" aria-hidden="true">
-      <img
-        class="re-hero__img"
-        src="/assets/images/hero-real-estate-villa.jpg"
-        alt=""
-        width="2720"
-        height="1530"
-        fetchpriority="high"
-        decoding="async"
-      />
+      <picture class="re-hero__picture">
+        <source srcset="/assets/images/hero-real-estate-villa.avif" type="image/avif" />
+        <source srcset="/assets/images/hero-real-estate-villa.webp" type="image/webp" />
+        <img
+          class="re-hero__img"
+          src="/assets/images/hero-real-estate-villa.jpg"
+          alt=""
+          width="2720"
+          height="1530"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
       <div class="re-hero__scrim"></div>
     </div>
 
@@ -189,6 +196,8 @@
   </section>
 </main>
 
+<MobileActionBar href="/audit" label="Book My AI Audit" />
+
 <style>
   .re-page {
     background: var(--tone-void);
@@ -213,6 +222,12 @@
     position: absolute;
     inset: 0;
     z-index: 0;
+  }
+
+  .re-hero__picture {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 
   .re-hero__img {
@@ -641,7 +656,13 @@
       align-items: flex-start;
     }
 
-    .re-hero__img {
+    .re-hero__picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .re-hero__img {
       object-position: 68% 60%;
     }
 
