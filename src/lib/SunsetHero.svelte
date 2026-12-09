@@ -201,6 +201,21 @@
   <div class="sunset-scene">
     <div class="sunset-stage">
       <picture class="sunset-picture">
+        <source
+          media="(max-width: 760px)"
+          srcset="/assets/images/hero-sunset-glass-mobile.avif"
+          type="image/avif"
+        />
+        <source
+          media="(max-width: 760px)"
+          srcset="/assets/images/hero-sunset-glass-mobile.webp"
+          type="image/webp"
+        />
+        <source
+          media="(max-width: 760px)"
+          srcset="/assets/images/hero-sunset-glass-mobile.jpg"
+          type="image/jpeg"
+        />
         <source srcset="/assets/images/hero-sunset-glass-clean.avif" type="image/avif" />
         <source srcset="/assets/images/hero-sunset-glass-clean.webp" type="image/webp" />
         <img
@@ -1502,32 +1517,47 @@
     .sunset-hero {
       height: 100svh;
       min-height: 760px;
-      max-height: none;
+      max-height: 920px;
     }
 
-    /* Frame the tall frosted glass slab symmetrically on mobile so the etched
-       animation and bottom CTA stay 100% inside both vertical edges of the glass. */
+    /* Portrait 9:16 mobile hero stage — centered symmetrically with zero vertical crop */
     .sunset-stage {
       left: 50%;
-      transform: translate(-66.6%, -50%);
+      top: 50%;
+      width: max(100cqw, calc(100cqh * 1530 / 2720));
+      height: max(100cqh, calc(100cqw * 2720 / 1530));
+      transform: translate(-50%, -50%);
+    }
+
+    /* Exact bounds of the straight-on front glass slab in hero-sunset-glass-mobile (1530x2720) */
+    .glass-panel--center {
+      left: 24.2%;
+      top: 25.55%;
+      width: 51%;
+      height: 53.7%;
+    }
+
+    .glass-panel__outline {
+      display: none;
     }
 
     .glass-panel--right {
       display: none;
     }
 
-    /* Place etched animation squarely in the midpoint between top copy and bottom CTA */
+    /* Front glass panel is viewed straight-on on mobile: align flat in upper-middle of slab */
     .glass-plane {
       align-items: center;
-      padding-top: 11%;
-      padding-bottom: 0;
+      perspective: none;
+      padding-top: 0;
+      padding-bottom: 24%;
     }
 
     .glass-sync {
-      width: 112%;
-      transform: rotateY(48deg);
-      padding: 0.56rem 0.54rem 0.52rem;
-      gap: 0.4rem;
+      width: 82%;
+      transform: none;
+      padding: 0.56rem 0.56rem 0.52rem;
+      gap: 0.42rem;
     }
 
     .sync-head {
@@ -1535,8 +1565,8 @@
     }
 
     .sync-node {
-      padding: 0.38rem 0.44rem;
-      gap: 0.46rem;
+      padding: 0.4rem 0.46rem;
+      gap: 0.48rem;
     }
 
     .sync-track {
@@ -1547,18 +1577,18 @@
       padding-top: 0.3rem;
     }
 
-    /* 3-tier mobile rhythm: top copy (+40px down), middle glass animation, bottom CTA inside glass bounds */
+    /* 3-tier mobile rhythm: top copy over ceiling/transom, middle flat glass sync, bottom CTA inside glass slab */
     .sunset-copy {
       align-items: stretch;
       justify-content: center;
-      padding: calc(5.35rem + 40px) 1.35rem 8.2rem;
+      padding: 4.7rem 1.25rem 11.4rem;
       background: linear-gradient(
         to bottom,
-        rgb(18 12 12 / 0.78) 0%,
-        rgb(18 12 12 / 0.5) 28%,
-        rgb(18 12 12 / 0.06) 46%,
-        rgb(18 12 12 / 0) 68%,
-        rgb(18 12 12 / 0.24) 100%
+        rgb(16 11 11 / 0.72) 0%,
+        rgb(16 11 11 / 0.48) 22%,
+        rgb(16 11 11 / 0.04) 34%,
+        rgb(16 11 11 / 0) 72%,
+        rgb(16 11 11 / 0.22) 100%
       );
     }
 
@@ -1574,28 +1604,28 @@
 
     .sunset-copy__top {
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.4rem;
     }
 
     .sunset-title {
-      font-size: clamp(1.75rem, 7.6vw, 2.25rem);
-      line-height: 1.08;
+      font-size: clamp(1.62rem, 7vw, 2.1rem);
+      line-height: 1.05;
       margin: 0;
     }
 
     .sunset-sub {
-      font-size: 0.86rem;
-      line-height: 1.48;
+      font-size: 0.82rem;
+      line-height: 1.4;
       margin: 0;
-      max-width: 31ch;
+      max-width: 32ch;
     }
 
-    /* Keep CTA + guarantee neatly within both vertical edges & bottom rail of the glass slab */
+    /* Keep CTA + guarantee neatly within both vertical edges & above bottom rail of the glass slab */
     .sunset-action {
       width: 100%;
-      max-width: 192px;
+      max-width: 194px;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.48rem;
       margin-top: 0;
     }
 
@@ -1608,7 +1638,7 @@
     .sunset-guarantee {
       font-size: 0.72rem;
       line-height: 1.35;
-      color: rgb(255 249 242 / 0.9);
+      color: rgb(255 249 242 / 0.92);
       text-shadow: 0 1px 10px rgb(14 8 10 / 0.72);
     }
   }

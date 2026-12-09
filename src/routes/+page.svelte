@@ -79,8 +79,17 @@
   <link
     rel="preload"
     as="image"
+    href="/assets/images/hero-sunset-glass-mobile.avif"
+    type="image/avif"
+    media="(max-width: 760px)"
+    fetchpriority="high"
+  />
+  <link
+    rel="preload"
+    as="image"
     href="/assets/images/hero-sunset-glass-clean.avif"
     type="image/avif"
+    media="(min-width: 761px)"
     fetchpriority="high"
   />
 </svelte:head>

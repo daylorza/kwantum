@@ -470,8 +470,8 @@
   .re-integrations__eyebrow {
     margin: 0;
     font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    letter-spacing: 0.22em;
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--green);
   }
@@ -479,7 +479,7 @@
   .re-integrations__sub {
     margin: 0;
     max-width: 56ch;
-    font-size: var(--text-sm);
+    font-size: 0.68rem;
     color: var(--text-dim);
     line-height: 1.55;
   }
@@ -499,8 +499,8 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.72rem;
-    padding: 1.35rem 0.95rem 1.15rem;
+    gap: 0.56rem;
+    padding: 1.08rem 0.76rem 0.92rem;
     background: var(--surface-card);
     border: 1px solid var(--line);
     border-radius: var(--card-radius);
@@ -529,56 +529,56 @@
     align-items: center;
     justify-content: center;
     width: 100%;
-    height: 38px;
+    height: 30px;
     color: var(--text-hi);
   }
 
   .re-logo-mark :global(svg) {
-    max-width: 132px;
-    max-height: 34px;
+    max-width: 106px;
+    max-height: 27px;
     width: auto;
     height: auto;
     display: block;
   }
 
   .re-logo-mark--fub :global(svg) {
-    max-height: 36px;
+    max-height: 29px;
   }
 
   .re-logo-mark--dotloop :global(svg) {
-    max-height: 38px;
+    max-height: 30px;
   }
 
   .re-logo-mark--skyslope :global(svg) {
-    max-height: 22px;
-    max-width: 140px;
+    max-height: 18px;
+    max-width: 112px;
   }
 
   .re-logo-mark--boldtrail :global(svg) {
-    max-height: 24px;
-    max-width: 136px;
+    max-height: 19px;
+    max-width: 109px;
   }
 
   .re-logo-mark--lofty :global(svg) {
-    max-height: 28px;
-    max-width: 118px;
+    max-height: 22px;
+    max-width: 94px;
   }
 
   .re-logo-mark--lonewolf :global(svg) {
-    max-height: 24px;
-    max-width: 136px;
+    max-height: 19px;
+    max-width: 109px;
   }
 
   .re-logo-meta {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.14rem;
+    gap: 0.12rem;
   }
 
   .re-logo-name {
     font-family: var(--font-display);
-    font-size: 0.8rem;
+    font-size: 0.64rem;
     font-weight: 500;
     letter-spacing: 0.01em;
     color: var(--text-dim);
@@ -587,16 +587,17 @@
 
   .re-logo-role {
     font-family: var(--font-mono);
-    font-size: 0.58rem;
-    letter-spacing: 0.14em;
+    font-size: 0.48rem;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--text-faint);
+    white-space: nowrap;
   }
 
   .re-integrations__foot {
     margin: 0;
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.55rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--text-faint);
@@ -792,10 +793,75 @@
     }
   }
 
+  @media (max-width: 760px) {
+    .re-integrations__eyebrow {
+      font-size: 0.54rem;
+    }
+
+    .re-integrations__sub {
+      font-size: 0.64rem;
+    }
+
+    .re-logo-tile {
+      gap: 0.46rem;
+      padding: 0.9rem 0.62rem 0.78rem;
+    }
+
+    .re-logo-mark {
+      height: 28px;
+    }
+
+    .re-logo-mark :global(svg) {
+      max-width: 99px;
+      max-height: 25px;
+    }
+
+    .re-logo-mark--fub :global(svg) {
+      max-height: 27px;
+    }
+
+    .re-logo-mark--dotloop :global(svg) {
+      max-height: 28px;
+    }
+
+    .re-logo-mark--skyslope :global(svg) {
+      max-height: 16px;
+      max-width: 105px;
+    }
+
+    .re-logo-mark--boldtrail :global(svg) {
+      max-height: 18px;
+      max-width: 102px;
+    }
+
+    .re-logo-mark--lofty :global(svg) {
+      max-height: 21px;
+      max-width: 88px;
+    }
+
+    .re-logo-mark--lonewolf :global(svg) {
+      max-height: 18px;
+      max-width: 102px;
+    }
+
+    .re-logo-name {
+      font-size: 0.6rem;
+    }
+
+    .re-logo-role {
+      font-size: 0.45rem;
+      letter-spacing: 0.1em;
+    }
+
+    .re-integrations__foot {
+      font-size: 0.51rem;
+    }
+  }
+
   @media (max-width: 560px) {
     .re-logos {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.75rem;
+      gap: 0.72rem;
     }
   }
 
