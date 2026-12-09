@@ -60,13 +60,13 @@
 </script>
 
 <Seo
-  title="Kwantum Tech | SaaS & AI Employees for Your Small Business"
-  description="Custom software and AI Employees for your small business — answering leads, booking appointments, and following up."
+  title="Kwantum Tech | SaaS & AI Tools for Your Small Business"
+  description="Custom software and AI Tools for your small business — answering leads, booking appointments, and following up."
   image="/assets/og/og-home.png"
   keywords={[
     "software engineering firm",
     "SaaS for small business",
-    "AI Employees",
+    "AI Tools",
     "small business automation",
     "custom web development",
     "custom mobile app development",

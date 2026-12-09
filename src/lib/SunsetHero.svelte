@@ -273,7 +273,7 @@
       <div class="sunset-copy__top">
         <h1 id="hero-title" class="sunset-title">
           SaaS and<br />
-          AI Employees<br />
+          AI Tools<br />
           for your small business.
         </h1>
         <p class="sunset-sub">
