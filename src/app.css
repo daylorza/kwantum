@@ -1,44 +1,116 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   Kwantum Tech — design tokens & base
-   Brand triad is LOCKED (see Kwantum LinkedIn design system/CLAUDE.md):
-   canvas black #000000 · neon green #00ff41 (accent only) · mint #e0ffe0.
-   The green glow is the ONLY special effect, and it is rationed: logo,
-   one highlighted word per page, and the primary CTA. Nothing else glows.
+   Kwantum Tech — 3-Theme Design Tokens & Base
+   Themes (persisted via localStorage key "kwantum-theme"):
+   - light    (default): Warm golden-hour sunset & limestone luxury redesign
+   - dark:               Midnight architectural glass cyberpunk redesign
+   - original:           Classic Kwantum Tech (black #000, #00ff41, mint #e0ffe0)
    ═══════════════════════════════════════════════════════════════════════ */
 
-:root {
-  color-scheme: dark;
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
 
-  /* ── Colour ── */
-  --black: #000000;
-  --green: #00ff41;
-  --mint: #e0ffe0;
+  /* ── Colour (Luminous Golden-Hour Sunset Glass Light) ── */
+  --black: #171112;                        /* deep obsidian-espresso for dark chips & contrast buttons */
+  --green: #c42874;                        /* rich sunset fuchsia accent (5.4:1+ on luminous warm white) */
+  --green-on-paper: #08857e;               /* clear coastal turquoise on light glass (4.5:1+) */
+  --green-hover: #d83684;
+  --green-tint: rgb(230 82 152 / 0.14);
+  --green-soft: rgb(196 40 116 / 0.78);
+  --mint: #fffaf6;                         /* luminous warm white text inside dark chips */
 
-  /* text on dark grounds — the only sanctioned opacity steps */
-  --text-hi: #ffffff;                      /* H1 / key strokes only */
-  --text: rgb(224 255 224 / 0.86);
-  --text-dim: rgb(224 255 224 / 0.62);     /* 4.5:1+ on black — smallest text allowed */
-  --text-faint: rgb(224 255 224 / 0.45);   /* large/decorative type only, never body */
+  --accent-cyan: #0b9e96;
+  --accent-cyan-hi: #38e8de;
+  --accent-fuchsia: #c42874;
+  --accent-gold: #e89b3c;
 
-  /* section grounds. Tone sequence per page alternates dark/paper —
-     no two dark sections adjacent (see README tone maps). */
-  --tone-void: #000000;
-  --tone-panel: #050a06;                   /* elevated dark, green-cast black */
-  --tone-paper: #f2f8f1;                   /* light ground, mint-cast paper */
+  /* text on luminous warm grounds — sharp & readable, never washed out */
+  --text-hi: #151010;
+  --text: rgb(21 16 16 / 0.86);
+  --text-dim: rgb(21 16 16 / 0.68);
+  --text-faint: rgb(21 16 16 / 0.52);
+
+  /* clean luminous warm-white base tones (never flat beige/limestone/travertine) */
+  --tone-void: #fffcfa;
+  --tone-panel: #fff8f3;
+  --tone-paper: #fffdfb;
+
+  /* sunset atmospheric grounds with subtle diagonal light streak & turquoise edges */
+  --light-ground-a:
+    linear-gradient(124deg, transparent 20%, rgb(255 206 132 / 0.22) 45%, rgb(255 162 128 / 0.16) 52%, transparent 70%),
+    radial-gradient(ellipse 68% 58% at 88% 12%, rgb(255 194 114 / 0.30) 0%, rgb(255 150 122 / 0.14) 44%, transparent 74%),
+    radial-gradient(ellipse 56% 54% at 10% 76%, rgb(255 160 132 / 0.22) 0%, rgb(224 72 148 / 0.09) 46%, transparent 72%),
+    radial-gradient(ellipse 52% 48% at 88% 92%, rgb(34 206 196 / 0.20) 0%, transparent 68%),
+    #fffcfa;
+  --light-ground-b:
+    linear-gradient(118deg, transparent 16%, rgb(255 198 118 / 0.28) 43%, rgb(255 148 134 / 0.19) 52%, rgb(228 78 152 / 0.09) 58%, transparent 74%),
+    radial-gradient(ellipse 64% 62% at 14% 16%, rgb(255 184 116 / 0.30) 0%, rgb(255 138 128 / 0.15) 45%, transparent 74%),
+    radial-gradient(ellipse 58% 54% at 92% 78%, rgb(30 206 196 / 0.22) 0%, rgb(30 206 196 / 0.06) 48%, transparent 72%),
+    radial-gradient(ellipse 46% 42% at 54% 100%, rgb(228 76 150 / 0.12) 0%, transparent 70%),
+    #fff7f2;
+  --light-ground-c:
+    linear-gradient(128deg, transparent 18%, rgb(255 204 126 / 0.26) 46%, rgb(255 154 134 / 0.16) 54%, transparent 72%),
+    radial-gradient(ellipse 62% 66% at 86% 46%, rgb(32 208 198 / 0.22) 0%, rgb(224 72 148 / 0.11) 46%, transparent 74%),
+    radial-gradient(ellipse 60% 60% at 12% 30%, rgb(255 186 112 / 0.28) 0%, transparent 72%),
+    #fffaf7;
+
+  /* frosted glass panels with thin prismatic lit edge */
+  --glass-bg: linear-gradient(148deg, rgb(255 255 255 / 0.76) 0%, rgb(255 247 240 / 0.58) 56%, rgb(242 253 252 / 0.56) 100%);
+  --glass-bg-strong: linear-gradient(148deg, rgb(255 255 255 / 0.84) 0%, rgb(255 249 244 / 0.68) 58%, rgb(244 253 252 / 0.66) 100%);
+  --glass-edge: linear-gradient(132deg, rgb(255 188 96 / 0.92) 0%, rgb(255 142 122 / 0.78) 38%, rgb(222 68 146 / 0.66) 70%, rgb(24 198 188 / 0.86) 100%);
+  --glass-edge-hover: linear-gradient(132deg, rgb(255 182 78 / 1) 0%, rgb(236 74 152 / 0.94) 50%, rgb(20 206 196 / 0.98) 100%);
+  --glass-shadow:
+    0 20px 48px -24px rgb(116 54 38 / 0.18),
+    0 0 26px -6px rgb(255 170 104 / 0.30),
+    0 0 20px -8px rgb(28 200 190 / 0.22),
+    inset 0 1px 0 rgb(255 255 255 / 0.88);
+  --glass-shadow-hover:
+    0 26px 56px -22px rgb(116 54 38 / 0.22),
+    0 0 34px -4px rgb(224 70 148 / 0.26),
+    0 0 28px -6px rgb(24 202 192 / 0.32),
+    inset 0 1px 0 rgb(255 255 255 / 0.96);
 
   /* text on paper grounds */
-  --ink: #0b130d;
-  --ink-dim: rgb(11 19 13 / 0.68);
-  --ink-faint: rgb(11 19 13 / 0.45);
+  --ink: #151010;
+  --ink-dim: rgb(21 16 16 / 0.7);
+  --ink-faint: rgb(21 16 16 / 0.52);
 
   /* hairlines */
-  --line: rgb(224 255 224 / 0.13);
-  --line-strong: rgb(224 255 224 / 0.26);
-  --line-ink: rgb(11 19 13 / 0.16);
-  --line-green: rgb(0 255 65 / 0.35);
+  --line: rgb(156 84 68 / 0.16);
+  --line-strong: rgb(156 84 68 / 0.28);
+  --line-ink: rgb(156 84 68 / 0.18);
+  --line-green: rgb(196 40 116 / 0.42);
 
-  /* the one special effect */
-  --glow: 0 0 22px rgb(0 255 65 / 0.35);
+  /* subtle accent effect */
+  --glow: 0 0 22px rgb(196 40 116 / 0.22);
+  --audit-glow: var(--light-ground-c);
+
+  /* surfaces, chips & geometry */
+  --surface-card: rgb(255 255 255 / 0.72);
+  --surface-glass: rgb(255 251 247 / 0.72);
+  --chip-bg: linear-gradient(135deg, rgb(14 176 168 / 0.14) 0%, rgb(56 232 222 / 0.24) 100%);
+  --chip-text: #151010;
+  --chip-accent: #057871;
+  --chip-muted: rgb(21 16 16 / 0.62);
+  --chip-border: rgb(11 158 150 / 0.34);
+
+  --btn-radius: 2px;
+  --card-radius: 3px;
+  --btn-solid-bg: #171112;
+  --btn-solid-color: #fffaf6;
+  --btn-solid-hover-bg: #2a1c20;
+  --btn-solid-hover-color: #ffffff;
+  --btn-ink-bg: #171112;
+  --btn-ink-color: #fffaf6;
+  --btn-ink-hover-bg: #2a1c20;
+
+  /* grade chips */
+  --grade-f-bg: rgb(238 72 104 / 0.13);
+  --grade-f-color: #b51f46;
+  --grade-d-bg: rgb(244 158 58 / 0.16);
+  --grade-d-color: #9b5500;
+  --grade-c-bg: rgb(236 188 48 / 0.17);
+  --grade-c-color: #7c5f00;
 
   /* ── Type ── */
   --font-display: 'Space Grotesk Variable', 'Space Grotesk', 'Avenir Next', system-ui, sans-serif;
@@ -62,16 +134,139 @@
   --sp-4: 2.25rem;
   --sp-5: 3.5rem;
   --sp-6: 5rem;
-  /* section rhythm: vh-keyed so tall phones breathe and short ones stay in the fold */
   --sp-section: clamp(4rem, 12vh, 8rem);
   --gutter: clamp(1.25rem, 5vw, 6rem);
   --measure: 62ch;
 
   /* ── Motion ── */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);  /* long, low-travel, expo-out */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-reveal: 1.2s;
   --dur-micro: 0.25s;
   --travel: 18px;
+}
+
+/* ── Dark Theme: Midnight Architectural Glass Cyberpunk ── */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --black: #070609;
+  --green: #7ce4dc;                        /* luminous architectural turquoise */
+  --green-on-paper: #e88bba;               /* soft sunset fuchsia on dark slate bands */
+  --green-hover: #a6f2ec;
+  --green-tint: rgb(124 228 220 / 0.12);
+  --green-soft: rgb(124 228 220 / 0.68);
+  --mint: #f5efe7;
+
+  --accent-cyan: #7ce4dc;
+  --accent-fuchsia: #e88bba;
+
+  --text-hi: #f8f3ec;
+  --text: rgb(248 243 236 / 0.86);
+  --text-dim: rgb(248 243 236 / 0.64);
+  --text-faint: rgb(248 243 236 / 0.46);
+
+  --tone-void: #0c0b0e;                    /* deep architectural obsidian */
+  --tone-panel: #131117;                   /* elevated midnight charcoal */
+  --tone-paper: #19161e;                   /* dark architectural slate (no blinding white bands) */
+
+  --ink: #f8f3ec;
+  --ink-dim: rgb(248 243 236 / 0.68);
+  --ink-faint: rgb(248 243 236 / 0.46);
+
+  --line: rgb(248 243 236 / 0.12);
+  --line-strong: rgb(248 243 236 / 0.24);
+  --line-ink: rgb(248 243 236 / 0.15);
+  --line-green: rgb(124 228 220 / 0.36);
+
+  --glow: 0 0 22px rgb(124 228 220 / 0.28);
+  --audit-glow: radial-gradient(ellipse 60% 80% at 85% 50%, rgb(124 228 220 / 0.09), transparent 70%);
+
+  --surface-card: #121016;
+  --surface-glass: rgb(18 15 22 / 0.84);
+  --chip-bg: #070609;
+  --chip-text: #f8f3ec;
+  --chip-accent: #7ce4dc;
+  --chip-muted: rgb(248 243 236 / 0.62);
+  --chip-border: rgb(248 243 236 / 0.22);
+
+  --btn-radius: 2px;
+  --card-radius: 4px;
+  --btn-solid-bg: #f8f3ec;
+  --btn-solid-color: #0c0b0e;
+  --btn-solid-hover-bg: #7ce4dc;
+  --btn-solid-hover-color: #070609;
+  --btn-ink-bg: #f8f3ec;
+  --btn-ink-color: #0c0b0e;
+  --btn-ink-hover-bg: #7ce4dc;
+
+  --grade-f-bg: rgb(240 100 110 / 0.18);
+  --grade-f-color: #ff9aa2;
+  --grade-d-bg: rgb(245 185 80 / 0.16);
+  --grade-d-color: #ffd080;
+  --grade-c-bg: rgb(235 215 95 / 0.14);
+  --grade-c-color: #f3e28a;
+}
+
+/* ── Original Theme: Classic Kwantum Tech (Locked Brand Triad) ── */
+:root[data-theme="original"] {
+  color-scheme: dark;
+
+  --black: #000000;
+  --green: #00ff41;
+  --green-on-paper: #00a32b;
+  --green-hover: #66ff8f;
+  --green-tint: rgb(0 255 65 / 0.1);
+  --green-soft: rgb(0 255 65 / 0.7);
+  --mint: #e0ffe0;
+
+  --accent-cyan: #00ff41;
+  --accent-fuchsia: #00ff41;
+
+  --text-hi: #ffffff;
+  --text: rgb(224 255 224 / 0.86);
+  --text-dim: rgb(224 255 224 / 0.62);
+  --text-faint: rgb(224 255 224 / 0.45);
+
+  --tone-void: #000000;
+  --tone-panel: #050a06;
+  --tone-paper: #f2f8f1;
+
+  --ink: #0b130d;
+  --ink-dim: rgb(11 19 13 / 0.68);
+  --ink-faint: rgb(11 19 13 / 0.45);
+
+  --line: rgb(224 255 224 / 0.13);
+  --line-strong: rgb(224 255 224 / 0.26);
+  --line-ink: rgb(11 19 13 / 0.16);
+  --line-green: rgb(0 255 65 / 0.35);
+
+  --glow: 0 0 22px rgb(0 255 65 / 0.35);
+  --audit-glow: radial-gradient(ellipse 60% 80% at 85% 50%, rgb(0 255 65 / 0.09), transparent 70%);
+
+  --surface-card: #ffffff;
+  --surface-glass: rgb(0 0 0 / 0.78);
+  --chip-bg: #000000;
+  --chip-text: #e0ffe0;
+  --chip-accent: #00ff41;
+  --chip-muted: rgb(224 255 224 / 0.6);
+  --chip-border: rgb(224 255 224 / 0.3);
+
+  --btn-radius: 999px;
+  --card-radius: 16px;
+  --btn-solid-bg: #00ff41;
+  --btn-solid-color: #000000;
+  --btn-solid-hover-bg: #66ff8f;
+  --btn-solid-hover-color: #000000;
+  --btn-ink-bg: #0b130d;
+  --btn-ink-color: #f2f8f1;
+  --btn-ink-hover-bg: #000000;
+
+  --grade-f-bg: #fdecea;
+  --grade-f-color: #b3261e;
+  --grade-d-bg: #fdf3e0;
+  --grade-d-color: #9a6a00;
+  --grade-c-bg: #fbf7dc;
+  --grade-c-color: #7d7000;
 }
 
 /* scroll-progress custom property used by the reveal system — registered so
@@ -88,6 +283,10 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+section#book {
+  scroll-margin-top: 5.5rem;
 }
 
 body {
@@ -111,7 +310,7 @@ h1, h2, h3 {
 
 ::selection {
   background: var(--green);
-  color: var(--black);
+  color: var(--btn-solid-color);
 }
 
 img, video { max-width: 100%; height: auto; }
@@ -124,12 +323,12 @@ img, video { max-width: 100%; height: auto; }
   left: var(--sp-2);
   z-index: 100;
   padding: 0.7rem 1.2rem;
-  background: var(--green);
-  color: var(--black);
+  background: var(--btn-solid-bg);
+  color: var(--btn-solid-color);
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   text-decoration: none;
-  border-radius: 4px;
+  border-radius: 2px;
 }
 .skip-link:focus {
   top: var(--sp-2);
@@ -158,9 +357,9 @@ img, video { max-width: 100%; height: auto; }
   justify-content: center;
   gap: 0.6rem;
   padding: 0.85rem 1.8rem;
-  border-radius: 999px;
+  border-radius: var(--btn-radius);
   border: 1px solid transparent;
-  font-family: var(--font-body);
+  font-family: var(--font-display);
   font-weight: 600;
   font-size: var(--text-base);
   letter-spacing: 0.02em;
@@ -172,16 +371,15 @@ img, video { max-width: 100%; height: auto; }
               box-shadow var(--dur-micro) var(--ease-out);
 }
 
-/* Solid on dark: hover goes LIGHTER (a solid darkening on a dark ground
-   vanishes into it — known trap). The glow is the primary-CTA ration. */
 .btn--solid {
-  background: var(--green);
-  border-color: var(--green);
-  color: var(--black);
+  background: var(--btn-solid-bg);
+  border-color: var(--btn-solid-bg);
+  color: var(--btn-solid-color);
 }
 .btn--solid:hover {
-  background: #66ff8f;
-  border-color: #66ff8f;
+  background: var(--btn-solid-hover-bg);
+  border-color: var(--btn-solid-hover-bg);
+  color: var(--btn-solid-hover-color);
   box-shadow: var(--glow);
 }
 
@@ -192,23 +390,26 @@ img, video { max-width: 100%; height: auto; }
 }
 .btn--ghost:hover {
   border-color: var(--green);
-  background: rgb(0 255 65 / 0.08);
+  background: var(--green-tint);
 }
 
-/* On paper grounds the roles invert: ink chip, hover to full black. */
 .btn--ink {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--tone-paper);
+  background: var(--btn-ink-bg);
+  border-color: var(--btn-ink-bg);
+  color: var(--btn-ink-color);
 }
 .btn--ink:hover {
-  background: var(--black);
+  background: var(--btn-ink-hover-bg);
+  border-color: var(--btn-ink-hover-bg);
+  color: var(--btn-ink-color);
   box-shadow: 0 6px 24px rgb(11 19 13 / 0.25);
 }
 
-/* ── Section bands ────────────────────────────────────────────────────
-   Full-bleed tone bands with a constrained inner column. Pages alternate
-   band tones deliberately — no two dark bands adjacent. */
+:root[data-theme="dark"] .btn--ink:hover {
+  color: #070609;
+}
+
+/* ── Section bands ──────────────────────────────────────────────────── */
 
 .band {
   padding: var(--sp-section) var(--gutter);
@@ -229,14 +430,13 @@ img, video { max-width: 100%; height: auto; }
   color: var(--ink);
 }
 
-/* green fails on paper — eyebrows go ink with a green tick */
 .band--paper .eyebrow {
   color: var(--ink-dim);
 }
 
 .band--paper .eyebrow::before {
   content: "▸ ";
-  color: #00a32b;
+  color: var(--green-on-paper);
 }
 
 .band__inner {
@@ -266,10 +466,440 @@ img, video { max-width: 100%; height: auto; }
   color: var(--ink-dim);
 }
 
-/* ── Reveal system ────────────────────────────────────────────────────
-   Elements opt in with `use:reveal` (src/lib/motion.js) which sets
-   [data-reveal] and flips --p 0→1 when the element enters. Everything
-   derives from --p in CSS; JS only writes the property. */
+/* ── Light theme: luminous sunset glass bands & cards across all pages ── */
+:root[data-theme="light"] .band {
+  background: var(--light-ground-a);
+}
+
+:root[data-theme="light"] .band--panel {
+  background: var(--light-ground-b);
+  border-block: 1px solid rgb(224 148 114 / 0.24);
+}
+
+:root[data-theme="light"] .band--paper {
+  background: var(--light-ground-a);
+}
+
+/* Sharp rectangular buttons in Light with thin lit edge */
+:root[data-theme="light"] .btn--solid {
+  border-color: rgb(255 186 116 / 0.45);
+  box-shadow: 0 12px 28px -14px rgb(120 52 38 / 0.45), 0 0 16px -6px rgb(224 72 148 / 0.24);
+}
+
+:root[data-theme="light"] .btn--solid:hover {
+  border-color: rgb(56 232 222 / 0.78);
+  box-shadow: 0 16px 34px -14px rgb(120 52 38 / 0.5), 0 0 22px -4px rgb(34 202 192 / 0.34);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   /audit PAGE — Complete Light & Dark Theme Styling
+   Scoped strictly to [data-theme="light"] / [data-theme="dark"] so
+   src/routes/audit/+page.svelte and Original theme remain 100% untouched.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── /audit LIGHT THEME (Luminous Sunset Glass — zero dark boxes or green glows) ── */
+:root[data-theme="light"] main.audit {
+  background: #fffcfa;
+}
+
+:root[data-theme="light"] main.audit .ahero {
+  background: var(--light-ground-a);
+  border-bottom-color: rgb(224 148 114 / 0.28);
+}
+
+:root[data-theme="light"] main.audit .ahero__glow {
+  background:
+    radial-gradient(ellipse 62% 58% at 72% 40%, rgb(255 188 108 / 0.30) 0%, rgb(232 76 148 / 0.14) 44%, transparent 72%),
+    radial-gradient(ellipse 50% 48% at 24% 72%, rgb(30 206 196 / 0.18) 0%, transparent 70%) !important;
+}
+
+:root[data-theme="light"] main.audit .report {
+  position: relative;
+  background: var(--glass-bg-strong) !important;
+  backdrop-filter: blur(22px) saturate(1.45);
+  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+  border: 1px solid transparent !important;
+  border-radius: 3px !important;
+  box-shadow: var(--glass-shadow) !important;
+  color: var(--ink) !important;
+  transition: box-shadow 0.3s var(--ease-out);
+}
+
+:root[data-theme="light"] main.audit .report::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--glass-edge);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 3;
+}
+
+:root[data-theme="light"] main.audit .report:hover,
+:root[data-theme="light"] main.audit .report:focus-within {
+  box-shadow: var(--glass-shadow-hover) !important;
+}
+
+:root[data-theme="light"] main.audit .report:hover::before,
+:root[data-theme="light"] main.audit .report:focus-within::before {
+  background: var(--glass-edge-hover);
+}
+
+:root[data-theme="light"] main.audit .report__mark {
+  background: linear-gradient(135deg, #c42874 0%, #0b9e96 100%) !important;
+  border-radius: 2px !important;
+}
+
+:root[data-theme="light"] main.audit .report__tag {
+  border-radius: 2px !important;
+  background: rgb(255 255 255 / 0.72) !important;
+  color: var(--accent-fuchsia) !important;
+  border-color: rgb(196 40 116 / 0.32) !important;
+}
+
+:root[data-theme="light"] main.audit .report__cols,
+:root[data-theme="light"] main.audit .report__row {
+  border-bottom-color: rgb(186 116 94 / 0.16) !important;
+}
+
+:root[data-theme="light"] main.audit .report__label {
+  color: #151010 !important;
+}
+
+:root[data-theme="light"] main.audit .report__arrow {
+  color: rgb(21 16 16 / 0.42) !important;
+}
+
+:root[data-theme="light"] main.audit .grade {
+  border-radius: 3px !important;
+}
+
+:root[data-theme="light"] main.audit .grade--pass {
+  background: linear-gradient(135deg, rgb(14 176 168 / 0.14) 0%, rgb(56 232 222 / 0.24) 100%) !important;
+  color: #056f69 !important;
+  border: 1px solid rgb(11 158 150 / 0.4) !important;
+}
+
+:root[data-theme="light"] main.audit .report__result {
+  background: linear-gradient(112deg, rgb(255 245 236 / 0.92) 0%, rgb(255 234 226 / 0.8) 46%, rgb(218 250 248 / 0.9) 100%) !important;
+  border: 1px solid rgb(11 158 150 / 0.34) !important;
+  border-radius: 2px !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.85);
+}
+
+:root[data-theme="light"] main.audit .report__result-label {
+  color: rgb(21 16 16 / 0.66) !important;
+}
+
+:root[data-theme="light"] main.audit .report__result-value {
+  color: #078c84 !important;
+}
+
+:root[data-theme="light"] main.audit .report__note {
+  color: rgb(21 16 16 / 0.6) !important;
+}
+
+:root[data-theme="light"] main.audit .trust {
+  background: var(--light-ground-b);
+  border-bottom-color: rgb(224 148 114 / 0.28);
+}
+
+:root[data-theme="light"] main.audit .trust__row li + li::before {
+  color: var(--accent-cyan) !important;
+}
+
+:root[data-theme="light"] main.audit .ladder__track::before {
+  background: linear-gradient(90deg, rgb(232 155 60 / 0.55), rgb(196 40 116 / 0.45), rgb(11 158 150 / 0.35)) !important;
+}
+
+:root[data-theme="light"] main.audit .rung,
+:root[data-theme="light"] main.audit .leak,
+:root[data-theme="light"] main.audit .step {
+  position: relative;
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(22px) saturate(1.45);
+  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+  border: 0 !important;
+  border-radius: 3px !important;
+  box-shadow: var(--glass-shadow) !important;
+  transition: box-shadow 0.35s var(--ease-out);
+}
+
+:root[data-theme="light"] main.audit .rung::after,
+:root[data-theme="light"] main.audit .leak::before,
+:root[data-theme="light"] main.audit .step::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--glass-edge);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+:root[data-theme="light"] main.audit .rung:hover,
+:root[data-theme="light"] main.audit .leak:hover,
+:root[data-theme="light"] main.audit .step:hover,
+:root[data-theme="light"] main.audit .rung--active {
+  box-shadow: var(--glass-shadow-hover) !important;
+}
+
+:root[data-theme="light"] main.audit .rung--active::after,
+:root[data-theme="light"] main.audit .rung:hover::after,
+:root[data-theme="light"] main.audit .leak:hover::before,
+:root[data-theme="light"] main.audit .step:hover::before {
+  background: var(--glass-edge-hover);
+}
+
+:root[data-theme="light"] main.audit .rung::before {
+  background: #fffaf6 !important;
+  border-color: rgb(196 40 116 / 0.45) !important;
+  z-index: 2;
+}
+
+:root[data-theme="light"] main.audit .rung--active::before {
+  background: linear-gradient(135deg, #c42874 0%, #0b9e96 100%) !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 0 12px rgb(196 40 116 / 0.45);
+}
+
+:root[data-theme="light"] main.audit .rung--active .rung__tag {
+  color: var(--accent-fuchsia) !important;
+}
+
+:root[data-theme="light"] main.audit .ladder__link a {
+  text-decoration-color: var(--accent-cyan) !important;
+}
+
+:root[data-theme="light"] main.audit .ladder__link a:hover {
+  color: var(--accent-fuchsia) !important;
+}
+
+:root[data-theme="light"] main.audit .leak__num {
+  color: var(--accent-fuchsia) !important;
+}
+
+:root[data-theme="light"] main.audit .step__num {
+  border-radius: 2px !important;
+  background: linear-gradient(135deg, rgb(196 40 116 / 0.12) 0%, rgb(255 186 116 / 0.2) 100%) !important;
+  border: 1px solid rgb(196 40 116 / 0.38) !important;
+  color: #a61d60 !important;
+}
+
+:root[data-theme="light"] main.audit .final {
+  background: var(--light-ground-c) !important;
+  border-top-color: rgb(224 148 114 / 0.28) !important;
+}
+
+:root[data-theme="light"] main.audit .final__glow {
+  background: radial-gradient(circle at bottom, rgb(30 206 196 / 0.18), rgb(224 72 148 / 0.1) 46%, transparent 70%) !important;
+}
+
+:root[data-theme="light"] main.audit .lead-form__field input,
+:root[data-theme="light"] main.audit .lead-form__field textarea {
+  background: rgb(255 255 255 / 0.86) !important;
+  border-color: rgb(186 116 94 / 0.3) !important;
+  border-radius: 2px !important;
+  color: #151010 !important;
+}
+
+:root[data-theme="light"] main.audit .lead-form__field input:focus-visible,
+:root[data-theme="light"] main.audit .lead-form__field textarea:focus-visible {
+  border-color: var(--accent-fuchsia) !important;
+  box-shadow: 0 2px 0 0 var(--accent-cyan) !important;
+}
+
+:root[data-theme="light"] .lead-form__error,
+:root[data-theme="light"] .tb__error {
+  color: #b51f46 !important;
+}
+
+/* ── /audit DARK THEME (Midnight Architectural Glass — fixes white cards & dark text) ── */
+:root[data-theme="dark"] main.audit .ahero__glow {
+  background: radial-gradient(circle, rgb(124 228 220 / 0.12) 0%, rgb(232 139 186 / 0.05) 38%, transparent 68%) !important;
+}
+
+:root[data-theme="dark"] main.audit .report {
+  background: var(--surface-card) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: var(--card-radius) !important;
+  box-shadow: 0 28px 70px -30px rgb(0 0 0 / 0.8) !important;
+}
+
+:root[data-theme="dark"] main.audit .report__tag {
+  color: var(--ink-dim) !important;
+  border-color: var(--line-strong) !important;
+  border-radius: 2px !important;
+}
+
+:root[data-theme="dark"] main.audit .report__cols,
+:root[data-theme="dark"] main.audit .report__row {
+  border-bottom-color: var(--line) !important;
+}
+
+:root[data-theme="dark"] main.audit .report__label {
+  color: var(--text-hi) !important;
+}
+
+:root[data-theme="dark"] main.audit .report__arrow {
+  color: var(--text-faint) !important;
+}
+
+:root[data-theme="dark"] main.audit .grade {
+  border-radius: 3px !important;
+}
+
+:root[data-theme="dark"] main.audit .grade--orange {
+  background: var(--grade-d-bg) !important;
+  color: var(--grade-d-color) !important;
+}
+
+:root[data-theme="dark"] main.audit .grade--yellow {
+  background: var(--grade-c-bg) !important;
+  color: var(--grade-c-color) !important;
+}
+
+:root[data-theme="dark"] main.audit .grade--red {
+  background: var(--grade-f-bg) !important;
+  color: var(--grade-f-color) !important;
+}
+
+:root[data-theme="dark"] main.audit .grade--pass {
+  background: #070609 !important;
+  color: #7ce4dc !important;
+  border: 1px solid rgb(124 228 220 / 0.35) !important;
+}
+
+:root[data-theme="dark"] main.audit .report__result {
+  background: #070609 !important;
+  border: 1px solid rgb(124 228 220 / 0.28) !important;
+  border-radius: 3px !important;
+}
+
+:root[data-theme="dark"] main.audit .report__result-label {
+  color: var(--text-dim) !important;
+}
+
+:root[data-theme="dark"] main.audit .report__result-value {
+  color: #7ce4dc !important;
+}
+
+:root[data-theme="dark"] main.audit .report__note {
+  color: var(--text-dim) !important;
+}
+
+:root[data-theme="dark"] main.audit .trust__row li + li::before {
+  color: rgb(124 228 220 / 0.55) !important;
+}
+
+:root[data-theme="dark"] main.audit .ladder__track::before {
+  background: linear-gradient(90deg, rgb(124 228 220 / 0.5), rgb(232 139 186 / 0.35), rgb(248 243 236 / 0.1)) !important;
+}
+
+:root[data-theme="dark"] main.audit .rung,
+:root[data-theme="dark"] main.audit .leak,
+:root[data-theme="dark"] main.audit .step {
+  background: var(--surface-card) !important;
+  border-color: var(--line-strong) !important;
+  border-radius: var(--card-radius) !important;
+}
+
+:root[data-theme="dark"] main.audit .rung--active {
+  border-color: rgb(124 228 220 / 0.55) !important;
+  box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.7), 0 0 24px -8px rgb(124 228 220 / 0.18) !important;
+}
+
+:root[data-theme="dark"] main.audit .rung::before {
+  background: var(--tone-paper) !important;
+  border-color: var(--line-strong) !important;
+}
+
+:root[data-theme="dark"] main.audit .rung--active::before {
+  background: #7ce4dc !important;
+  border-color: #070609 !important;
+}
+
+:root[data-theme="dark"] main.audit .ladder__link a {
+  text-decoration-color: #7ce4dc !important;
+}
+
+:root[data-theme="dark"] main.audit .leak__num {
+  color: #7ce4dc !important;
+}
+
+:root[data-theme="dark"] main.audit .step__num {
+  border-radius: 3px !important;
+  background: #070609 !important;
+  border: 1px solid rgb(124 228 220 / 0.38) !important;
+  color: #7ce4dc !important;
+}
+
+:root[data-theme="dark"] main.audit .final__glow {
+  background: radial-gradient(circle at bottom, rgb(124 228 220 / 0.12), transparent 60%) !important;
+}
+
+:root[data-theme="dark"] main.audit .lead-form__field input,
+:root[data-theme="dark"] main.audit .lead-form__field textarea {
+  background: rgb(255 255 255 / 0.04) !important;
+  border-radius: 2px !important;
+}
+
+/* Shared Light-theme frosted scorecard rules (homepage + general .report) */
+:root[data-theme="light"] .report {
+  position: relative;
+  background: var(--glass-bg-strong) !important;
+  backdrop-filter: blur(22px) saturate(1.45);
+  -webkit-backdrop-filter: blur(22px) saturate(1.45);
+  border: 1px solid transparent !important;
+  border-radius: 3px !important;
+  box-shadow: var(--glass-shadow) !important;
+  transition: box-shadow 0.3s var(--ease-out);
+}
+
+:root[data-theme="light"] .report::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--glass-edge);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 0.3s var(--ease-out), filter 0.3s var(--ease-out);
+}
+
+:root[data-theme="light"] .report:hover,
+:root[data-theme="light"] .report:focus-within {
+  box-shadow: var(--glass-shadow-hover) !important;
+}
+
+:root[data-theme="light"] .report:hover::before,
+:root[data-theme="light"] .report:focus-within::before {
+  background: var(--glass-edge-hover);
+}
+
+:root[data-theme="dark"] .report {
+  background: var(--surface-card) !important;
+  color: var(--ink) !important;
+  border-color: var(--line-ink) !important;
+}
+
+:root[data-theme="dark"] .report__row {
+  border-bottom-color: var(--line) !important;
+}
+
+/* ── Reveal system ──────────────────────────────────────────────────── */
 
 [data-reveal] {
   opacity: calc(0.001 + var(--p));

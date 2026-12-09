@@ -79,4 +79,32 @@
   article :global(a:hover) {
     text-decoration-thickness: 2px;
   }
+
+  :global([data-theme="light"]) .legal__header {
+    background: var(--light-ground-b);
+    border-bottom: 1px solid rgb(224 148 114 / 0.26);
+  }
+
+  :global([data-theme="light"]) article {
+    position: relative;
+    padding: clamp(1.75rem, 4vw, 3rem);
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(20px) saturate(1.4);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    border-radius: 3px;
+    box-shadow: var(--glass-shadow);
+  }
+
+  :global([data-theme="light"]) article::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: var(--glass-edge);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
 </style>

@@ -1,13 +1,30 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="color-scheme" content="dark" />
-		<meta name="theme-color" content="#000000" />
+		<meta name="color-scheme" content="light" />
+		<meta name="theme-color" content="#fffcfa" />
 		<meta name="author" content="Kwantum Tech" />
 		<meta name="format-detection" content="telephone=no" />
 		<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+		<script>
+			(function () {
+				var valid = { light: true, dark: true, original: true };
+				var theme = 'light';
+				try {
+					var saved = window.localStorage.getItem('kwantum-theme');
+					if (saved && valid[saved]) theme = saved;
+				} catch (e) {}
+				document.documentElement.dataset.theme = theme;
+				var scheme = theme === 'light' ? 'light' : 'dark';
+				var color = theme === 'light' ? '#fffcfa' : theme === 'dark' ? '#0c0b0e' : '#000000';
+				var m1 = document.querySelector('meta[name="color-scheme"]');
+				if (m1) m1.setAttribute('content', scheme);
+				var m2 = document.querySelector('meta[name="theme-color"]');
+				if (m2) m2.setAttribute('content', color);
+			})();
+		</script>
 		<script>
 			// Apollo visitor tracker — deferred to idle so it never competes with
 			// first paint or the hero media for bandwidth.

@@ -136,35 +136,45 @@
   }
 
   .node--green {
-    fill: #00ff41;
-    filter: drop-shadow(0 0 4px rgba(0, 255, 65, 0.8));
+    fill: var(--green);
+    filter: drop-shadow(0 0 4px var(--green-soft));
   }
 
   .node--cyan {
-    fill: #e0ffe0;
-    filter: drop-shadow(0 0 4px rgba(224, 255, 224, 0.7));
+    fill: var(--accent-cyan);
+    filter: drop-shadow(0 0 4px var(--green-soft));
   }
 
   .node--violet {
-    fill: #00b32e;
-    filter: drop-shadow(0 0 4px rgba(0, 179, 46, 0.8));
+    fill: var(--accent-fuchsia);
+    filter: drop-shadow(0 0 4px var(--green-soft));
+  }
+
+  :global([data-theme="light"]) .node--green,
+  :global([data-theme="light"]) .node--cyan,
+  :global([data-theme="light"]) .node--violet {
+    filter: none;
   }
 
   .edge {
-    stroke-width: 0.8;
-    opacity: 0.12;
+    stroke-width: 0.85;
+    opacity: 0.14;
     animation: edge-pulse 7s ease-in-out infinite;
     animation-delay: var(--delay);
   }
 
+  :global([data-theme="light"]) .edge {
+    opacity: 0.18;
+  }
+
   .edge--green {
-    stroke: #00ff41;
+    stroke: var(--green);
   }
   .edge--cyan {
-    stroke: #e0ffe0;
+    stroke: var(--accent-cyan);
   }
   .edge--violet {
-    stroke: #00b32e;
+    stroke: var(--accent-fuchsia);
   }
 
   .signal {
@@ -173,16 +183,16 @@
   }
 
   .signal--green {
-    fill: #7dffa6;
-    filter: drop-shadow(0 0 6px #00ff41);
+    fill: var(--green);
+    filter: drop-shadow(0 0 5px var(--green));
   }
   .signal--cyan {
-    fill: #ffffff;
-    filter: drop-shadow(0 0 6px #e0ffe0);
+    fill: var(--accent-cyan);
+    filter: drop-shadow(0 0 5px var(--accent-cyan));
   }
   .signal--violet {
-    fill: #7dffa6;
-    filter: drop-shadow(0 0 6px #00b32e);
+    fill: var(--accent-fuchsia);
+    filter: drop-shadow(0 0 5px var(--accent-fuchsia));
   }
 
   @keyframes node-pulse {

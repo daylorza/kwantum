@@ -290,21 +290,21 @@
     align-items: start;
   }
 
-  /* Info column — dark frost over the neural field */
+  /* Info column — frosted surface over the neural field */
   .info {
     display: grid;
     gap: var(--sp-4);
     padding: var(--sp-4);
-    border-radius: 22px;
+    border-radius: var(--card-radius);
     border: 1px solid var(--line);
-    background: rgb(0 0 0 / 0.62);
-    backdrop-filter: blur(26px) saturate(1.55);
-    -webkit-backdrop-filter: blur(26px) saturate(1.55);
+    background: var(--surface-glass);
+    backdrop-filter: blur(22px) saturate(1.3);
+    -webkit-backdrop-filter: blur(22px) saturate(1.3);
   }
 
   @supports not (backdrop-filter: blur(1px)) {
     .info {
-      background: rgb(2 6 3 / 0.96);
+      background: var(--tone-panel);
     }
   }
 
@@ -345,7 +345,7 @@
     margin-top: 0.15rem;
     border-radius: 50%;
     border: 1px solid var(--green);
-    background: rgb(0 255 65 / 0.12);
+    background: var(--green-tint);
     position: relative;
   }
 
@@ -365,10 +365,11 @@
      opaque autofill boxes stop reading as broken the way they do on dark */
   .form-card {
     padding: var(--sp-4);
-    border-radius: 22px;
+    border-radius: var(--card-radius);
     background: var(--tone-paper);
     color: var(--ink);
-    box-shadow: 0 30px 80px -40px rgb(0 0 0 / 0.9);
+    border: 1px solid var(--line-ink);
+    box-shadow: 0 30px 80px -40px rgb(0 0 0 / 0.35);
   }
 
   .inquiry-form {
@@ -408,9 +409,9 @@
   .inquiry-form__field input,
   .inquiry-form__field select,
   .inquiry-form__field textarea {
-    background: #ffffff;
+    background: var(--surface-card);
     border: 1px solid var(--line-ink);
-    border-radius: 10px;
+    border-radius: var(--btn-radius);
     padding: 0.78rem 1rem;
     color: var(--ink);
     font-family: var(--font-body);
@@ -430,6 +431,11 @@
     background-size: 5px 5px, 5px 5px;
     background-repeat: no-repeat;
     padding-right: 2.4rem;
+  }
+
+  .inquiry-form__field select option {
+    background: var(--tone-paper);
+    color: var(--ink);
   }
 
   .inquiry-form__field input::placeholder,
@@ -457,7 +463,7 @@
   }
 
   .inquiry-form__success {
-    color: #00701e;
+    color: var(--green-on-paper);
     font-weight: 600;
     margin: 0;
   }
@@ -518,5 +524,69 @@
     .form-card {
       padding: var(--sp-3);
     }
+  }
+
+  /* ── Light theme: luminous sunset glass ── */
+  :global([data-theme="light"]) .contact {
+    background: var(--light-ground-a);
+  }
+
+  :global([data-theme="light"]) .info,
+  :global([data-theme="light"]) .form-card {
+    position: relative;
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(22px) saturate(1.45);
+    -webkit-backdrop-filter: blur(22px) saturate(1.45);
+    border: 0;
+    border-radius: 3px;
+    box-shadow: var(--glass-shadow);
+    transition: box-shadow 0.35s var(--ease-out);
+  }
+
+  :global([data-theme="light"]) .info::before,
+  :global([data-theme="light"]) .form-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: var(--glass-edge);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  :global([data-theme="light"]) .info:hover,
+  :global([data-theme="light"]) .form-card:focus-within {
+    box-shadow: var(--glass-shadow-hover);
+  }
+
+  :global([data-theme="light"]) .info:hover::before,
+  :global([data-theme="light"]) .form-card:focus-within::before {
+    background: var(--glass-edge-hover);
+  }
+
+  :global([data-theme="light"]) .info__check {
+    border-color: var(--accent-cyan);
+    background: rgb(11 158 150 / 0.12);
+  }
+
+  :global([data-theme="light"]) .info__check::after {
+    border-color: var(--accent-cyan);
+  }
+
+  :global([data-theme="light"]) .inquiry-form__field input,
+  :global([data-theme="light"]) .inquiry-form__field select,
+  :global([data-theme="light"]) .inquiry-form__field textarea {
+    background: rgb(255 255 255 / 0.84);
+    border-color: rgb(186 116 94 / 0.28);
+  }
+
+  :global([data-theme="light"]) .inquiry-form__field input:focus-visible,
+  :global([data-theme="light"]) .inquiry-form__field select:focus-visible,
+  :global([data-theme="light"]) .inquiry-form__field textarea:focus-visible {
+    border-color: var(--accent-fuchsia);
+    box-shadow: 0 2px 0 0 var(--accent-cyan);
   }
 </style>
