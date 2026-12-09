@@ -1,7 +1,7 @@
 <script>
   import { onMount } from "svelte";
 
-  let { id = "liquid-glass", scale = 0.65 } = $props();
+  let { id = "liquid-glass", scale = 0.8 } = $props();
 
   let feImgEl = $state(null);
 
@@ -17,7 +17,7 @@
         feImgEl.setAttribute("href", objUrl);
       })
       .catch(() => {
-        /* Fallback blur in CSS handles browsers or offline states gracefully */
+        /* Fallback blur handles offline/unsupported browsers gracefully */
       });
 
     return () => {
@@ -42,9 +42,10 @@
       y="-50%"
       width="200%"
       height="200%"
+      preserveAspectRatio="none"
       result="map"
     />
-    <feGaussianBlur in="SourceGraphic" stdDeviation="0.018" result="blur" />
+    <feGaussianBlur in="SourceGraphic" stdDeviation="0.02" result="blur" />
     <feDisplacementMap
       in="blur"
       in2="map"
@@ -61,6 +62,5 @@
     width: 0;
     height: 0;
     pointer-events: none;
-    overflow: hidden;
   }
 </style>

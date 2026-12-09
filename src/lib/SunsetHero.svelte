@@ -477,7 +477,7 @@
     </div>
   </div>
 
-  <LiquidGlassFilter id="sunset-liquid-glass" scale={0.62} />
+  <LiquidGlassFilter id="sunset-liquid-glass" scale={0.8} />
 </section>
 
 <style>
@@ -1328,66 +1328,111 @@
     pointer-events: auto;
   }
 
-  /* Liquid glass SVG-filter CTA — keeps exact sharp 1px border radius */
+  /* Liquid glass SVG-filter CTA — exact refraction + crystal bevels, sharp 1px radius */
   .sunset-btn {
     position: relative;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.96rem 2.25rem;
+    padding: 0.98rem 2.3rem;
     border-radius: 1px;
-    border: 1px solid rgb(255 250 245 / 0.38);
-    border-top-color: rgb(255 252 248 / 0.64);
-    border-left-color: rgb(255 250 245 / 0.48);
+    border: 1px solid rgb(255 255 255 / 0.42);
+    border-top-color: rgb(255 255 255 / 0.82);
+    border-left-color: rgb(255 255 255 / 0.6);
     background: linear-gradient(
       135deg,
       rgb(255 255 255 / 0.24) 0%,
-      rgb(255 248 240 / 0.1) 50%,
-      rgb(255 245 236 / 0.035) 100%
+      rgb(255 248 242 / 0.08) 48%,
+      rgb(255 255 255 / 0.12) 100%
     );
-    -webkit-backdrop-filter: blur(10px) saturate(1.25);
-    backdrop-filter: blur(10px) saturate(1.25);
-    backdrop-filter: url(#sunset-liquid-glass);
-    color: #fffcf8;
+    backdrop-filter: url(#sunset-liquid-glass) brightness(1.08) saturate(1.38);
+    color: #ffffff;
     text-decoration: none;
     font-family: var(--font-display);
     font-size: 1rem;
     font-weight: 500;
     letter-spacing: 0.02em;
     box-shadow:
-      inset 0 1px 1px rgb(255 255 255 / 0.46),
-      inset 0 -1px 2px rgb(255 246 238 / 0.14),
-      0 12px 30px -14px rgb(12 6 8 / 0.48);
+      inset 0 1px 1px rgb(255 255 255 / 0.78),
+      inset 0 -2px 6px rgb(255 212 184 / 0.24),
+      inset 2px 0 6px rgb(255 255 255 / 0.24),
+      inset -2px 0 6px rgb(132 232 223 / 0.24),
+      0 14px 34px -12px rgb(10 5 8 / 0.56);
     transition:
-      transform 0.72s cubic-bezier(0.175, 0.885, 0.32, 2.0),
+      transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 2.2),
       background 0.35s var(--ease-out),
       border-color 0.35s var(--ease-out),
       box-shadow 0.35s var(--ease-out);
   }
 
+  @supports not (backdrop-filter: url(#sunset-liquid-glass)) {
+    .sunset-btn {
+      -webkit-backdrop-filter: blur(12px) saturate(1.35);
+      backdrop-filter: blur(12px) saturate(1.35);
+    }
+  }
+
+  .sunset-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      rgb(255 255 255 / 0.34) 0%,
+      rgb(255 255 255 / 0.06) 34%,
+      transparent 54%,
+      rgb(255 224 196 / 0.14) 82%,
+      rgb(134 234 226 / 0.18) 100%
+    );
+    pointer-events: none;
+    transition: opacity 0.45s var(--ease-out);
+  }
+
+  .sunset-btn::after {
+    content: "";
+    position: absolute;
+    inset: -30% -60%;
+    background: linear-gradient(
+      108deg,
+      transparent 40%,
+      rgb(255 255 255 / 0.32) 50%,
+      transparent 60%
+    );
+    transform: translateX(-55%);
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
   .sunset-btn__label {
     position: relative;
     z-index: 1;
-    text-shadow: 0 1px 12px rgb(16 9 10 / 0.45);
+    text-shadow: 0 1px 14px rgb(14 8 10 / 0.58);
   }
 
   .sunset-btn:hover {
-    transform: scale(1.045);
+    transform: scale(1.05);
     background: linear-gradient(
       135deg,
-      rgb(255 255 255 / 0.3) 0%,
-      rgb(255 248 240 / 0.14) 50%,
-      rgb(255 244 236 / 0.06) 100%
+      rgb(255 255 255 / 0.32) 0%,
+      rgb(255 248 242 / 0.12) 48%,
+      rgb(255 255 255 / 0.18) 100%
     );
-    border-color: rgb(255 252 248 / 0.82);
+    border-color: rgb(255 255 255 / 0.86);
     box-shadow:
-      inset 0 1px 1px rgb(255 255 255 / 0.64),
-      inset 0 -1px 2px rgb(255 246 238 / 0.2),
-      0 16px 36px -12px rgb(242 150 198 / 0.28);
+      inset 0 1px 1.5px rgb(255 255 255 / 0.9),
+      inset 0 -2px 8px rgb(255 212 184 / 0.34),
+      inset 2px 0 8px rgb(255 255 255 / 0.32),
+      inset -2px 0 8px rgb(132 232 223 / 0.34),
+      0 18px 40px -10px rgb(242 150 198 / 0.32);
+  }
+
+  .sunset-btn:hover::after {
+    transform: translateX(55%);
   }
 
   .sunset-btn:active {
-    transform: scale(0.99);
+    transform: scale(0.985);
   }
 
   .sunset-btn:focus-visible {
