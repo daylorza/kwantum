@@ -12,7 +12,8 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
+	<link rel="icon" type="image/svg+xml" href={favicon} />
+	<link rel="icon" href="/favicon.ico" sizes="any" />
 </svelte:head>
 
 <a class="skip-link" href="#main">Skip to content</a>
