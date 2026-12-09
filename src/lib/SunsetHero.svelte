@@ -267,17 +267,19 @@
     </div>
   </div>
 
-  <!-- Left copy column over the concrete wall -->
+  <!-- Left copy column over the concrete wall (desktop); 3-tier split around glass animation (mobile) -->
   <div class="sunset-copy">
     <div class="sunset-copy__inner">
-      <h1 id="hero-title" class="sunset-title">
-        SaaS and<br />
-        AI Employees<br />
-        for real estate.
-      </h1>
-      <p class="sunset-sub">
-        Custom software that answers leads, books showings, and follows up.
-      </p>
+      <div class="sunset-copy__top">
+        <h1 id="hero-title" class="sunset-title">
+          SaaS and<br />
+          AI Employees<br />
+          for your small business.
+        </h1>
+        <p class="sunset-sub">
+          Custom software that answers leads, books appointments, and follows up.
+        </p>
+      </div>
       <div class="sunset-action">
         <a class="sunset-btn" href="/audit">Book My AI Audit</a>
         <p class="sunset-guarantee">5+ hours found or you don't pay.</p>
@@ -822,7 +824,13 @@
   }
 
   .sunset-copy__inner {
-    max-width: min(39vw, 540px);
+    max-width: min(44vw, 590px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sunset-copy__top {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -830,7 +838,7 @@
 
   .sunset-title {
     font-family: var(--font-display);
-    font-size: clamp(2.5rem, 4.1vw, 4.25rem);
+    font-size: clamp(2.35rem, 3.75vw, 3.95rem);
     font-weight: 300;
     line-height: 1.07;
     letter-spacing: -0.025em;
@@ -957,94 +965,111 @@
   @media (max-width: 760px) {
     .sunset-hero {
       height: 100svh;
-      min-height: 700px;
+      min-height: 760px;
       max-height: none;
     }
 
-    /* Center the tall frosted glass slab horizontally on mobile so the shifted-up
-       etched panel feels balanced beneath the evenly distributed copy. */
+    /* Frame the tall frosted glass slab symmetrically on mobile so the etched
+       animation and bottom CTA stay 100% inside both vertical edges of the glass. */
     .sunset-stage {
       left: 50%;
-      transform: translate(-67.5%, -50%);
+      transform: translate(-66.6%, -50%);
     }
 
+    /* Place etched animation squarely in the middle of the frosted glass slab */
     .glass-plane {
-      align-items: flex-end;
-      padding-bottom: 24%;
+      align-items: center;
+      padding-bottom: 6%;
     }
 
     .glass-sync {
-      width: 116%;
+      width: 112%;
       transform: rotateY(48deg);
-      padding: 0.6rem 0.56rem 0.56rem;
-      gap: 0.44rem;
+      padding: 0.56rem 0.54rem 0.52rem;
+      gap: 0.4rem;
     }
 
     .sync-head {
-      padding-bottom: 0.36rem;
+      padding-bottom: 0.32rem;
     }
 
     .sync-node {
-      padding: 0.42rem 0.46rem;
-      gap: 0.48rem;
+      padding: 0.38rem 0.44rem;
+      gap: 0.46rem;
     }
 
     .sync-track {
-      height: 18px;
+      height: 16px;
     }
 
     .sync-foot {
-      padding-top: 0.34rem;
+      padding-top: 0.3rem;
     }
 
+    /* 3-tier mobile rhythm: top copy, middle glass animation, bottom CTA inside glass bounds */
     .sunset-copy {
-      align-items: flex-start;
+      align-items: stretch;
       justify-content: center;
-      padding: 5.75rem 1.5rem 2rem;
+      padding: 5.35rem 1.35rem 8.4rem;
       background: linear-gradient(
         to bottom,
         rgb(18 12 12 / 0.78) 0%,
-        rgb(18 12 12 / 0.54) 36%,
-        rgb(18 12 12 / 0.14) 54%,
-        rgb(18 12 12 / 0) 70%
+        rgb(18 12 12 / 0.5) 26%,
+        rgb(18 12 12 / 0.06) 44%,
+        rgb(18 12 12 / 0) 68%,
+        rgb(18 12 12 / 0.24) 100%
       );
     }
 
     .sunset-copy__inner {
       max-width: 340px;
       width: 100%;
+      height: 100%;
       align-items: center;
+      justify-content: space-between;
       text-align: center;
-      gap: 1.05rem;
+    }
+
+    .sunset-copy__top {
+      align-items: center;
+      gap: 0.75rem;
     }
 
     .sunset-title {
-      font-size: clamp(2.05rem, 8.8vw, 2.55rem);
-      line-height: 1.09;
+      font-size: clamp(1.78rem, 7.6vw, 2.2rem);
+      line-height: 1.08;
       margin: 0;
     }
 
     .sunset-sub {
-      font-size: 0.94rem;
-      line-height: 1.52;
+      font-size: 0.86rem;
+      line-height: 1.48;
       margin: 0;
-      max-width: 32ch;
+      max-width: 31ch;
     }
 
+    /* Keep CTA + guarantee neatly within both vertical edges & bottom rail of the glass slab */
     .sunset-action {
+      width: 100%;
+      max-width: 192px;
       align-items: center;
-      gap: 0.7rem;
-      margin-top: 0.15rem;
+      gap: 0.55rem;
+      margin-top: 0;
     }
 
     .sunset-btn {
-      padding: 0.8rem 1.75rem;
-      font-size: 0.94rem;
+      width: 100%;
+      padding: 0.72rem 0.95rem;
+      font-size: 0.88rem;
+      background: rgb(22 14 16 / 0.44);
+      border-color: rgb(255 248 240 / 0.56);
     }
 
     .sunset-guarantee {
-      font-size: 0.8rem;
-      color: rgb(252 246 239 / 0.86);
+      font-size: 0.72rem;
+      line-height: 1.35;
+      color: rgb(255 249 242 / 0.9);
+      text-shadow: 0 1px 10px rgb(14 8 10 / 0.72);
     }
   }
 

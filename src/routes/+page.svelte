@@ -60,14 +60,14 @@
 </script>
 
 <Seo
-  title="Kwantum Tech | SaaS & AI Employees for Real Estate"
-  description="Custom software and AI Employees for real estate teams — answering leads, booking showings, and following up."
+  title="Kwantum Tech | SaaS & AI Employees for Your Small Business"
+  description="Custom software and AI Employees for your small business — answering leads, booking appointments, and following up."
   image="/assets/og/og-home.png"
   keywords={[
     "software engineering firm",
-    "SaaS for real estate",
+    "SaaS for small business",
     "AI Employees",
-    "real estate automation",
+    "small business automation",
     "custom web development",
     "custom mobile app development",
     "AI Audit",
