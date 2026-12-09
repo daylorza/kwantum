@@ -273,7 +273,8 @@
       <div class="sunset-copy__top">
         <h1 id="hero-title" class="sunset-title">
           <span class="sunset-title__lead">SaaS and AI Tools</span><br />
-          for your small business.
+          for your small<br />
+          business.
         </h1>
         <p class="sunset-sub">
           Custom software that answers leads, books appointments, and follows up.
@@ -983,7 +984,7 @@
     /* Place etched animation squarely in the midpoint between top copy and bottom CTA */
     .glass-plane {
       align-items: center;
-      padding-top: 8%;
+      padding-top: 11%;
       padding-bottom: 0;
     }
 
