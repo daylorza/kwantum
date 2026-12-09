@@ -824,10 +824,11 @@
   }
 
   .sunset-copy__inner {
-    max-width: min(44vw, 590px);
+    max-width: min(47vw, 680px);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    margin-top: 40px;
   }
 
   .sunset-copy__top {
@@ -838,9 +839,9 @@
 
   .sunset-title {
     font-family: var(--font-display);
-    font-size: clamp(2.35rem, 3.75vw, 3.95rem);
+    font-size: clamp(2.85rem, 4.45vw, 4.7rem);
     font-weight: 300;
-    line-height: 1.07;
+    line-height: 1.06;
     letter-spacing: -0.025em;
     color: #f7f1e8;
     margin: 0 0 1.25rem;
@@ -976,10 +977,11 @@
       transform: translate(-66.6%, -50%);
     }
 
-    /* Place etched animation squarely in the middle of the frosted glass slab */
+    /* Place etched animation squarely in the midpoint between top copy and bottom CTA */
     .glass-plane {
       align-items: center;
-      padding-bottom: 6%;
+      padding-top: 14%;
+      padding-bottom: 0;
     }
 
     .glass-sync {
@@ -1006,16 +1008,16 @@
       padding-top: 0.3rem;
     }
 
-    /* 3-tier mobile rhythm: top copy, middle glass animation, bottom CTA inside glass bounds */
+    /* 3-tier mobile rhythm: top copy (+40px down), middle glass animation, bottom CTA inside glass bounds */
     .sunset-copy {
       align-items: stretch;
       justify-content: center;
-      padding: 5.35rem 1.35rem 8.4rem;
+      padding: calc(5.35rem + 40px) 1.35rem 8.2rem;
       background: linear-gradient(
         to bottom,
         rgb(18 12 12 / 0.78) 0%,
-        rgb(18 12 12 / 0.5) 26%,
-        rgb(18 12 12 / 0.06) 44%,
+        rgb(18 12 12 / 0.5) 28%,
+        rgb(18 12 12 / 0.06) 46%,
         rgb(18 12 12 / 0) 68%,
         rgb(18 12 12 / 0.24) 100%
       );
@@ -1025,6 +1027,7 @@
       max-width: 340px;
       width: 100%;
       height: 100%;
+      margin-top: 0;
       align-items: center;
       justify-content: space-between;
       text-align: center;
@@ -1032,12 +1035,12 @@
 
     .sunset-copy__top {
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.55rem;
     }
 
     .sunset-title {
-      font-size: clamp(1.78rem, 7.6vw, 2.2rem);
-      line-height: 1.08;
+      font-size: clamp(1.98rem, 8.2vw, 2.38rem);
+      line-height: 1.04;
       margin: 0;
     }
 
