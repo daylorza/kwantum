@@ -9,6 +9,8 @@
    * panels remain clean architectural artwork with no hover UI.
    */
 
+  import LiquidGlassFilter from "$lib/LiquidGlassFilter.svelte";
+
   let { variant = "light" } = $props();
 
   const BEATS = [
@@ -467,11 +469,15 @@
         </p>
       </div>
       <div class="sunset-action">
-        <a class="sunset-btn" href="/audit#book">Book My AI Audit</a>
+        <a class="sunset-btn" href="/audit#book">
+          <span class="sunset-btn__label">Book My AI Audit</span>
+        </a>
         <p class="sunset-guarantee">5+ hours found or you don't pay.</p>
       </div>
     </div>
   </div>
+
+  <LiquidGlassFilter id="sunset-liquid-glass" scale={0.62} />
 </section>
 
 <style>
@@ -550,14 +556,27 @@
   }
 
   .sunset-hero--dark .sunset-btn {
-    background: rgb(14 18 26 / 0.52);
-    border-color: rgb(228 238 248 / 0.44);
+    background: linear-gradient(
+      135deg,
+      rgb(220 242 248 / 0.2) 0%,
+      rgb(160 220 232 / 0.08) 50%,
+      rgb(124 228 220 / 0.04) 100%
+    );
+    border-color: rgb(228 238 248 / 0.42);
+    border-top-color: rgb(228 246 250 / 0.64);
   }
 
   .sunset-hero--dark .sunset-btn:hover {
-    background: rgb(124 228 220 / 0.16);
+    background: linear-gradient(
+      135deg,
+      rgb(148 238 232 / 0.24) 0%,
+      rgb(124 228 220 / 0.12) 52%,
+      rgb(124 228 220 / 0.05) 100%
+    );
     border-color: rgb(124 228 220 / 0.88);
-    box-shadow: 0 0 24px rgb(124 228 220 / 0.22);
+    box-shadow:
+      inset 0 1px 1px rgb(224 252 250 / 0.6),
+      0 14px 32px -10px rgb(124 228 220 / 0.34);
   }
 
   /* ── Tall front-center frosted glass panel (exact 2720x1530 bounds) ── */
@@ -1309,31 +1328,66 @@
     pointer-events: auto;
   }
 
+  /* Liquid glass SVG-filter CTA — keeps exact sharp 1px border radius */
   .sunset-btn {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.92rem 2.15rem;
+    padding: 0.96rem 2.25rem;
     border-radius: 1px;
-    border: 1px solid rgb(247 241 232 / 0.56);
-    background: rgb(26 18 16 / 0.36);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    color: #fbf7f0;
+    border: 1px solid rgb(255 250 245 / 0.38);
+    border-top-color: rgb(255 252 248 / 0.64);
+    border-left-color: rgb(255 250 245 / 0.48);
+    background: linear-gradient(
+      135deg,
+      rgb(255 255 255 / 0.24) 0%,
+      rgb(255 248 240 / 0.1) 50%,
+      rgb(255 245 236 / 0.035) 100%
+    );
+    -webkit-backdrop-filter: blur(10px) saturate(1.25);
+    backdrop-filter: blur(10px) saturate(1.25);
+    backdrop-filter: url(#sunset-liquid-glass);
+    color: #fffcf8;
     text-decoration: none;
     font-family: var(--font-display);
     font-size: 1rem;
     font-weight: 500;
-    letter-spacing: 0.015em;
-    transition: background var(--dur-micro) var(--ease-out),
-      border-color var(--dur-micro) var(--ease-out),
-      box-shadow var(--dur-micro) var(--ease-out);
+    letter-spacing: 0.02em;
+    box-shadow:
+      inset 0 1px 1px rgb(255 255 255 / 0.46),
+      inset 0 -1px 2px rgb(255 246 238 / 0.14),
+      0 12px 30px -14px rgb(12 6 8 / 0.48);
+    transition:
+      transform 0.72s cubic-bezier(0.175, 0.885, 0.32, 2.0),
+      background 0.35s var(--ease-out),
+      border-color 0.35s var(--ease-out),
+      box-shadow 0.35s var(--ease-out);
+  }
+
+  .sunset-btn__label {
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 1px 12px rgb(16 9 10 / 0.45);
   }
 
   .sunset-btn:hover {
-    background: rgb(247 241 232 / 0.14);
-    border-color: rgb(247 241 232 / 0.9);
-    box-shadow: 0 0 22px rgb(242 150 198 / 0.18);
+    transform: scale(1.045);
+    background: linear-gradient(
+      135deg,
+      rgb(255 255 255 / 0.3) 0%,
+      rgb(255 248 240 / 0.14) 50%,
+      rgb(255 244 236 / 0.06) 100%
+    );
+    border-color: rgb(255 252 248 / 0.82);
+    box-shadow:
+      inset 0 1px 1px rgb(255 255 255 / 0.64),
+      inset 0 -1px 2px rgb(255 246 238 / 0.2),
+      0 16px 36px -12px rgb(242 150 198 / 0.28);
+  }
+
+  .sunset-btn:active {
+    transform: scale(0.99);
   }
 
   .sunset-btn:focus-visible {
@@ -1502,10 +1556,8 @@
 
     .sunset-btn {
       width: 100%;
-      padding: 0.72rem 0.95rem;
+      padding: 0.74rem 0.95rem;
       font-size: 0.88rem;
-      background: rgb(22 14 16 / 0.44);
-      border-color: rgb(255 248 240 / 0.56);
     }
 
     .sunset-guarantee {
@@ -1530,8 +1582,10 @@
     .sync-check-badge,
     .sync-node__status,
     .sync-track__line,
-    .sync-dot {
+    .sync-dot,
+    .sunset-btn {
       transition: none !important;
+      transform: none !important;
     }
   }
 </style>

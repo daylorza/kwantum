@@ -1,37 +1,50 @@
 <script>
   import Seo from "$lib/Seo.svelte";
   import MobileActionBar from "$lib/MobileActionBar.svelte";
+  import LiquidGlassFilter from "$lib/LiquidGlassFilter.svelte";
+  import fubSvg from "$lib/assets/brokerage/fub.svg?raw";
+  import boldtrailSvg from "$lib/assets/brokerage/boldtrail.svg?raw";
+  import loftySvg from "$lib/assets/brokerage/lofty.svg?raw";
+  import dotloopSvg from "$lib/assets/brokerage/dotloop.svg?raw";
+  import skyslopeSvg from "$lib/assets/brokerage/skyslope.svg?raw";
+  import lonewolfSvg from "$lib/assets/brokerage/lonewolf.svg?raw";
 
   const integrations = [
     {
       id: "fub",
       name: "Follow Up Boss",
       role: "CRM",
+      svg: fubSvg,
     },
     {
-      id: "kvcore",
-      name: "kvCORE",
-      role: "Brokerage OS",
+      id: "boldtrail",
+      name: "BoldTrail",
+      role: "kvCORE · Brokerage OS",
+      svg: boldtrailSvg,
     },
     {
       id: "lofty",
       name: "Lofty",
       role: "CRM & IDX",
+      svg: loftySvg,
     },
     {
       id: "dotloop",
       name: "Dotloop",
       role: "Transactions",
+      svg: dotloopSvg,
     },
     {
       id: "skyslope",
       name: "SkySlope",
       role: "Compliance",
+      svg: skyslopeSvg,
     },
     {
       id: "lonewolf",
       name: "Lone Wolf",
       role: "Back Office",
+      svg: lonewolfSvg,
     },
   ];
 </script>
@@ -86,11 +99,15 @@
           built for brokerages and teams that cannot afford missed inquiries.
         </p>
         <div class="re-hero__actions">
-          <a class="re-cta" href="/audit#book">Book My AI Audit</a>
+          <a class="re-cta" href="/audit#book">
+            <span class="re-cta__label">Book My AI Audit</span>
+          </a>
           <p class="re-hero__note">5+ hours found or you don't pay.</p>
         </div>
       </div>
     </div>
+
+    <LiquidGlassFilter id="re-liquid-glass" scale={0.62} />
   </section>
 
   <!-- ══ 2 · BROKERAGE INTEGRATIONS LOGO STRIP ══ -->
@@ -107,47 +124,9 @@
 
       <ul class="re-logos" aria-label="Supported real estate brokerage software integrations">
         {#each integrations as item}
-          <li class="re-logo-tile">
-            <span class="re-logo-mark" aria-hidden="true">
-              {#if item.id === "fub"}
-                <!-- Follow Up Boss: bold geometric forward-chevron monogram -->
-                <svg viewBox="0 0 32 32" fill="none">
-                  <rect x="3" y="3" width="26" height="26" rx="4" stroke="currentColor" stroke-width="1.6" opacity="0.35" />
-                  <path d="M10 11h12M10 16h9M10 21l5-5" stroke="currentColor" stroke-width="2.1" stroke-linecap="square" />
-                  <path d="M19 19l3 3 4-5" stroke="var(--accent-cyan, currentColor)" stroke-width="2" stroke-linecap="square" />
-                </svg>
-              {:else if item.id === "kvcore"}
-                <!-- kvCORE: architectural interlocking core cube -->
-                <svg viewBox="0 0 32 32" fill="none">
-                  <polygon points="16,4 27,10.5 27,21.5 16,28 5,21.5 5,10.5" stroke="currentColor" stroke-width="1.7" />
-                  <polygon points="16,10 22,13.5 22,18.5 16,22 10,18.5 10,13.5" fill="var(--accent-fuchsia, currentColor)" fill-opacity="0.18" stroke="var(--accent-fuchsia, currentColor)" stroke-width="1.6" />
-                </svg>
-              {:else if item.id === "lofty"}
-                <!-- Lofty: ascending architectural twin spire / roofline -->
-                <svg viewBox="0 0 32 32" fill="none">
-                  <path d="M6 25V12l10-6 10 6v13" stroke="currentColor" stroke-width="1.8" stroke-linejoin="miter" />
-                  <path d="M12 25v-8l4-2.5 4 2.5v8" stroke="var(--accent-cyan, currentColor)" stroke-width="1.8" />
-                </svg>
-              {:else if item.id === "dotloop"}
-                <!-- Dotloop: continuous twin-loop signing node -->
-                <svg viewBox="0 0 32 32" fill="none">
-                  <circle cx="11.5" cy="16" r="6" stroke="currentColor" stroke-width="1.9" />
-                  <circle cx="20.5" cy="16" r="6" stroke="var(--accent-fuchsia, currentColor)" stroke-width="1.9" />
-                  <circle cx="16" cy="16" r="1.8" fill="currentColor" />
-                </svg>
-              {:else if item.id === "skyslope"}
-                <!-- SkySlope: precision upward slope / peak mark -->
-                <svg viewBox="0 0 32 32" fill="none">
-                  <path d="M5 23L15.5 9l5.5 7 6-5" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" stroke-linejoin="miter" />
-                  <path d="M5 25.5h22" stroke="var(--accent-cyan, currentColor)" stroke-width="1.5" opacity="0.7" />
-                </svg>
-              {:else}
-                <!-- Lone Wolf: faceted geometric crest -->
-                <svg viewBox="0 0 32 32" fill="none">
-                  <path d="M7 8l4 5h10l4-5-1.5 12L16 26l-7.5-6L7 8z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="miter" />
-                  <path d="M12 16l4 3 4-3" stroke="var(--accent-fuchsia, currentColor)" stroke-width="1.6" />
-                </svg>
-              {/if}
+          <li class="re-logo-tile re-logo-tile--{item.id}">
+            <span class="re-logo-mark re-logo-mark--{item.id}" aria-hidden="true">
+              {@html item.svg}
             </span>
             <span class="re-logo-meta">
               <span class="re-logo-name">{item.name}</span>
@@ -332,31 +311,66 @@
     margin-top: 0.45rem;
   }
 
+  /* Liquid glass SVG-filter hero CTA (keeps sharp 1px border radius) */
   .re-cta {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.92rem 2.1rem;
+    padding: 0.96rem 2.2rem;
     border-radius: 1px;
-    border: 1px solid rgb(251 247 242 / 0.58);
-    background: rgb(18 20 32 / 0.4);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    color: #fbf7f2;
+    border: 1px solid rgb(255 250 245 / 0.38);
+    border-top-color: rgb(255 252 248 / 0.64);
+    border-left-color: rgb(255 250 245 / 0.48);
+    background: linear-gradient(
+      135deg,
+      rgb(255 255 255 / 0.24) 0%,
+      rgb(255 248 240 / 0.1) 50%,
+      rgb(255 245 236 / 0.035) 100%
+    );
+    -webkit-backdrop-filter: blur(10px) saturate(1.25);
+    backdrop-filter: blur(10px) saturate(1.25);
+    backdrop-filter: url(#re-liquid-glass);
+    color: #fffcf8;
     text-decoration: none;
     font-family: var(--font-display);
     font-size: 0.98rem;
     font-weight: 500;
-    letter-spacing: 0.015em;
-    transition: background var(--dur-micro) var(--ease-out),
-      border-color var(--dur-micro) var(--ease-out),
-      box-shadow var(--dur-micro) var(--ease-out);
+    letter-spacing: 0.02em;
+    box-shadow:
+      inset 0 1px 1px rgb(255 255 255 / 0.46),
+      inset 0 -1px 2px rgb(255 246 238 / 0.14),
+      0 12px 30px -14px rgb(12 6 8 / 0.48);
+    transition:
+      transform 0.72s cubic-bezier(0.175, 0.885, 0.32, 2.0),
+      background 0.35s var(--ease-out),
+      border-color 0.35s var(--ease-out),
+      box-shadow 0.35s var(--ease-out);
+  }
+
+  .re-cta__label {
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 1px 12px rgb(16 9 10 / 0.45);
   }
 
   .re-cta:hover {
-    background: rgb(251 247 242 / 0.16);
-    border-color: rgb(251 247 242 / 0.92);
-    box-shadow: 0 0 24px rgb(244 132 178 / 0.24);
+    transform: scale(1.045);
+    background: linear-gradient(
+      135deg,
+      rgb(255 255 255 / 0.3) 0%,
+      rgb(255 248 240 / 0.14) 50%,
+      rgb(255 244 236 / 0.06) 100%
+    );
+    border-color: rgb(255 252 248 / 0.82);
+    box-shadow:
+      inset 0 1px 1px rgb(255 255 255 / 0.64),
+      inset 0 -1px 2px rgb(255 246 238 / 0.2),
+      0 16px 36px -12px rgb(244 132 178 / 0.28);
+  }
+
+  .re-cta:active {
+    transform: scale(0.99);
   }
 
   :global([data-theme="original"]) .re-cta {
@@ -365,6 +379,12 @@
     border-color: var(--green);
     color: #000000;
     font-weight: 600;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  :global([data-theme="original"]) .re-cta__label {
+    text-shadow: none;
   }
 
   .re-hero__note {
@@ -430,15 +450,20 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.65rem;
-    padding: 1.25rem 0.85rem;
+    gap: 0.72rem;
+    padding: 1.35rem 0.95rem 1.15rem;
     background: var(--surface-card);
     border: 1px solid var(--line);
     border-radius: var(--card-radius);
     color: var(--text-hi);
+    --lw-ink: #e8f3ee;
     transition: transform 0.25s var(--ease-out),
       border-color 0.25s var(--ease-out),
       box-shadow 0.25s var(--ease-out);
+  }
+
+  :global([data-theme="light"]) .re-logo-tile {
+    --lw-ink: #233d2d;
   }
 
   :global([data-theme="original"]) .re-logo-tile {
@@ -451,18 +476,48 @@
   }
 
   .re-logo-mark {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
-    width: 34px;
-    height: 34px;
+    width: 100%;
+    height: 38px;
     color: var(--text-hi);
   }
 
-  .re-logo-mark svg {
-    width: 30px;
-    height: 30px;
+  .re-logo-mark :global(svg) {
+    max-width: 132px;
+    max-height: 34px;
+    width: auto;
+    height: auto;
     display: block;
+  }
+
+  .re-logo-mark--fub :global(svg) {
+    max-height: 36px;
+  }
+
+  .re-logo-mark--dotloop :global(svg) {
+    max-height: 38px;
+  }
+
+  .re-logo-mark--skyslope :global(svg) {
+    max-height: 22px;
+    max-width: 140px;
+  }
+
+  .re-logo-mark--boldtrail :global(svg) {
+    max-height: 24px;
+    max-width: 136px;
+  }
+
+  .re-logo-mark--lofty :global(svg) {
+    max-height: 28px;
+    max-width: 118px;
+  }
+
+  .re-logo-mark--lonewolf :global(svg) {
+    max-height: 24px;
+    max-width: 136px;
   }
 
   .re-logo-meta {
@@ -474,16 +529,16 @@
 
   .re-logo-name {
     font-family: var(--font-display);
-    font-size: 0.9rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--text-hi);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--text-dim);
     white-space: nowrap;
   }
 
   .re-logo-role {
     font-family: var(--font-mono);
-    font-size: 0.6rem;
+    font-size: 0.58rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--text-faint);
