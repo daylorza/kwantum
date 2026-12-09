@@ -423,32 +423,41 @@
     transform-origin: center center;
     backface-visibility: hidden;
     color: rgb(255 250 245 / 0.95);
+    /* Ultra-subtle translucent parent veil so the glass slab shows right through */
     background: linear-gradient(
       165deg,
-      rgb(22 14 17 / 0.3) 0%,
-      rgb(22 14 17 / 0.16) 52%,
-      rgb(16 14 20 / 0.28) 100%
+      rgb(255 250 245 / 0.045) 0%,
+      rgb(22 14 17 / 0.06) 52%,
+      rgb(255 248 242 / 0.03) 100%
     );
-    border: 1px solid rgb(255 248 240 / 0.24);
-    border-top-color: rgb(255 220 184 / 0.46);
-    border-bottom-color: rgb(134 232 224 / 0.36);
-    backdrop-filter: blur(6px) saturate(1.1);
-    -webkit-backdrop-filter: blur(6px) saturate(1.1);
+    border: 1px solid rgb(255 252 248 / 0.16);
+    border-top-color: rgb(255 242 228 / 0.36);
+    border-left-color: rgb(255 244 232 / 0.26);
+    border-bottom-color: rgb(164 238 232 / 0.22);
+    backdrop-filter: blur(3px) saturate(1.06);
+    -webkit-backdrop-filter: blur(3px) saturate(1.06);
+    /* Whisper-soft luminous border highlight & drop glow */
     box-shadow:
-      inset 0 1px 0 rgb(255 252 248 / 0.2),
-      0 14px 36px -20px rgb(12 6 8 / 0.48);
+      inset 0 1px 0 rgb(255 254 252 / 0.22),
+      inset 1px 0 0 rgb(255 250 244 / 0.12),
+      0 0 22px -5px rgb(255 236 218 / 0.2),
+      0 10px 28px -18px rgb(255 240 224 / 0.16);
   }
 
   .sunset-hero--dark .glass-sync {
     background: linear-gradient(
       165deg,
-      rgb(10 15 24 / 0.56) 0%,
-      rgb(12 18 28 / 0.38) 54%,
-      rgb(10 16 24 / 0.52) 100%
+      rgb(180 225 235 / 0.045) 0%,
+      rgb(10 15 24 / 0.16) 54%,
+      rgb(138 232 224 / 0.04) 100%
     );
-    border-color: rgb(210 235 242 / 0.2);
-    border-top-color: rgb(138 232 224 / 0.45);
-    border-bottom-color: rgb(242 150 198 / 0.32);
+    border-color: rgb(210 235 242 / 0.15);
+    border-top-color: rgb(168 240 234 / 0.34);
+    border-left-color: rgb(210 235 242 / 0.22);
+    border-bottom-color: rgb(242 150 198 / 0.24);
+    box-shadow:
+      inset 0 1px 0 rgb(224 246 248 / 0.18),
+      0 0 24px -6px rgb(138 232 224 / 0.18);
   }
 
   .sync-head {
@@ -489,8 +498,8 @@
     align-items: center;
     gap: 0.66rem;
     padding: 0.62rem 0.62rem;
-    border: 1px solid rgb(255 248 240 / 0.16);
-    background: rgb(255 250 245 / 0.04);
+    border: 1px solid rgb(255 248 240 / 0.2);
+    background: rgb(22 14 17 / 0.16);
     transition:
       border-color 0.42s var(--ease-out),
       background 0.42s var(--ease-out),
@@ -952,70 +961,84 @@
       max-height: none;
     }
 
-    /* Frame the stage on portrait mobile so the center glass panel sits
-       cleanly inside the 375px viewport below the headline & CTA. */
+    /* Center the tall frosted glass slab horizontally on mobile so the shifted-up
+       etched panel feels balanced beneath the evenly distributed copy. */
     .sunset-stage {
       left: 50%;
-      transform: translate(-66%, -50%);
+      transform: translate(-67.5%, -50%);
     }
 
     .glass-plane {
       align-items: flex-end;
-      padding-bottom: 15%;
+      padding-bottom: 24%;
     }
 
     .glass-sync {
-      width: 114%;
+      width: 116%;
       transform: rotateY(48deg);
-      padding: 0.58rem 0.54rem 0.54rem;
-      gap: 0.42rem;
+      padding: 0.6rem 0.56rem 0.56rem;
+      gap: 0.44rem;
     }
 
     .sync-head {
-      padding-bottom: 0.34rem;
+      padding-bottom: 0.36rem;
     }
 
     .sync-node {
-      padding: 0.38rem 0.44rem;
-      gap: 0.46rem;
+      padding: 0.42rem 0.46rem;
+      gap: 0.48rem;
     }
 
     .sync-track {
-      height: 16px;
+      height: 18px;
     }
 
     .sync-foot {
-      padding-top: 0.32rem;
+      padding-top: 0.34rem;
     }
 
     .sunset-copy {
       align-items: flex-start;
-      padding: 5.5rem 1.35rem 2.25rem;
+      justify-content: center;
+      padding: 5.75rem 1.5rem 2rem;
       background: linear-gradient(
         to bottom,
-        rgb(18 12 12 / 0.72) 0%,
-        rgb(18 12 12 / 0.44) 44%,
-        rgb(18 12 12 / 0) 68%
+        rgb(18 12 12 / 0.78) 0%,
+        rgb(18 12 12 / 0.54) 36%,
+        rgb(18 12 12 / 0.14) 54%,
+        rgb(18 12 12 / 0) 70%
       );
     }
 
     .sunset-copy__inner {
-      max-width: 100%;
+      max-width: 340px;
+      width: 100%;
+      align-items: center;
+      text-align: center;
+      gap: 1.05rem;
     }
 
     .sunset-title {
-      font-size: clamp(2.15rem, 9.5vw, 2.95rem);
-      margin-bottom: 0.75rem;
+      font-size: clamp(2.05rem, 8.8vw, 2.55rem);
+      line-height: 1.09;
+      margin: 0;
     }
 
     .sunset-sub {
       font-size: 0.94rem;
-      margin-bottom: 1.15rem;
-      max-width: 34ch;
+      line-height: 1.52;
+      margin: 0;
+      max-width: 32ch;
+    }
+
+    .sunset-action {
+      align-items: center;
+      gap: 0.7rem;
+      margin-top: 0.15rem;
     }
 
     .sunset-btn {
-      padding: 0.78rem 1.55rem;
+      padding: 0.8rem 1.75rem;
       font-size: 0.94rem;
     }
 

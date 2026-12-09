@@ -1,6 +1,7 @@
 <script>
   import Logo from "$lib/Logo.svelte";
   import mark from "$lib/assets/logo/kwantum-mark.svg";
+  import markWhite from "$lib/assets/logo/kwantum-mark-white.svg";
   import { page } from "$app/stores";
   import { themeState, THEMES } from "$lib/theme.svelte.js";
 
@@ -83,10 +84,8 @@
   <div class="site-header__inner">
     {#if isRedesign}
       <a class="sunset-brand" href="/" aria-label="Kwantum Tech home" onclick={closeAll}>
-        <span class="sunset-brand__name">
-          <strong>KWANTUM</strong> TECH
-        </span>
-        <span class="sunset-brand__loc">MIAMI</span>
+        <img class="sunset-brand__mark" src={markWhite} alt="" width="30" height="30" />
+        <Logo size={17} variant="redesign" />
       </a>
     {:else}
       <a class="logo" href="/" aria-label="Kwantum Tech home" onclick={closeAll}>
@@ -558,34 +557,22 @@
   .sunset-brand {
     justify-self: start;
     display: inline-flex;
-    flex-direction: column;
     align-items: center;
+    gap: 0.62rem;
     text-decoration: none;
-    line-height: 1.15;
-    gap: 0.14rem;
+    line-height: 1;
+    --brand-bold-color: #fbf7f0;
+    --brand-thin-color: rgb(248 243 236 / 0.88);
+    --brand-caret-color: rgb(248 243 236 / 0.7);
   }
 
-  .sunset-brand__name {
-    font-family: var(--font-display);
-    font-size: 1.05rem;
-    font-weight: 300;
-    letter-spacing: 0.12em;
-    color: rgb(248 243 236 / 0.92);
-    white-space: nowrap;
-  }
-
-  .sunset-brand__name strong {
-    font-weight: 600;
-    color: #fbf7f0;
-  }
-
-  .sunset-brand__loc {
-    font-family: var(--font-display);
-    font-size: 0.62rem;
-    font-weight: 400;
-    letter-spacing: 0.32em;
-    color: rgb(248 243 236 / 0.62);
-    padding-left: 0.32em;
+  .sunset-brand__mark {
+    display: block;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 8px rgb(255 248 240 / 0.24));
+    transition: filter 0.3s var(--ease-out);
   }
 
   .site-nav--redesign {
@@ -647,16 +634,14 @@
   }
 
   /* Light surface adjustments (scrolled homepage + inner pages in Light theme) */
-  .site-header--light-surface .sunset-brand__name {
-    color: rgb(25 20 18 / 0.84);
+  .site-header--light-surface .sunset-brand {
+    --brand-bold-color: #191412;
+    --brand-thin-color: rgb(25 20 18 / 0.78);
+    --brand-caret-color: var(--green);
   }
 
-  .site-header--light-surface .sunset-brand__name strong {
-    color: #191412;
-  }
-
-  .site-header--light-surface .sunset-brand__loc {
-    color: rgb(25 20 18 / 0.56);
+  .site-header--light-surface .sunset-brand__mark {
+    filter: brightness(0) opacity(0.86);
   }
 
   .site-header--light-surface .site-nav__dot {
