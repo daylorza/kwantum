@@ -1,6 +1,6 @@
 <script>
   import { onMount } from "svelte";
-  import mark from "$lib/assets/logo/kwantum-mark.svg";
+  import mark from "$lib/assets/logo/kwantum-mark-dark.svg";
 
   let { name = "AI Employee" } = $props();
 
@@ -235,18 +235,8 @@
     display: grid;
     place-items: center;
     overflow: hidden;
-    background: #0a0f0c;
-    border: 1px solid rgba(0, 255, 65, 0.35);
-  }
-
-  :global([data-theme="light"]) .thread__avatar {
-    background: linear-gradient(135deg, #fff4eb 0%, #e4faf8 100%);
-    border-color: rgb(196 40 116 / 0.36);
-  }
-
-  :global([data-theme="dark"]) .thread__avatar {
-    background: #14121a;
-    border-color: rgb(124 228 220 / 0.42);
+    background: #fff;
+    border: 1px solid rgb(17 17 20 / .15);
   }
   .thread__avatar img { display: block; width: 68%; height: 68%; object-fit: contain; }
 

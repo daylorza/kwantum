@@ -28,23 +28,27 @@ const finePointer = () =>
 /** One-shot entrance reveal. `use:reveal` or `use:reveal={{ delay: 120 }}`.
  * Flips --p 0→1 when the element enters the viewport; CSS does the rest. */
 export function reveal(node, { delay = 0 } = {}) {
-  node.dataset.reveal = '';
-  node.style.setProperty('--p', '0');
-  if (reduced()) {
-    node.style.setProperty('--p', '1');
-    return {};
-  }
+  if (reduced() || !('IntersectionObserver' in window)) return {};
+  let timer;
   const io = new IntersectionObserver(
     (entries) => {
-      if (entries[0].isIntersecting) {
+      const entry = entries.at(-1);
+      if (entry.isIntersecting) {
         io.disconnect();
-        setTimeout(() => node.style.setProperty('--p', '1'), delay);
+        timer = setTimeout(() => node.style.setProperty('--p', '1'), Math.min(delay, 120));
+      } else if (entry.boundingClientRect.top > 0) {
+        // Never hide server-rendered content already on screen at hydration.
+        node.dataset.reveal = '';
+        node.style.setProperty('--p', '0');
+      } else {
+        io.disconnect();
+        node.style.setProperty('--p', '1');
       }
     },
-    { rootMargin: '0px 0px -12% 0px' }
+    { rootMargin: '0px 0px 100px 0px' }
   );
   io.observe(node);
-  return { destroy: () => io.disconnect() };
+  return { destroy() { io.disconnect(); clearTimeout(timer); } };
 }
 
 /** Staggered reveal for a container's direct children. */

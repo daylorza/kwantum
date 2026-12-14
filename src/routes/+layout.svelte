@@ -3,12 +3,16 @@
 	import '@fontsource-variable/raleway';
 	import '@fontsource/share-tech-mono';
 	import '../app.css';
+	import { setContext } from 'svelte';
 
 	import favicon from '$lib/assets/favicon.svg';
 	import Header from '$lib/Header.svelte';
 	import Footer from '$lib/Footer.svelte';
+	import Spark from '$lib/Spark.svelte';
 
 	let { children } = $props();
+	const studio = $state({ style: 'coastal', comparing: false, example: 0, ask: null, busy: false, reply: null });
+	setContext('studio', studio);
 
 	function trackContactClick(event) {
 		const link = event.target.closest?.('a[href]');
@@ -36,3 +40,4 @@
 </div>
 
 <Footer />
+<Spark />

@@ -26,9 +26,24 @@ for (const path of [...publicPages, ...hidden]) {
     assert.equal((copy + data).match(banned)?.[0], undefined);
     if (path !== '/haven') assert.ok(!/\bhaven\b/i.test(copy + data));
     if (path === '/') {
+      assert.ok(html.includes('Miami digital studio'));
+      assert.ok(html.includes('/real-estate#cyberstage') && html.includes('/med-spa#unio'));
       for (const pattern of [/<title>(.*?)<\/title>/, /<h1\b[^>]*>(.*?)<\/h1>/s, /<meta name="description" content="([^"]+)"/]) {
         assert.match(html.match(pattern)?.[1] || '', /Miami/);
       }
+    }
+    if (path === '/real-estate') {
+      assert.ok(html.includes('id="cyberstage"') && html.includes('cyber-stage.fly.dev'));
+      const tools = html.indexOf('id="re-integrations-title"');
+      assert.ok(tools > html.indexOf('id="re-hero-title"') && tools < html.indexOf('id="cyberstage"'));
+    }
+    if (path === '/audit') {
+      assert.match(copy, /\$249\b/);
+      assert.match(copy.slice(copy.indexOf('id="book"')), /\$249\b/);
+      assert.match(copy, /5\+ hours a week/);
+    }
+    if (path === '/med-spa') {
+      assert.ok(html.includes('id="unio"') && html.includes('uniomiami.com/preview'));
     }
     if (['/real-estate', '/med-spa', '/audit'].includes(path)) {
       for (const type of ['Service', 'FAQPage', 'BreadcrumbList']) {

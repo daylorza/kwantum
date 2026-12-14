@@ -27,6 +27,19 @@
     </p>
   </section>
 
+  <section id="spark" aria-labelledby="spark-privacy-title">
+    <h2 id="spark-privacy-title">SPARK studio guide</h2>
+    <p>
+      If you send a chat message, our server may share it, recent conversation
+      context, the page and the selected demo style with Meta to generate a reply.
+      Guided answers can also come from our own site content. We keep the
+      conversation in page memory, not a Kwantum chat database. Clear the chat
+      or reload to remove that local history. We temporarily use the connection
+      address to limit requests. Please leave personal, medical and confidential
+      information out of chat. The guide cannot book appointments or take payments.
+    </p>
+  </section>
+
   <section aria-labelledby="use">
     <h2 id="use">How we use information</h2>
     <ul>

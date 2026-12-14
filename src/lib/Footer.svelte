@@ -21,13 +21,14 @@
           <span class="footer__word"><strong>KWANTUM</strong> <span>TECH</span></span>
         </a>
       {/if}
-      <p>AI Employees, AI Audits and custom software for Miami real estate teams and South Florida wellness businesses.</p>
+      <p>A Miami digital studio for real estate and wellness.</p>
     </div>
 
     <nav class="footer__nav" aria-label="Footer navigation">
       <div>
         <h3>Explore</h3>
         <a href="/">Home</a>
+        <a href="/#services">Selected work</a>
         <a href="/real-estate">Real Estate</a>
         <a href="/med-spa">Med Spas &amp; Wellness</a>
       </div>

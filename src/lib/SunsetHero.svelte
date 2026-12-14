@@ -5,11 +5,14 @@
    *
    * The tall front-center frosted glass panel carries an always-on, etched
    * vertical 3-step integration pipeline (Software -> AI Employee -> Broker)
-   * cycling through three concise real-estate sync beats. All other glass
-   * panels remain clean architectural artwork with no hover UI.
+   * cycling through three concise real-estate sync beats. The rear panels
+   * share those beats so the input, handoff and result stay in sync.
    */
 
+  import GlassSignals from "$lib/GlassSignals.svelte";
+  import HeroPlayback from "$lib/HeroPlayback.svelte";
   import LiquidGlassFilter from "$lib/LiquidGlassFilter.svelte";
+  import { heroSequence } from "$lib/heroSequence.svelte.js";
 
   let { variant = "light" } = $props();
 
@@ -24,7 +27,7 @@
       id: "calendar",
       source: "Calendar",
       sub: "Booking",
-      result: "Appt Booked",
+      result: "Visit booked",
     },
     {
       id: "inbox",
@@ -34,163 +37,17 @@
     },
   ];
 
-  let beatIndex = $state(0);
-  // Phases per beat: "source" -> "ai" -> "broker"
-  let phase = $state("source");
-  let reducedMotion = $state(false);
-
-  let currentBeat = $derived(BEATS[beatIndex]);
-
-  /* ── Right-hand glass panel: 7-node intermittent etched network ── */
-  const MESH_NODES = [
-    { id: 0, x: 42, y: 34 },
-    { id: 1, x: 136, y: 40 },
-    { id: 2, x: 88, y: 86 },
-    { id: 3, x: 32, y: 124 },
-    { id: 4, x: 146, y: 128 },
-    { id: 5, x: 74, y: 168 },
-    { id: 6, x: 128, y: 198 },
-  ];
-
-  const MESH_EDGES = [
-    [0, 1],
-    [0, 2],
-    [0, 3],
-    [1, 2],
-    [1, 4],
-    [2, 3],
-    [2, 4],
-    [2, 5],
-    [3, 5],
-    [4, 5],
-    [4, 6],
-    [5, 6],
-  ];
-
-  // Curated intermittent peer-to-peer dialogue sequence (single hops & 2-hop relays)
-  const MESH_DIALOGUES = [
-    { hops: [{ from: 0, to: 2, tone: "gold" }, { from: 2, to: 4, tone: "cyan" }], pause: 1650 },
-    { hops: [{ from: 4, to: 6, tone: "rose" }], pause: 2150 },
-    { hops: [{ from: 3, to: 5, tone: "gold" }, { from: 5, to: 2, tone: "cyan" }], pause: 1800 },
-    { hops: [{ from: 1, to: 2, tone: "rose" }, { from: 2, to: 0, tone: "cyan" }], pause: 2400 },
-    { hops: [{ from: 6, to: 5, tone: "gold" }, { from: 5, to: 3, tone: "cyan" }], pause: 1550 },
-    { hops: [{ from: 1, to: 4, tone: "gold" }, { from: 4, to: 5, tone: "rose" }], pause: 2050 },
-  ];
-
-  let activeSignal = $state(null); // { key, from, to, tone, arrived }
-  let meshSignalSeq = 0;
-
-  $effect(() => {
-    if (typeof window === "undefined") return;
-
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const syncMotionPref = () => {
-      reducedMotion = mq.matches;
-      if (mq.matches) {
-        beatIndex = 0;
-        phase = "broker";
-        activeSignal = null;
-      }
-    };
-    syncMotionPref();
-    mq.addEventListener("change", syncMotionPref);
-
-    let timerA = 0;
-    let timerB = 0;
-    let timerNext = 0;
-    let meshTimers = [];
-    let cancelled = false;
-
-    const clearTimers = () => {
-      window.clearTimeout(timerA);
-      window.clearTimeout(timerB);
-      window.clearTimeout(timerNext);
-      meshTimers.forEach((id) => window.clearTimeout(id));
-      meshTimers = [];
-    };
-
-    const scheduleMesh = (fn, ms) => {
-      const id = window.setTimeout(fn, ms);
-      meshTimers.push(id);
-      return id;
-    };
-
-    const runDialogue = (dIdx) => {
-      if (cancelled || mq.matches) return;
-      const dialogue = MESH_DIALOGUES[dIdx];
-      let offset = 0;
-
-      dialogue.hops.forEach((hop) => {
-        const startAt = offset;
-        scheduleMesh(() => {
-          if (cancelled || mq.matches) return;
-          meshSignalSeq += 1;
-          activeSignal = {
-            key: meshSignalSeq,
-            from: hop.from,
-            to: hop.to,
-            tone: hop.tone,
-            arrived: false,
-          };
-        }, startAt);
-
-        scheduleMesh(() => {
-          if (cancelled || mq.matches) return;
-          if (activeSignal && activeSignal.from === hop.from && activeSignal.to === hop.to) {
-            activeSignal = { ...activeSignal, arrived: true };
-          }
-        }, startAt + 660);
-
-        offset += 980;
-      });
-
-      // Quiet idle window between intermittent conversations
-      scheduleMesh(() => {
-        if (cancelled || mq.matches) return;
-        activeSignal = null;
-      }, offset + 220);
-
-      scheduleMesh(() => {
-        if (cancelled || mq.matches) return;
-        runDialogue((dIdx + 1) % MESH_DIALOGUES.length);
-      }, offset + dialogue.pause);
-    };
-
-    const runBeat = (idx) => {
-      if (cancelled || mq.matches) return;
-      beatIndex = idx;
-      phase = "source";
-
-      timerA = window.setTimeout(() => {
-        if (cancelled || mq.matches) return;
-        phase = "ai";
-      }, 1050);
-
-      timerB = window.setTimeout(() => {
-        if (cancelled || mq.matches) return;
-        phase = "broker";
-      }, 2100);
-
-      timerNext = window.setTimeout(() => {
-        if (cancelled || mq.matches) return;
-        runBeat((idx + 1) % BEATS.length);
-      }, 4000);
-    };
-
-    if (!mq.matches) {
-      runBeat(0);
-      scheduleMesh(() => runDialogue(0), 650);
-    }
-
-    return () => {
-      cancelled = true;
-      clearTimers();
-      mq.removeEventListener("change", syncMotionPref);
-    };
-  });
+  const phases = [1450, 1450, 2600];
+  const beatDuration = phases.reduce((total, ms) => total + ms, 0);
+  const sequence = heroSequence(BEATS.flatMap(() => phases), 2);
+  const beatIndex = $derived(Math.floor(sequence.step / 3));
+  const currentBeat = $derived(BEATS[beatIndex]);
+  const phase = $derived(["source", "ai", "broker"][sequence.step % 3]);
 </script>
 
 <section
+  use:sequence.observe
+  class:paused={!sequence.running}
   class="sunset-hero"
   class:sunset-hero--dark={variant === "dark"}
   id="hero"
@@ -230,11 +87,13 @@
         />
       </picture>
 
+      <GlassSignals {phase} workflow={currentBeat.id} {beatDuration} still={sequence.still} />
+
       <!-- ── Tall front-center frosted glass panel: etched live integration flow ── -->
       <div
         class="glass-panel glass-panel--center"
         role="img"
-        aria-label="Illustrative integration flow: software such as CRM, calendar, and inbox syncs through an AI Employee directly to your team."
+        aria-label="Illustrative workflow: an AI Employee qualifies leads, checks availability, books visits, sends follow-ups, alerts your team and updates your CRM."
       >
         <svg
           class="glass-panel__outline"
@@ -248,7 +107,6 @@
         <div class="glass-plane" aria-hidden="true">
           <div
             class="glass-sync"
-            class:glass-sync--reduced={reducedMotion}
             data-phase={phase}
           >
           <div class="sync-head">
@@ -363,7 +221,7 @@
               <span class="sync-node__meta">
                 <span class="sync-node__title">Your Team</span>
                 <span class="sync-node__status" class:is-visible={phase === "broker"}>
-                  {currentBeat.result}
+                  {phase === "broker" ? currentBeat.result : "Waiting"}
                 </span>
               </span>
             </div>
@@ -381,93 +239,6 @@
         </div>
       </div>
 
-      <!-- ── Right-hand frosted glass panel: 7-node intermittent etched network ── -->
-      <div
-        class="glass-panel glass-panel--right"
-        role="img"
-        aria-label="Illustrative 7-node automation network communicating intermittently across connected systems."
-      >
-        <div class="glass-plane glass-plane--right" aria-hidden="true">
-          <div
-            class="glass-mesh"
-            class:glass-mesh--active={Boolean(activeSignal)}
-            data-tone={activeSignal?.tone ?? "idle"}
-          >
-            <div class="sync-head">
-              <span class="mesh-head__dot" class:is-live={Boolean(activeSignal)}></span>
-              <span class="sync-head__label">Network · 7</span>
-            </div>
-
-            <svg class="mesh-svg" viewBox="0 0 180 228" fill="none">
-              <!-- Etched mesh edges -->
-              {#each MESH_EDGES as [a, b]}
-                {@const nA = MESH_NODES[a]}
-                {@const nB = MESH_NODES[b]}
-                {@const isEdgeActive =
-                  activeSignal &&
-                  ((activeSignal.from === a && activeSignal.to === b) ||
-                    (activeSignal.from === b && activeSignal.to === a))}
-                <line
-                  x1={nA.x}
-                  y1={nA.y}
-                  x2={nB.x}
-                  y2={nB.y}
-                  class="mesh-edge"
-                  class:mesh-edge--active={isEdgeActive}
-                  class:mesh-edge--gold={isEdgeActive && activeSignal.tone === "gold"}
-                  class:mesh-edge--rose={isEdgeActive && activeSignal.tone === "rose"}
-                  class:mesh-edge--cyan={isEdgeActive && activeSignal.tone === "cyan"}
-                />
-              {/each}
-
-              <!-- Gliding luminous signal packet along active link -->
-              {#if activeSignal && !reducedMotion}
-                {@const src = MESH_NODES[activeSignal.from]}
-                {@const dst = MESH_NODES[activeSignal.to]}
-                {#key activeSignal.key}
-                  <g transform={`translate(${src.x}, ${src.y})`}>
-                    <circle
-                      cx="0"
-                      cy="0"
-                      r="3.2"
-                      class="mesh-packet mesh-packet--{activeSignal.tone}"
-                      style="--dx: {dst.x - src.x}px; --dy: {dst.y - src.y}px;"
-                    />
-                  </g>
-                {/key}
-              {/if}
-
-              <!-- 7 architectural network nodes -->
-              {#each MESH_NODES as node}
-                {@const isSender = activeSignal?.from === node.id}
-                {@const isReceiver = activeSignal?.to === node.id && activeSignal?.arrived}
-                <g
-                  class="mesh-node"
-                  class:mesh-node--sender={isSender}
-                  class:mesh-node--receiver={isReceiver}
-                  class:mesh-node--gold={isSender && activeSignal.tone === "gold"}
-                  class:mesh-node--rose={isSender && activeSignal.tone === "rose"}
-                  class:mesh-node--cyan={isSender && activeSignal.tone === "cyan"}
-                  transform={`translate(${node.x}, ${node.y})`}
-                >
-                  {#if isSender || isReceiver}
-                    <circle cx="0" cy="0" r="10" class="mesh-ping" />
-                  {/if}
-                  <circle cx="0" cy="0" r="9.5" class="mesh-ring" />
-                  <circle cx="0" cy="0" r="3.4" class="mesh-core" />
-                </g>
-              {/each}
-            </svg>
-
-            <div class="sync-foot">
-              <span class="mesh-state" class:is-live={Boolean(activeSignal)}>
-                {activeSignal ? "Talking" : "Listening"}
-              </span>
-              <span class="sync-tag">Mesh</span>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -476,23 +247,24 @@
     <div class="sunset-copy__inner">
       <div class="sunset-copy__top">
         <h1 id="hero-title" class="sunset-title">
-          <span class="sunset-title__lead">AI Employees</span><br />
-          for Miami<br />
-          real estate teams.
+          A Miami digital studio.
         </h1>
         <p class="sunset-sub">
-          We build custom software that answers leads, books showings and follows up. We also serve South Florida med spas and wellness studios.
+          Custom software. AI Employees.<br />Intelligent digital experiences.
         </p>
       </div>
       <div class="sunset-action">
-        <a class="sunset-btn" href="/audit#book">
-          <span class="sunset-btn__label">Book My AI Audit</span>
+        <a class="sunset-btn" href="#services">
+          <span class="sunset-btn__label">Explore our work &darr;</span>
         </a>
-        <p class="sunset-guarantee">5+ hours found or you don't pay.</p>
+        <a class="sunset-guarantee" href="/audit#book">Book My AI Audit &rarr;</a>
       </div>
     </div>
   </div>
 
+  <div class="playback">
+    <HeroPlayback {sequence} label="glass panel animation" />
+  </div>
   <LiquidGlassFilter id="sunset-liquid-glass" scale={0.8} />
 </section>
 
@@ -544,6 +316,15 @@
 
   /* Midnight architectural glass grading for Dark theme */
   @media (min-width: 761px) {
+    /* Keep the right network in frame on landscape tablets. On portrait
+       tablets the center pane is the last full pane in the photograph. */
+    @container (aspect-ratio >= 5/4) {
+      .sunset-stage { left: min(50cqw, 98cqw - 69cqh); }
+    }
+    @container (aspect-ratio < 5/4) {
+      .sunset-stage { left: min(50cqw, 98cqw - 45cqh); }
+    }
+
     .sunset-hero:not(.sunset-hero--dark) .sunset-scene::after {
       content: "";
       position: absolute;
@@ -662,12 +443,12 @@
     transform-origin: center center;
     backface-visibility: hidden;
     color: rgb(255 250 245 / 0.95);
-    /* Ultra-subtle translucent parent veil so the glass slab shows right through */
+    /* Let the sunset show through between the individual etched nodes. */
     background: linear-gradient(
       165deg,
-      rgb(255 250 245 / 0.045) 0%,
-      rgb(22 14 17 / 0.06) 52%,
-      rgb(255 248 242 / 0.03) 100%
+      rgb(255 250 245 / .045) 0%,
+      rgb(22 14 17 / .12) 52%,
+      rgb(255 248 242 / .03) 100%
     );
     border: 1px solid rgb(255 252 248 / 0.16);
     border-top-color: rgb(255 242 228 / 0.36);
@@ -1056,236 +837,6 @@
     }
   }
 
-  /* ── Right-hand frosted glass panel: 7-node intermittent etched network ── */
-  .glass-panel--right {
-    position: absolute;
-    left: 76.2%;
-    top: 26.8%;
-    width: 13.4%;
-    height: 56.8%;
-    z-index: 3;
-    pointer-events: none;
-    container-type: size;
-  }
-
-  /* Right slab faces almost straight forward, receding gently to the left */
-  .glass-plane--right {
-    perspective: 420cqw;
-    perspective-origin: 50% 50%;
-  }
-
-  .glass-mesh {
-    position: relative;
-    width: 88%;
-    padding: 0.82rem 0.7rem 0.72rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-    transform: rotateY(-16deg) translateY(2%);
-    transform-origin: center center;
-    backface-visibility: hidden;
-    color: rgb(255 250 245 / 0.94);
-    background: linear-gradient(
-      195deg,
-      rgb(255 250 245 / 0.04) 0%,
-      rgb(22 14 17 / 0.06) 54%,
-      rgb(255 248 242 / 0.03) 100%
-    );
-    border: 1px solid rgb(255 252 248 / 0.15);
-    border-top-color: rgb(255 242 228 / 0.34);
-    border-right-color: rgb(255 244 232 / 0.24);
-    border-bottom-color: rgb(164 238 232 / 0.2);
-    backdrop-filter: blur(3px) saturate(1.06);
-    -webkit-backdrop-filter: blur(3px) saturate(1.06);
-    box-shadow:
-      inset 0 1px 0 rgb(255 254 252 / 0.2),
-      0 0 22px -6px rgb(255 236 218 / 0.16);
-    transition: border-color 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
-  }
-
-  .glass-mesh--active {
-    border-bottom-color: rgb(134 234 226 / 0.38);
-    box-shadow:
-      inset 0 1px 0 rgb(255 254 252 / 0.22),
-      0 0 26px -6px rgb(134 234 226 / 0.18);
-  }
-
-  .sunset-hero--dark .glass-mesh {
-    background: linear-gradient(
-      195deg,
-      rgb(180 225 235 / 0.04) 0%,
-      rgb(10 15 24 / 0.18) 54%,
-      rgb(138 232 224 / 0.04) 100%
-    );
-    border-color: rgb(210 235 242 / 0.15);
-    border-top-color: rgb(168 240 234 / 0.32);
-    border-bottom-color: rgb(242 150 198 / 0.22);
-    box-shadow:
-      inset 0 1px 0 rgb(224 246 248 / 0.16),
-      0 0 24px -6px rgb(138 232 224 / 0.16);
-  }
-
-  .mesh-head__dot {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: rgb(255 248 240 / 0.42);
-    transition: background 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
-  }
-
-  .mesh-head__dot.is-live {
-    background: #84e8df;
-    box-shadow: 0 0 8px rgb(132 232 223 / 0.85);
-  }
-
-  .mesh-svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    overflow: visible;
-  }
-
-  .mesh-edge {
-    stroke: rgb(255 248 240 / 0.2);
-    stroke-width: 0.9;
-    transition: stroke 0.35s var(--ease-out), stroke-width 0.35s var(--ease-out);
-  }
-
-  .mesh-edge--active {
-    stroke-width: 1.45;
-  }
-
-  .mesh-edge--gold {
-    stroke: rgb(255 216 168 / 0.78);
-    filter: drop-shadow(0 0 4px rgb(255 210 156 / 0.55));
-  }
-
-  .mesh-edge--rose {
-    stroke: rgb(246 164 206 / 0.78);
-    filter: drop-shadow(0 0 4px rgb(244 150 198 / 0.55));
-  }
-
-  .mesh-edge--cyan {
-    stroke: rgb(134 234 226 / 0.82);
-    filter: drop-shadow(0 0 4px rgb(134 234 226 / 0.55));
-  }
-
-  .mesh-ring {
-    fill: rgb(22 14 17 / 0.22);
-    stroke: rgb(255 248 240 / 0.32);
-    stroke-width: 1;
-    transition: stroke 0.35s var(--ease-out), fill 0.35s var(--ease-out);
-  }
-
-  .mesh-core {
-    fill: rgb(255 250 245 / 0.76);
-    transition: fill 0.35s var(--ease-out), transform 0.35s var(--ease-out);
-  }
-
-  .mesh-node--sender.mesh-node--gold .mesh-ring {
-    stroke: rgb(255 218 168 / 0.9);
-    fill: rgb(255 206 154 / 0.16);
-  }
-
-  .mesh-node--sender.mesh-node--gold .mesh-core {
-    fill: #ffe6c4;
-    filter: drop-shadow(0 0 6px rgb(255 212 162 / 0.9));
-  }
-
-  .mesh-node--sender.mesh-node--rose .mesh-ring {
-    stroke: rgb(246 164 206 / 0.9);
-    fill: rgb(242 142 194 / 0.18);
-  }
-
-  .mesh-node--sender.mesh-node--rose .mesh-core {
-    fill: #ffd4ea;
-    filter: drop-shadow(0 0 6px rgb(246 164 206 / 0.9));
-  }
-
-  .mesh-node--sender.mesh-node--cyan .mesh-ring,
-  .mesh-node--receiver .mesh-ring {
-    stroke: rgb(134 234 226 / 0.92);
-    fill: rgb(120 228 220 / 0.18);
-  }
-
-  .mesh-node--sender.mesh-node--cyan .mesh-core,
-  .mesh-node--receiver .mesh-core {
-    fill: #a2f6ee;
-    filter: drop-shadow(0 0 6px rgb(134 234 226 / 0.9));
-  }
-
-  .mesh-ping {
-    fill: none;
-    stroke: rgb(255 248 240 / 0.65);
-    stroke-width: 1;
-    animation: mesh-node-ping 0.85s var(--ease-out) forwards;
-  }
-
-  .mesh-node--receiver .mesh-ping {
-    stroke: rgb(134 234 226 / 0.85);
-  }
-
-  .mesh-packet {
-    animation: mesh-packet-travel 0.68s cubic-bezier(0.32, 0.04, 0.22, 1) forwards;
-  }
-
-  .mesh-packet--gold {
-    fill: #fff2dc;
-    filter: drop-shadow(0 0 6px rgb(255 206 148 / 0.95));
-  }
-
-  .mesh-packet--rose {
-    fill: #ffe2f1;
-    filter: drop-shadow(0 0 6px rgb(246 156 202 / 0.95));
-  }
-
-  .mesh-packet--cyan {
-    fill: #e4fffc;
-    filter: drop-shadow(0 0 6px rgb(132 236 227 / 0.95));
-  }
-
-  .mesh-state {
-    font-family: var(--font-mono);
-    font-size: 0.52rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: rgb(255 249 243 / 0.56);
-    transition: color 0.35s var(--ease-out);
-  }
-
-  .mesh-state.is-live {
-    color: #9bf4ec;
-    text-shadow: 0 0 8px rgb(132 232 223 / 0.5);
-  }
-
-  @keyframes mesh-packet-travel {
-    0% {
-      transform: translate(0, 0) scale(0.75);
-      opacity: 0;
-    }
-    16% {
-      opacity: 1;
-    }
-    86% {
-      opacity: 1;
-    }
-    100% {
-      transform: translate(var(--dx), var(--dy)) scale(0.9);
-      opacity: 0;
-    }
-  }
-
-  @keyframes mesh-node-ping {
-    0% {
-      transform: scale(0.95);
-      opacity: 0.78;
-    }
-    100% {
-      transform: scale(1.95);
-      opacity: 0;
-    }
-  }
-
   /* ── Hero copy over concrete wall ── */
   .sunset-copy {
     position: relative;
@@ -1316,6 +867,8 @@
   }
 
   .sunset-title {
+    max-width: 13ch;
+    text-wrap: balance;
     font-family: var(--font-display);
     font-size: clamp(2.4rem, 4.1vw, 4.35rem);
     font-weight: 300;
@@ -1324,10 +877,6 @@
     color: #f7f1e8;
     margin: 0 0 1.25rem;
     text-shadow: 0 2px 24px rgb(16 10 8 / 0.24);
-  }
-
-  .sunset-title__lead {
-    white-space: nowrap;
   }
 
   .sunset-sub {
@@ -1463,6 +1012,9 @@
   }
 
   .sunset-guarantee {
+    display: inline-flex;
+    align-items: center;
+    text-underline-offset: .35em;
     margin: 0;
     font-family: var(--font-display);
     font-size: 0.86rem;
@@ -1520,6 +1072,14 @@
     }
   }
 
+  .playback {
+    position: absolute; bottom: 1.25rem; left: var(--gutter); z-index: 5;
+  }
+
+  .paused :global(*) {
+    animation-play-state: paused !important;
+  }
+
   @media (max-width: 760px) {
     .sunset-hero {
       height: 100svh;
@@ -1545,10 +1105,6 @@
     }
 
     .glass-panel__outline {
-      display: none;
-    }
-
-    .glass-panel--right {
       display: none;
     }
 
@@ -1592,8 +1148,8 @@
       background: linear-gradient(
         to bottom,
         rgb(16 11 11 / 0.68) 0%,
-        rgb(16 11 11 / 0.42) 22%,
-        rgb(16 11 11 / 0.04) 32%,
+        rgb(16 11 11 / 0.65) 25%,
+        rgb(16 11 11 / 0.04) 36%,
         rgb(16 11 11 / 0) 72%,
         rgb(16 11 11 / 0.22) 100%
       );
@@ -1620,9 +1176,7 @@
       margin: 0;
     }
 
-    .sunset-sub {
-      display: none;
-    }
+    .sunset-sub { max-width: 100%; margin: .7rem 0 0; font-size: .86rem; }
 
     /* Keep CTA + guarantee neatly within both vertical edges & above bottom rail of the glass slab */
     .sunset-action {
@@ -1642,7 +1196,9 @@
     }
 
     .sunset-guarantee {
-      font-size: 0.72rem;
+      padding-inline: 1rem;
+      background: rgb(22 13 16 / .61);
+      font-size: 0.84rem;
       line-height: 1.35;
       color: white;
       text-shadow: 0 1px 4px rgb(14 8 10 / 0.9);
@@ -1656,9 +1212,7 @@
   @media (prefers-reduced-motion: reduce) {
     .sync-head__dot,
     .sync-ripple,
-    .sync-track__pulse,
-    .mesh-ping,
-    .mesh-packet {
+    .sync-track__pulse {
       animation: none !important;
     }
 

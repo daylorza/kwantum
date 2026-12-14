@@ -214,21 +214,35 @@ def build_icons(out: Path, manifest: dict) -> None:
     manifest["appleTouchIcon"] = "/assets/apple-touch-icon.png"
 
 
+def build_wellness(out: Path) -> None:
+    master = SRC / 'images/hero-med-spa.jpeg'
+    # Keep the bay, chandelier and desk together in the 4:5 phone crop.
+    for name, framing in [
+        ('med-spa', ['-resize', '1920x']),
+        ('med-spa-mobile', ['-crop', '1280x1600+920+0', '+repage', '-resize', '960x']),
+    ]:
+        for ext, quality in [('avif', 55), ('webp', 83), ('jpg', 83)]:
+            run(['magick', str(master), *framing, '-strip', '-quality', str(quality),
+                 str(out / f'images/{name}.{ext}')])
+
+
 def build(out: Path) -> dict:
     # Preserve the commissioned hero posters, glass map and villa.py renders.
     out.mkdir(parents=True, exist_ok=True)
     manifest: dict = {}
     build_video(out, manifest)
     build_posters(out, manifest)
-    for ext, quality in [('avif', 55), ('webp', 83), ('jpg', 83)]:
-        run(['magick', str(SRC / 'images/med-spa-treatment.jpg'), '-resize', '1920x',
-             '-strip', '-quality', str(quality), str(out / f'images/med-spa.{ext}')])
+    build_wellness(out)
     villa = OUT_DEFAULT / 'images/hero-real-estate-villa.jpg'
+    save_webp(Image.open(villa), out / 'images/hero-real-estate-villa.webp', 85)
     for image, name, width, quality in [
-        (villa, 'villa-1600', 1600, 54),
+        (villa, 'hero-real-estate-villa', 1440, 58),
+        (villa, 'villa-1600', 960, 54),
         (villa, 'hero-real-estate-villa-thumb', 880, 49),
-        (out / 'images/med-spa.jpg', 'med-spa-thumb', 880, 49),
+        (SRC / 'images/hero-med-spa.jpeg', 'med-spa-thumb', 880, 49),
         (SRC / 'images/hero-sunset-glass-mobile.jpeg', 'sunset-960', 960, 53),
+        *((OUT_DEFAULT / f'images/{name}.webp', f'{name}-small', 880, 58)
+          for name in ('stage-original', 'stage-coastal', 'stage-modern', 'stage-minimal', 'stage-2142', 'unio')),
     ]:
         run(['magick', str(image), '-resize', f'{width}x', '-strip', '-quality', str(quality),
              str(out / f'images/{name}.avif')])

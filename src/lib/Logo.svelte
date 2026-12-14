@@ -74,10 +74,7 @@
     aria-label="Kwantum Tech"
   >
     <strong class="wordmark__bold" aria-hidden="true">{displayBold}</strong>
-    <span class="wordmark__thin" aria-hidden="true">{displayThin}</span><span
-      class="cursor cursor--redesign"
-      class:cursor--on={settled}
-      aria-hidden="true">|</span>
+    <span class="wordmark__thin" aria-hidden="true">{displayThin}</span>
   </span>
 {:else}
   <span class="wordmark" style="font-size: {size}px" aria-label="Kwantum">
@@ -126,15 +123,10 @@
     margin-left: 0.06em;
   }
 
-  .cursor--redesign {
-    margin-left: -0.22em;
-    font-weight: 300;
-    color: var(--brand-caret-color, rgb(248 243 236 / 0.72));
-  }
-
-  /* the blinking caret is the page's single looping animation */
-  .cursor--on {
-    animation: blink 1.1s step-end infinite;
+  @media (prefers-reduced-motion: no-preference) {
+    .cursor--on {
+      animation: blink 1.1s step-end infinite;
+    }
   }
 
   @keyframes blink {

@@ -573,7 +573,6 @@
     line-height: 1;
     --brand-bold-color: #fbf7f0;
     --brand-thin-color: rgb(248 243 236 / 0.88);
-    --brand-caret-color: rgb(248 243 236 / 0.7);
   }
 
   .sunset-brand__mark {
@@ -647,7 +646,6 @@
   .site-header--light-surface .sunset-brand {
     --brand-bold-color: #191412;
     --brand-thin-color: rgb(25 20 18 / 0.78);
-    --brand-caret-color: var(--green);
   }
 
   .site-header--light-surface .sunset-brand__mark {

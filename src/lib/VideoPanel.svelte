@@ -21,10 +21,18 @@
 
   onMount(() => {
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const sync = () => reduced = motion.matches || !!navigator.connection?.saveData;
+    let inView = false;
+    const sync = () => {
+      reduced = motion.matches || !!navigator.connection?.saveData;
+      visible = inView && !document.hidden;
+    };
     sync();
     motion.addEventListener('change', sync);
-    const io = new IntersectionObserver(([entry]) => visible = entry.isIntersecting);
+    document.addEventListener('visibilitychange', sync);
+    const io = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      sync();
+    });
     io.observe(panelEl);
     image.decode().catch(() => {}).then(() => {
       if (!videoEl || !image) return;
@@ -33,6 +41,7 @@
     });
     return () => {
       motion.removeEventListener('change', sync);
+      document.removeEventListener('visibilitychange', sync);
       io.disconnect();
     };
   });
@@ -81,8 +90,8 @@
       src="{poster}.jpg"
       srcset={villa ? undefined : posterSrcset('jpg')}
       {sizes}
-      width={villa ? 2720 : 1080}
-      height={villa ? 1530 : 1920}
+      width={villa ? 1440 : 1080}
+      height={villa ? 1080 : 1920}
       {alt}
       fetchpriority="high"
       decoding="async"

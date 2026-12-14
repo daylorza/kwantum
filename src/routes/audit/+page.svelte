@@ -4,6 +4,7 @@
   import Turnstile from "$lib/Turnstile.svelte";
   import Seo from "$lib/Seo.svelte";
   import Questions from "$lib/Questions.svelte";
+  import { auditPrice } from "$lib/studio.js";
   import {
     aiAuditServiceSchema,
     breadcrumbSchema,
@@ -12,8 +13,10 @@
   } from "$lib/seo/schema.js";
 
   const calendly = "https://calendly.com/kwantumconsulting/30min";
+  const paymentLink = publicEnv.PUBLIC_STRIPE_AUDIT_URL?.trim();
+  const checkout = /^https:\/\/buy\.stripe\.com\/[a-zA-Z0-9_-]+$/.test(paymentLink) ? paymentLink : null;
   const faqs = [
-    { question: "Is the introductory call the audit?", answer: "No. The 30-minute call is for questions, scope and pricing. The audit itself is a separate 45-minute session with an engineer." },
+    { question: "Is the introductory call the audit?", answer: `No. The 30-minute call is for questions about your workflow. The ${auditPrice} audit is a separate 45-minute session with an engineer and includes your Efficiency Scorecard.` },
     { question: "What should I bring?", answer: "Think of a recent inquiry and the steps it took to book it. We only need the process, not client names, records or account access." },
     { question: "How do you count the hours?", answer: "We estimate the time each task takes and how often you do it. We subtract the time your team still needs for review. If the remaining savings don't add up to at least five hours a week, you don't pay." },
     { question: "Do I have to hire you for a build?", answer: "No. The Efficiency Scorecard is yours to keep. Use it with your own team or ask us to scope the first change." }
@@ -82,7 +85,7 @@
 
 <Seo
   title="Founding AI Audit for Miami & South Florida | Kwantum Tech"
-  description="A 45-minute AI Audit for Miami real estate and South Florida wellness teams. Get an Efficiency Scorecard. If we don't find 5+ hours a week to save, you don't pay."
+  description={`A ${auditPrice} AI Audit for Miami real estate and wellness teams. 45 minutes with an engineer and an Efficiency Scorecard. Find 5+ hours a week to save or don't pay.`}
   image="/assets/og/og-ai-audit.png"
   imageAlt="Kwantum Tech AI Audit — the efficiency scorecard report showing hours handed back"
   keywords={[
@@ -124,10 +127,12 @@
           identify <strong>5+ hours a week</strong> to save, you don't pay.
         </p>
         <div class="ahero__cta">
-          <a class="btn btn--solid" href={calendly} target="_blank" rel="noopener">Book a Call</a>
-          <a class="btn btn--ghost" href="#book">Send an inquiry</a>
+          <a class="btn btn--solid" href={checkout ?? "#book"}>
+            {checkout ? "Buy" : "Get"} My AI Audit &middot; {auditPrice}
+          </a>
+          <a class="btn btn--ghost" href={calendly} target="_blank" rel="noopener">Book an intro call</a>
         </div>
-        <p class="ahero__note">30-minute intro call &middot; 45-minute audit</p>
+        <p class="ahero__note">{checkout ? "Secure checkout with Stripe" : "No payment required to request a time."}</p>
       </div>
 
       <!-- Report artifact — the hero IS the thing working -->
@@ -296,15 +301,19 @@
     <div class="final__glow" aria-hidden="true"></div>
     <div class="final__inner">
       <p class="eyebrow">Founding AI Audit</p>
-      <h2>Start with a call.</h2>
+      <h2>AI Audit &middot; {auditPrice}</h2>
       <p class="final__lead">
-        On a 30-minute introductory call we'll agree on scope and pricing,
-        then schedule your 45-minute audit. If we can't find at least five hours
-        a week to save, you don't pay.
+        Spend 45 minutes with an engineer and get a one-page Efficiency Scorecard.
+        If we can't find at least five hours a week to save, you don't pay.
       </p>
 
-      <a class="btn btn--solid" href={calendly} target="_blank" rel="noopener">Book a Call</a>
-      <div class="final__divider"><span>or send us the details</span></div>
+      {#if checkout}
+        <a class="btn btn--solid" href={checkout}>Buy My AI Audit &middot; {auditPrice}</a>
+        <div class="final__divider"><span>or ask a question first</span></div>
+      {:else}
+        <a class="btn btn--solid" href={calendly} target="_blank" rel="noopener">Book a 30-minute intro call</a>
+        <div class="final__divider"><span>or request your audit below</span></div>
+      {/if}
 
       <form class="lead-form" on:submit|preventDefault={handleInquirySubmit}>
         <div class="lead-form__trap" aria-hidden="true">

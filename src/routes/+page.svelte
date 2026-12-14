@@ -2,6 +2,7 @@
   import Seo from "$lib/Seo.svelte";
   import SunsetHero from "$lib/SunsetHero.svelte";
   import OriginalHero from "$lib/OriginalHero.svelte";
+  import PortfolioImage from "$lib/PortfolioImage.svelte";
   import MobileActionBar from "$lib/MobileActionBar.svelte";
   import Questions from "$lib/Questions.svelte";
   import { reveal, revealChildren, rollNumber } from "$lib/motion.js";
@@ -87,7 +88,7 @@
     <SunsetHero variant={theme} />
   {/if}
 
-  <!-- ══ 2 · PROOF — tone: paper ══ -->
+  {#snippet auditReport()}
   <section class="proof" aria-labelledby="proof-title">
     <div class="proof__inner">
       <header class="proof__head" use:reveal>
@@ -138,60 +139,54 @@
     </div>
   </section>
 
-  <!-- ══ 3 · SERVICES — tone: dark panel ══ -->
+  {/snippet}
+
   <section class="services" id="services" aria-labelledby="services-title">
     <div class="services__inner">
       <header use:reveal>
-        <p class="eyebrow">Who we build for</p>
-        <h2 id="services-title">When your hands are full.</h2>
+        <p class="eyebrow">Selected work &middot; South Florida</p>
+        <h2 id="services-title">Explore what we've built.</h2>
         <p class="services__lead">
-          A buyer wants a tour. A new client needs a consult. An AI Employee can take
-          the first call while you give the person in front of you your full attention.
+          We design and engineer digital products for Miami real estate teams and South Florida wellness businesses.
         </p>
       </header>
 
       <div class="services__grid" use:revealChildren={{ step: 100 }}>
         <article>
-          <picture>
-            <source type="image/avif" srcset="/assets/images/hero-real-estate-villa-thumb.avif" />
-            <img src="/assets/images/hero-real-estate-villa.webp" alt="" loading="lazy" />
-          </picture>
-          <span class="services__no">Miami</span>
-          <h3>Real estate teams</h3>
+          <PortfolioImage src="/assets/images/stage-coastal.webp" width="1600" height="1000" />
+          <span class="services__no">Real estate / Product demo</span>
+          <h3>CyberStage</h3>
           <p>
-            Give agents and brokers a morning brief with new buyers, showing
-            requests and the conversations that need a personal reply.
+            A phone walkthrough becomes an interactive listing. Ask SPARK to restyle a Miami living room, then compare it with the original.
           </p>
-          <a class="services__link" href="/real-estate">
-            Follow a showing request
+          <a class="services__link" href="/real-estate#cyberstage">
+            Try CyberStage
             <span class="services__arrows" aria-hidden="true"><i>→</i><i>→</i></span>
           </a>
         </article>
         <article>
-          <picture>
-            <source type="image/avif" srcset="/assets/images/med-spa-thumb.avif" />
-            <img src="/assets/images/med-spa.webp" alt="" loading="lazy" />
-          </picture>
-          <span class="services__no">South Florida</span>
-          <h3>Med spas &amp; wellness</h3>
+          <PortfolioImage src="/assets/images/unio.webp" width="1440" height="900" />
+          <span class="services__no">Wellness / Website</span>
+          <h3>Unio Miami</h3>
           <p>
-            Keep consults, reminders and rebooking moving after the front desk
-            closes at your med spa, IV clinic, recovery center or wellness studio.
+            A first look inside a wellness event in Wynwood. Meet the speakers, explore the space and follow the path to registration.
           </p>
-          <a class="services__link" href="/med-spa">
-            See the after-hours desk
+          <a class="services__link" href="/med-spa#unio">
+            Explore the website
             <span class="services__arrows" aria-hidden="true"><i>→</i><i>→</i></span>
           </a>
         </article>
       </div>
 
       <p class="services__industries" use:reveal>
-        <span class="services__industries-label">You set the limits</span>
-        <span>Nothing goes out in your name without your OK.</span>
-        <a class="services__link" href="/ai-agents">How AI Employees work &rarr;</a>
+        <span class="services__industries-label">Your project</span>
+        <span>Discover what we can build for you.</span>
+        <a class="services__link" href="/contact">Discuss a project &rarr;</a>
       </p>
     </div>
   </section>
+
+  {@render auditReport()}
 
   <!-- ══ 4 · PROCESS — tone: paper ══ -->
   <section class="process" aria-labelledby="process-title">
@@ -249,9 +244,10 @@
     background: var(--tone-void);
   }
 
-  .services__grid img {
+  .services__grid :global(img) {
+    display: block;
     width: 100%;
-    aspect-ratio: 2.35;
+    aspect-ratio: 1.6;
     object-fit: cover;
     object-position: center 45%;
   }
@@ -482,6 +478,7 @@
   }
 
   .services__grid article {
+    min-width: 0;
     position: relative;
     background: var(--tone-panel);
     padding: var(--sp-4);
@@ -536,6 +533,12 @@
     font-size: var(--text-sm);
     text-decoration: none;
     width: fit-content;
+  }
+
+  article .services__link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
   }
 
   /* two-arrow exchange: one exits right as the next enters from the left */

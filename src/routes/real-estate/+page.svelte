@@ -3,16 +3,12 @@
   import MobileActionBar from "$lib/MobileActionBar.svelte";
   import LiquidGlassFilter from "$lib/LiquidGlassFilter.svelte";
   import VideoPanel from "$lib/VideoPanel.svelte";
+  import CyberStage from "$lib/CyberStage.svelte";
   import IndustryClose from "$lib/IndustryClose.svelte";
   import { industrySchema } from "$lib/seo/schema.js";
-  import fubSvg from "$lib/assets/brokerage/fub.svg?raw";
-  import boldtrailSvg from "$lib/assets/brokerage/boldtrail.svg?raw";
-  import loftySvg from "$lib/assets/brokerage/lofty.svg?raw";
-  import dotloopSvg from "$lib/assets/brokerage/dotloop.svg?raw";
-  import skyslopeSvg from "$lib/assets/brokerage/skyslope.svg?raw";
-  import lonewolfSvg from "$lib/assets/brokerage/lonewolf.svg?raw";
+  import { nearViewport } from "$lib/nearViewport.js";
 
-  const description = "AI Employees for Miami real estate agents, teams and brokerages. Answer new leads, book showings and follow up in the CRM you already use.";
+  const description = "Try CyberStage, an interactive staging demo. We build custom listing experiences, brokerage software and AI Employees for Miami real estate teams.";
   const rooms = [
     ["Entry", "New inquiry answered"],
     ["Piano room", "Buyer preferences noted"],
@@ -29,52 +25,51 @@
     { question: "Can it confirm a showing on its own?", answer: "Only if you authorize that workflow and the required approvals are in place. Otherwise it holds the request for you. It never negotiates or sends as you without your OK." },
     { question: "How much does it cost?", answer: "We scope it on a call. Your lead sources, software and approval rules determine the work. You'll know the price before you commit." }
   ];
+  let logos = $state.raw({});
+  function loadLogos() {
+    // Keep the theme-aware SVGs inline, but ship them only once and on demand.
+    import("$lib/brokerage.js").then(module => logos = module.default).catch(() => {});
+  }
   const integrations = [
     {
       id: "fub",
       name: "Follow Up Boss",
       role: "CRM",
-      svg: fubSvg,
     },
     {
       id: "boldtrail",
       name: "BoldTrail",
       role: "kvCORE · Brokerage OS",
-      svg: boldtrailSvg,
     },
     {
       id: "lofty",
       name: "Lofty",
       role: "CRM & IDX",
-      svg: loftySvg,
     },
     {
       id: "dotloop",
       name: "Dotloop",
       role: "Transactions",
-      svg: dotloopSvg,
     },
     {
       id: "skyslope",
       name: "SkySlope",
       role: "Compliance",
-      svg: skyslopeSvg,
     },
     {
       id: "lonewolf",
       name: "Lone Wolf",
       role: "Back Office",
-      svg: lonewolfSvg,
     },
   ];
 </script>
 
 <Seo
-  title="AI Employees for Miami Real Estate Teams | Kwantum Tech"
+  title="Miami Real Estate Software & AI Employees | Kwantum Tech"
   {description}
   schema={industrySchema("/real-estate", "Miami Real Estate", description, faqs)}
   image="/assets/og/og-real-estate.png"
-  imageAlt="A glass house over the water at sunset — AI Employees for Miami real estate teams"
+  imageAlt="A glass house over the water at dusk — custom software for Miami real estate teams"
 />
 
 <svelte:head>
@@ -94,7 +89,7 @@
   <section class="re-hero" aria-labelledby="re-hero-title">
     <div class="re-hero__media">
       <VideoPanel villa sizes="100vw" position="var(--villa-position, 58% 50%)"
-        alt="A waterfront glass villa at dusk, with a piano, lounge and terrace overlooking the water"
+        alt="A glass villa with a white piano on a terrace overlooking the water at dusk"
         {paused} onPlayback={(active) => touring = active}
         onTime={(seconds) => room = Math.floor(seconds / 2) % rooms.length} />
       <div class="re-hero__scrim"></div>
@@ -103,17 +98,17 @@
     <div class="re-hero__inner">
       <div class="re-hero__copy">
         <p class="re-hero__eyebrow">Real Estate &middot; Miami</p>
-        <h1 id="re-hero-title">Never miss a lead while you're showing a home.</h1>
+        <h1 id="re-hero-title">From the first look to the first showing.</h1>
         <div class="booking">
           <p class="re-hero__lead">
-            Your AI Employee answers new inquiries, books showings and follows up
-            with past leads while you stay with your buyer.
+            Give buyers a listing they can restyle. Give your agents an AI Employee
+            to answer inquiries and coordinate showings while they're with a client.
           </p>
           <div class="re-hero__actions">
-            <a class="re-cta" href="/audit#book">
-              <span class="re-cta__label">Book My AI Audit</span>
+            <a class="re-cta" href="#cyberstage">
+              <span class="re-cta__label">Try CyberStage &darr;</span>
             </a>
-            <p class="re-hero__note">5+ hours found or you don't pay.</p>
+            <a class="re-hero__note" href="/audit#book">Book My AI Audit &rarr;</a>
           </div>
         </div>
       </div>
@@ -138,23 +133,22 @@
     <LiquidGlassFilter id="re-liquid-glass" scale={0.8} />
   </section>
 
-  <!-- ══ 2 · BROKERAGE INTEGRATIONS LOGO STRIP ══ -->
-  <section class="re-integrations" aria-labelledby="re-integrations-title">
+  <aside class="re-integrations" aria-labelledby="re-integrations-title">
     <div class="re-integrations__inner">
       <div class="re-integrations__head">
         <p id="re-integrations-title" class="re-integrations__eyebrow">
-          Works with the CRM you already use
+          Start with the CRM you already use
         </p>
         <p class="re-integrations__sub">
-          Wired directly into the CRM, transaction, and back-office tools your brokerage already runs.
+          Keep your current setup. We connect lead follow-up, showings and transaction updates to the tools your brokerage already uses.
         </p>
       </div>
 
-      <ul class="re-logos" aria-label="Supported real estate brokerage software integrations">
+      <ul class="re-logos" use:nearViewport={loadLogos} aria-label="Examples of brokerage tools we can integrate">
         {#each integrations as item}
           <li class="re-logo-tile re-logo-tile--{item.id}">
             <span class="re-logo-mark re-logo-mark--{item.id}" aria-hidden="true">
-              {@html item.svg}
+              {@html logos[item.id] ?? ''}
             </span>
             <span class="re-logo-meta">
               <span class="re-logo-name">{item.name}</span>
@@ -165,15 +159,17 @@
       </ul>
 
       <p class="re-integrations__foot">
-        Plus MLS / IDX feeds, ShowingTime, Calendly, and custom webhooks.
+        We also work with MLS/IDX feeds, ShowingTime, Calendly and custom webhooks. We confirm access with your brokerage first.
       </p>
     </div>
-  </section>
+  </aside>
+
+  <CyberStage />
 
   <section class="re-grid-band" aria-label="A night in the glass house">
     <header class="story">
       <p class="eyebrow">Inside the glass house &middot; Illustrative</p>
-      <h2>One inquiry. Five lights on.</h2>
+      <h2>Who answers at 11:47 PM?</h2>
       <p>At 11:47 PM a buyer asks to see a listing in Coconut Grove. Left in the portal until morning, that message could be one of several the buyer sends. Here's how your AI Employee handles it instead.</p>
     </header>
     <div class="re-grid-band__inner">
@@ -204,6 +200,12 @@
         </p>
       </article>
     </div>
+  </section>
+  <section class="custom">
+    <p class="eyebrow">Custom brokerage software</p>
+    <h2>What happens before a listing goes live?</h2>
+    <p>When photos, approvals and listing notes live in separate inboxes, a private portal can give your team one place to review each property. We can connect it to your inventory and build a branded presentation for buyers.</p>
+    <a class="btn btn--solid" href="/contact">Plan a custom build &rarr;</a>
   </section>
   <IndustryClose {faqs} heading="Keep the negotiation yours."
     note="Nothing goes out as you without your OK. Your AI Employee never negotiates. We check your approval rules alongside the hours you could save."
@@ -244,7 +246,7 @@
   }
 
   .room-track {
-    position: absolute; z-index: 3; right: var(--gutter); bottom: 8%;
+    position: absolute; z-index: 3; right: var(--gutter); bottom: max(7rem, 12%);
     display: flex; align-items: center; gap: 1rem; color: white;
     text-shadow: 0 1px 5px black;
   }
@@ -262,6 +264,10 @@
   .story { max-width: 1280px; margin: 0 auto 3rem; }
   .story h2 { font-size: var(--text-3xl); font-weight: 500; margin: 1rem 0; }
   .story p:last-child { max-width: 67ch; font-size: var(--text-lg); }
+  .custom { max-width: 1360px; padding: var(--sp-section) var(--gutter); margin: auto; }
+  .custom h2 { font-size: var(--text-3xl); max-width: 24ch; margin-top: 1rem; }
+  .custom p:not(.eyebrow) { max-width: 62ch; font-size: var(--text-lg); margin-bottom: 2rem; }
+  a.re-hero__note { display: inline-flex; align-items: center; text-underline-offset: .35rem; }
 
   /* Subtle warm left atmospheric scrim keeps white editorial type crisp over golden sunset
      while preserving the glowing cantilevered glass villa on the right. */
@@ -492,7 +498,7 @@
   /* ═══ INTEGRATIONS LOGO STRIP (below hero, above next section) ═══ */
   .re-integrations {
     position: relative;
-    padding: clamp(2.8rem, 6vh, 4.2rem) var(--gutter);
+    padding: clamp(1.8rem, 3.6vh, 2.75rem) var(--gutter);
     background: var(--tone-void);
     border-bottom: 1px solid var(--line);
   }
@@ -501,7 +507,7 @@
     max-width: 1280px;
     margin: 0 auto;
     display: grid;
-    gap: 1.85rem;
+    gap: 1.25rem;
     text-align: center;
   }
 
@@ -522,7 +528,7 @@
 
   .re-integrations__sub {
     margin: 0;
-    max-width: 56ch;
+    max-width: 74ch;
     font-size: 1rem;
     color: var(--text-dim);
     line-height: 1.55;
@@ -544,7 +550,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.56rem;
-    padding: 1.08rem 0.76rem 0.92rem;
+    padding: .8rem .5rem;
     background: var(--surface-card);
     border: 1px solid var(--line);
     border-radius: var(--card-radius);
@@ -638,10 +644,7 @@
 
   .re-integrations__foot {
     margin: 0;
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: .86rem;
     color: var(--text-dim);
   }
 
@@ -803,18 +806,19 @@
       align-items: flex-start;
     }
 
-    .re-hero__media { --villa-position: 87% 50%; }
+    .re-hero { background: #100e18; }
+    .re-hero__media { --villa-position: 73% 50%; bottom: 28%; }
     .re-cta { backdrop-filter: blur(10px); }
     .room-track { bottom: 1.6rem; right: auto; left: 1.35rem; gap: .7rem; }
     .room-track span { font-size: 1rem; }
     .room-track small { font-size: .66rem; }
-    .track { width: min(215px, 62vw); }
+    .track { width: min(215px, 54vw); }
 
     .re-hero__scrim {
       background: linear-gradient(
         to bottom,
-        rgb(16 18 30 / .78), rgb(18 20 34 / .6) 25%,
-        transparent 39%, transparent 47%, rgb(16 14 24 / .84) 62%, rgb(16 14 24 / .78)
+        rgb(16 18 30 / .78), rgb(18 20 34 / .6) 35%,
+        transparent 50%, transparent 64%, rgb(16 14 24 / .85) 76%, #100e18
       );
     }
 

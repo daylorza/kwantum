@@ -1,5 +1,6 @@
 <script>
-  import { onMount } from "svelte";
+  import { onDestroy } from "svelte";
+  import { nearViewport } from "$lib/nearViewport.js";
 
   let { siteKey = "", onToken = () => {}, theme = "auto" } = $props();
   let container = $state();
@@ -9,23 +10,22 @@
     if (widgetId !== undefined) window.turnstile?.reset(widgetId);
   }
 
-  onMount(() => {
-    if (!siteKey) return;
+  let script;
+  function render() {
+    if (!window.turnstile || !container || widgetId !== undefined) return;
+    widgetId = window.turnstile.render(container, {
+      sitekey: siteKey,
+      action: "turnstile-spin-v2",
+      theme,
+      size: container.clientWidth < 300 ? "compact" : "flexible",
+      callback: (token) => onToken(token),
+      "expired-callback": () => onToken(""),
+      "error-callback": () => onToken("")
+    });
+  }
 
-    const render = () => {
-      if (!window.turnstile || !container || widgetId !== undefined) return;
-      widgetId = window.turnstile.render(container, {
-        sitekey: siteKey,
-        action: "turnstile-spin-v2",
-        theme,
-        size: container.clientWidth < 300 ? "compact" : "flexible",
-        callback: (token) => onToken(token),
-        "expired-callback": () => onToken(""),
-        "error-callback": () => onToken("")
-      });
-    };
-
-    let script = document.querySelector("script[data-turnstile]");
+  function load() {
+    script = document.querySelector("script[data-turnstile]");
     if (window.turnstile) render();
     else if (!script) {
       script = document.createElement("script");
@@ -35,15 +35,16 @@
       script.dataset.turnstile = "true";
       document.head.appendChild(script);
     }
-    script?.addEventListener("load", render);
-    return () => {
-      script?.removeEventListener("load", render);
-      if (widgetId !== undefined) window.turnstile?.remove(widgetId);
-    };
+    script?.addEventListener("load", render, { once: true });
+  }
+
+  onDestroy(() => {
+    script?.removeEventListener("load", render);
+    if (widgetId !== undefined) window.turnstile?.remove(widgetId);
   });
 </script>
 
-{#if siteKey}<div class="cf-turnstile turnstile" data-action="turnstile-spin-v2" bind:this={container}></div>{/if}
+{#if siteKey}<div class="cf-turnstile turnstile" data-action="turnstile-spin-v2" bind:this={container} use:nearViewport={load}></div>{/if}
 
 <style>
   .turnstile { min-height: 65px; margin: .25rem 0 1rem; padding: 10px 0; }

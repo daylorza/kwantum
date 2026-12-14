@@ -17,11 +17,11 @@
 	];
 
 	let {
-		title = 'AI Employees for Miami Real Estate & Wellness | Kwantum Tech',
-		description = 'AI Employees and custom software for Miami real estate teams and South Florida wellness businesses. Answer leads, book appointments and follow up.',
+		title = 'Miami Digital Studio | Custom Software & AI Employees | Kwantum Tech',
+		description = 'Kwantum Tech is a Miami digital studio building custom software, AI Employees and interactive websites for real estate teams and South Florida wellness businesses.',
 		// Path (relative to /static) or absolute URL to the share image (1200x630 recommended)
 		image = '/assets/og/og-home.png',
-		imageAlt = 'Kwantum Tech — AI Employees for Miami real estate and South Florida wellness',
+		imageAlt = 'Kwantum Tech — A Miami digital studio',
 		// 'website' for landing pages, 'article' for blog posts, etc.
 		type = 'website',
 		siteName = 'Kwantum Tech',

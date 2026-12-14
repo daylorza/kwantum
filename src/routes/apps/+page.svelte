@@ -1,8 +1,6 @@
 <script>
   import { onMount } from "svelte";
   import { env as publicEnv } from "$env/dynamic/public";
-  import gsap from "gsap";
-  import { ScrollTrigger } from "gsap/ScrollTrigger";
   import Turnstile from "$lib/Turnstile.svelte";
   import Seo from "$lib/Seo.svelte";
   import {
@@ -143,37 +141,69 @@
 
     /* Demo engine */
     for (let i = 0; i < 5; i++) pushFeed();
-    const feedInt = setInterval(pushFeed, 3400);
+    let feedInt, toastInt, toastKick, toastEnd;
     let toastIdx = 0;
     const fireToast = () => {
       toastText = TOASTS[toastIdx++ % TOASTS.length];
       toastOn = true;
-      setTimeout(() => (toastOn = false), 2600);
+      toastEnd = setTimeout(() => (toastOn = false), 2600);
     };
-    const toastInt = setInterval(fireToast, 7000);
-    const toastKick = setTimeout(fireToast, 1600);
+    const stopDemo = () => {
+      clearInterval(feedInt); clearInterval(toastInt);
+      clearTimeout(toastKick); clearTimeout(toastEnd);
+      toastOn = false;
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      stopDemo();
+      if (!entry.isIntersecting || motion.matches) return;
+      feedInt = setInterval(pushFeed, 3400);
+      toastInt = setInterval(fireToast, 7000);
+      toastKick = setTimeout(fireToast, 1600);
+    });
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mobile = window.matchMedia("(max-width: 980px)");
+    const sync = () => {
+      stopDemo();
+      observer.disconnect();
+      observer.observe(browserEl);
+      cleanup();
+      cleanup = () => {};
+      if (browserEl.parentElement !== heroDock) heroDock.appendChild(browserEl);
+      if (mobile.matches) return;
+      if (motion.matches) {
+        cleanup = staticWalkthrough();
+        return;
+      }
+      // Mobile and reduced-motion visitors never need the animation engine.
+      let cancelled = false;
+      cleanup = () => cancelled = true;
+      Promise.all([import("gsap"), import("gsap/ScrollTrigger")])
+        .then(([{ default: gsap }, { ScrollTrigger }]) => {
+          if (!cancelled) cleanup = animateWalkthrough(gsap, ScrollTrigger);
+        }, () => {
+          if (!cancelled) cleanup = staticWalkthrough();
+        });
+    };
+    let cleanup = () => {};
+    motion.addEventListener("change", sync);
+    mobile.addEventListener("change", sync);
+    sync();
+    return () => {
+      motion.removeEventListener("change", sync);
+      mobile.removeEventListener("change", sync);
+      observer.disconnect();
+      stopDemo();
+      clearTimeout(userTimer);
+      cleanup();
+    };
+  });
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isMobile = window.matchMedia("(max-width: 980px)").matches;
+  function animateWalkthrough(gsap, ScrollTrigger) {
     const specEls = [...document.querySelectorAll("[data-spec]")];
     let cleanupMotion = () => {};
-
-    /* Mobile: simple static page — no scroll choreography, app stays in the
-       hero, everything visible via CSS. The demo app itself keeps running. */
-    if (isMobile) {
-      return () => {
-        clearInterval(feedInt); clearInterval(toastInt); clearTimeout(toastKick);
-        clearTimeout(userTimer);
-      };
-    }
-
-    if (!reduce) {
       gsap.registerPlugin(ScrollTrigger);
       const ctx = gsap.context(() => {
-        gsap.from(browserEl, { y: 60, opacity: 0, rotateX: 8, duration: 1.1, ease: "power3.out", delay: 0.15 });
-        gsap.from(".hero__copy > *", { y: 26, opacity: 0, stagger: 0.09, duration: 0.8, ease: "power3.out" });
-
-        if (!isMobile) {
+        if (window.matchMedia("(pointer: fine)").matches) {
           const hero = document.querySelector(".v2hero");
           gsap.set(browserEl, { transformPerspective: 1000, transformOrigin: "center" });
           const rx = gsap.quickTo(browserEl, "rotationX", { duration: 0.7, ease: "power3.out" });
@@ -248,23 +278,20 @@
         });
       });
 
-      /* Layout shifts after mount (fonts, Preloader) invalidate ScrollTrigger's
-         measured positions — refresh once settled. */
-      const refresh = () => ScrollTrigger.refresh();
-      window.addEventListener("load", refresh);
-      const refreshT1 = setTimeout(refresh, 700);
-      const refreshT2 = setTimeout(refresh, 2600);
-
+      let active = true;
+      document.fonts.ready.then(() => { if (active) ScrollTrigger.refresh(); });
       return () => {
-        clearInterval(feedInt); clearInterval(toastInt); clearTimeout(toastKick);
-        clearTimeout(userTimer); cleanupMotion();
-        window.removeEventListener("load", refresh);
-        clearTimeout(refreshT1); clearTimeout(refreshT2);
+        active = false;
+        cleanupMotion();
+        gsap.killTweensOf(browserEl);
         ctx.revert();
+        gsap.set(browserEl, { clearProps: "opacity,transform" });
+        specEls.forEach(spec => spec.classList.remove("on"));
       };
-    }
+  }
 
-    /* Reduced motion: all visible, plain scroll listener drives dock + specs */
+  function staticWalkthrough() {
+    const specEls = [...document.querySelectorAll("[data-spec]")];
     document.querySelectorAll(".node").forEach((n) => { n.style.opacity = 1; n.style.transform = "none"; });
     const stampEl = document.getElementById("stamp");
     if (stampEl) { stampEl.style.opacity = 1; stampEl.style.transform = "rotate(-8deg) scale(1)"; }
@@ -285,10 +312,10 @@
     onScroll();
 
     return () => {
-      clearInterval(feedInt); clearInterval(toastInt); clearTimeout(toastKick);
-      clearTimeout(userTimer); removeEventListener("scroll", onScroll);
+      removeEventListener("scroll", onScroll);
+      specEls.forEach(spec => spec.classList.remove("on"));
     };
-  });
+  }
 </script>
 
 <Seo

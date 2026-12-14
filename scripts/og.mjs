@@ -32,9 +32,9 @@ const CARDS = [
     photo: HOME_HERO,
     photoPos: '54% 50%',
     eyebrow: 'MIAMI · SOUTH FLORIDA',
-    headline: 'AI Employees for<br>Miami real estate<br>and wellness.',
+    headline: 'A Miami<br>digital studio.',
     size: 62,
-    trust: 'Custom software · AI Employees · AI Audits',
+    trust: 'Custom software · AI Employees · Intelligent digital experiences',
   },
   {
     name: 'og-real-estate',
@@ -42,9 +42,9 @@ const CARDS = [
     photo: RE_HERO,
     photoPos: '58% 50%',
     eyebrow: 'MIAMI REAL ESTATE',
-    headline: 'Never miss a lead<br>while you’re<br>showing a home.',
+    headline: 'From the first<br>look to the<br>first showing.',
     size: 62,
-    trust: 'Follow Up Boss · kvCORE · Lofty · Dotloop · SkySlope · Lone Wolf',
+    trust: 'Interactive listings · Custom software · AI Employees',
   },
   {
     name: 'og-med-spa',
@@ -86,7 +86,7 @@ const photoHtml = (c) => `<!doctype html><html><head><style>
   * { margin: 0; box-sizing: border-box; }
   body { width: 1200px; height: 630px; overflow: hidden; background: #140e0e; color: #fbf7f0; }
   .card { position: relative; width: 100%; height: 100%; }
-  .bg { position: absolute; right: 0; width: ${c.name === 'og-med-spa' ? '76%' : '100%'}; height: 100%; object-fit: cover; object-position: ${c.photoPos}; mask-image: linear-gradient(90deg, transparent, black ${c.name === 'og-med-spa' ? '26%' : '0%'}); }
+  .bg { position: absolute; right: 0; width: 100%; height: 100%; object-fit: cover; object-position: ${c.photoPos}; }
   .scrim {
     position: absolute; inset: 0;
     background:

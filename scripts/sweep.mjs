@@ -29,7 +29,9 @@ for (const route of routes) {
   for (const width of widths) {
     await page.setViewport({ width, height: 900 });
     if (page.url() === 'about:blank') {
-      await page.goto(base + route, { waitUntil: 'networkidle0', timeout: 45000 });
+      // Wait for the layout and real font metrics, not Turnstile's background traffic.
+      await page.goto(base + route, { waitUntil: 'load', timeout: 45000 });
+      await page.evaluate(() => document.fonts.ready);
     } else {
       await new Promise((r) => setTimeout(r, 60)); // reflow after resize
     }

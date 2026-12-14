@@ -3,7 +3,7 @@
 
 export const SITE_URL = 'https://kwantumtech.com';
 const areaServed = ['Miami', 'South Florida', 'Miami-Dade County', 'Broward County', 'Palm Beach County'];
-const description = 'AI Employees, AI Audits and custom software for Miami real estate teams and South Florida wellness businesses.';
+const description = 'A Miami digital studio building custom software, AI Employees and interactive websites for real estate teams and South Florida wellness businesses.';
 
 /** Core business identity — reused across pages via @id references. */
 export const organizationSchema = {

@@ -22,12 +22,12 @@
         Kwantum Tech <span class="hero__sep">·</span> South Florida
       </p>
       <h1 id="hero-title">
-        AI Employees for <em class="hero__key">Miami</em> real estate teams.
+        A <em class="hero__key">Miami</em> digital studio.
       </h1>
       <p class="hero__lead">
-        We build custom software that answers leads, books showings and follows up.
-        We also serve South Florida med spas and wellness studios.
+        Custom software. AI Employees. Intelligent digital experiences.
       </p>
+      <a class="btn btn--solid" href="#services">Explore our work &darr;</a>
     </div>
 
     <div class="hero__panel-zone">

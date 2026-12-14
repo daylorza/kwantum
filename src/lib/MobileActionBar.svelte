@@ -59,7 +59,7 @@
       right: 0;
       bottom: 0;
       z-index: 30;
-      padding: 0.75rem var(--gutter) calc(0.75rem + env(safe-area-inset-bottom));
+      padding: 0.75rem 5.2rem calc(0.75rem + env(safe-area-inset-bottom)) var(--gutter);
       background: var(--surface-glass);
       backdrop-filter: blur(18px) saturate(1.4);
       -webkit-backdrop-filter: blur(18px) saturate(1.4);

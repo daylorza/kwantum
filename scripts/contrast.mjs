@@ -25,9 +25,9 @@ const PAGES = [
     const viewport = { width, height: width === 375 ? 812 : 900 };
     const targets = (...selectors) => selectors.map(sel => ({ sel, judge: 'worst' }));
     return [
-      { route: '/', viewport, targets: targets('.sunset-title', ...(width === 375 ? [] : ['.sunset-sub'])) },
+      { route: '/', viewport, targets: targets('.sunset-title', '.sunset-sub') },
       { route: '/real-estate', viewport, video: true, targets: targets('.re-hero h1', '.re-hero__lead') },
-      { route: '/med-spa', viewport, targets: targets('.spa h1', '.spa .lead') },
+      { route: '/med-spa', viewport, targets: targets('.spa h1', '.spa .lead', '.spa .eyebrow', ...(width > 900 ? ['.spa .after'] : [])) },
       { route: '/haven', viewport, targets: targets('.intro h1', '.intro .lead') },
     ];
   }),

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="#101012">
+  <!-- Heavier wire and nodes for the small, white contact avatar. -->
+  <path d="M14 86V34L60 8V60Z" opacity=".2"/>
+  <path d="M14 86L60 60L106 86L60 112Z" opacity=".1"/>
+  <path d="M60 8L106 34V86L60 112L14 86V34ZM60 8V60L14 86M60 60L106 86" fill="none" stroke="#101012" stroke-width="2.8"/>
+  <path d="M60 8L106 34V86L60 112L14 86V34Z" pathLength="18" stroke="#101012" stroke-linecap="round" stroke-width="7" stroke-dasharray="0 1" fill="none"/>
+  <path d="M60 60V8M60 60L14 86M60 60L106 86" pathLength="9" stroke="#101012" stroke-linecap="round" stroke-width="7" stroke-dasharray="0 1" fill="none"/>
+</svg>
