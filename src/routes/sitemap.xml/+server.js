@@ -5,24 +5,23 @@ export const prerender = true;
 
 // Public, indexable pages with relative priorities.
 const pages = [
-	{ path: '/', changefreq: 'weekly', priority: '1.0' },
-	{ path: '/apps', changefreq: 'weekly', priority: '0.9' },
-	{ path: '/audit', changefreq: 'weekly', priority: '0.9' },
-	{ path: '/ai-agents', changefreq: 'weekly', priority: '0.9' },
-	{ path: '/real-estate', changefreq: 'weekly', priority: '0.9' },
-	{ path: '/contact', changefreq: 'monthly', priority: '0.7' },
-	{ path: '/privacy', changefreq: 'yearly', priority: '0.3' },
-	{ path: '/terms', changefreq: 'yearly', priority: '0.3' }
+	{ path: '/', lastmod: '2026-12-14', changefreq: 'weekly', priority: '1.0' },
+	{ path: '/real-estate', lastmod: '2026-12-14', changefreq: 'weekly', priority: '0.9' },
+	{ path: '/med-spa', lastmod: '2026-12-14', changefreq: 'weekly', priority: '0.9' },
+	{ path: '/audit', lastmod: '2026-12-14', changefreq: 'weekly', priority: '0.9' },
+	{ path: '/ai-agents', lastmod: '2026-12-14', changefreq: 'weekly', priority: '0.9' },
+	{ path: '/apps', lastmod: '2026-12-14', changefreq: 'weekly', priority: '0.8' },
+	{ path: '/contact', lastmod: '2026-12-14', changefreq: 'monthly', priority: '0.7' },
+	{ path: '/privacy', lastmod: '2026-12-14', changefreq: 'yearly', priority: '0.3' },
+	{ path: '/terms', lastmod: '2026-12-14', changefreq: 'yearly', priority: '0.3' }
 ];
 
 export function GET() {
-	const lastmod = new Date().toISOString().split('T')[0];
-
 	const urls = pages
 		.map(
 			(p) => `	<url>
 		<loc>${SITE_URL}${p.path}</loc>
-		<lastmod>${lastmod}</lastmod>
+		<lastmod>${p.lastmod}</lastmod>
 		<changefreq>${p.changefreq}</changefreq>
 		<priority>${p.priority}</priority>
 	</url>`

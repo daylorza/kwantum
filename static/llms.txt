@@ -1,0 +1,15 @@
+# Kwantum Tech
+
+> Kwantum Tech (Kwantum Consulting LLC) builds AI Employees and custom software for Miami real estate teams and South Florida wellness businesses.
+
+## Services
+
+- [Miami real estate](https://kwantumtech.com/real-estate): Lead response, showing requests, follow-up and morning briefs for agents and brokerages.
+- [Med spas and wellness](https://kwantumtech.com/med-spa): Front desk support for consults, reminders and rebooking at med spas, IV and recovery clinics and wellness studios.
+- [AI Employees](https://kwantumtech.com/ai-agents): Roles, approval rules and examples.
+- [Founding AI Audit](https://kwantumtech.com/audit): A 45-minute session with an engineer and a one-page Efficiency Scorecard. If we don't find at least five hours a week to save, you don't pay.
+- [Custom software](https://kwantumtech.com/apps): Web and mobile applications.
+
+## Contact
+
+- [Contact the team](https://kwantumtech.com/contact): Send a message or book a call.

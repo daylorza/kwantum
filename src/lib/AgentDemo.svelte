@@ -2,6 +2,8 @@
   import { onMount } from "svelte";
   import mark from "$lib/assets/logo/kwantum-mark.svg";
 
+  let { name = "AI Employee" } = $props();
+
   // The hero thread: the realtor (boss) and THEIR AI employee, Haven, over
   // iMessage on the realtor's own iPhone. `from`: "ai" (Haven — received,
   // left, brand cyan) or "boss" (Dana, the realtor — sent, right, understated).
@@ -109,7 +111,7 @@
           <div class="thread__avatar" aria-hidden="true">
             <img src={mark} alt="" width="30" height="30" />
           </div>
-          <span class="thread__name">AI Employee <span class="thread__chevron">›</span></span>
+          <span class="thread__name">{name} <span class="thread__chevron">›</span></span>
         </div>
         <svg class="thread__video" viewBox="0 0 26 18" width="24" height="17" aria-hidden="true"><rect x="1" y="3" width="16" height="12" rx="3.5" fill="none" stroke="#111" stroke-width="2"/><path d="M18 7 L25 3 L25 15 L18 11 Z" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>
       </div>
@@ -140,7 +142,7 @@
     </div>
   </div>
 
-  <p class="demo__disclaimer">Sample conversation — illustrative of a real deployment.</p>
+  <p class="demo__disclaimer">Illustrative conversation &middot; Not a client transcript</p>
 </div>
 
 <style>

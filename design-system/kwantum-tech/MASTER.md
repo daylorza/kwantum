@@ -10,7 +10,10 @@ Canonical brand authority: `Kwantum LinkedIn design system/CLAUDE.md`
 
 ---
 
-## 1. Brand foundation (LOCKED — never add colors)
+## 1. Original theme brand foundation (locked)
+
+The triad, green glow and legacy tone maps describe Original only. For
+Light (sunset glass) and Dark (midnight glass), use `src/app.css`.
 
 | Token | Value | Role |
 |---|---|---|

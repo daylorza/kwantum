@@ -26,8 +26,13 @@
 
     const ends = document.querySelectorAll(retract);
     if (ends.length) {
+      const visibleEnds = new Set();
       const endIo = new IntersectionObserver((entries) => {
-        nearEnd = entries.some((e) => e.isIntersecting);
+        for (const entry of entries) {
+          if (entry.isIntersecting) visibleEnds.add(entry.target);
+          else visibleEnds.delete(entry.target);
+        }
+        nearEnd = visibleEnds.size > 0;
       });
       ends.forEach((el) => endIo.observe(el));
       ios.push(endIo);

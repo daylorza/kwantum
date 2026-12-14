@@ -4,3 +4,20 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Netlify applies these to static files. SSR responses use hooks.server.js.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://*.apollo.io https://assets.calendly.com; style-src 'self' 'unsafe-inline' https://assets.calendly.com; img-src 'self' data: blob: https://*.apollo.io; frame-src https://challenges.cloudflare.com https://calendly.com; connect-src 'self' https://*.apollo.io https://aplo-evnt.com https://challenges.cloudflare.com https://calendly.com https://api.resend.com"
+
+[[headers]]
+  for = "/haven"
+  [headers.values]
+    X-Robots-Tag = "noindex"

@@ -9,7 +9,7 @@
   <p>
     Kwantum Tech is based in Miami, Florida. This Privacy Policy explains how we handle
     personal information when you visit our website, contact us, or use our services.
-    For privacy questions, email <a href="mailto:hello@kwantumtech.com">hello@kwantumtech.com</a>.
+    For privacy questions, <a href="/contact">contact our team</a>.
   </p>
 
   <section aria-labelledby="information">
@@ -32,7 +32,7 @@
     <ul>
       <li>Respond to inquiries and provide customer support.</li>
       <li>Schedule calls and follow up on conversations you start with us.</li>
-      <li>Deliver our services, including AI audits, custom software, automations, and AI employees.</li>
+      <li>Deliver our services, including AI Audits, custom software, automations, and AI Employees.</li>
       <li>Operate, secure, and improve our website and services.</li>
       <li>Understand interest in our services and meet our legal obligations.</li>
     </ul>
@@ -49,8 +49,7 @@
     </p>
     <p>
       Message frequency varies. Message and data rates may apply. Reply STOP to opt out
-      or HELP for help. You can also email
-      <a href="mailto:hello@kwantumtech.com">hello@kwantumtech.com</a> for assistance.
+      or HELP for help. You can also <a href="/contact">contact us</a> for assistance.
       Consent to receive texts is optional and is not a condition of purchasing services.
     </p>
     <p>No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. All the above categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties.</p>
@@ -87,6 +86,10 @@
       identify businesses interested in our services. Depending on the information
       available to Apollo, it may associate visits with a company or business contact.
       Learn more in <a href="https://www.apollo.io/privacy-policy">Apollo's Privacy Policy</a>.
+    </p>
+    <p>
+      We count clicks on booking and contact links and successful AI Audit inquiries.
+      These event counts do not include your email address or message.
     </p>
     <p>
       Our forms use Cloudflare Turnstile to distinguish people from automated traffic.
@@ -126,7 +129,7 @@
     <h2 id="choices">Access, corrections, and deletion</h2>
     <p>
       To request access to, correction of, or deletion of your personal information,
-      email <a href="mailto:hello@kwantumtech.com">hello@kwantumtech.com</a>.
+      use our <a href="/contact">contact form</a>.
       We may need to verify your identity before completing a request. We will respond
       as required by applicable law and explain if we need to retain certain records
       for legal or legitimate business reasons.
@@ -153,9 +156,6 @@
 
   <section aria-labelledby="contact">
     <h2 id="contact">Contact us</h2>
-    <p>
-      Kwantum Tech · Miami, Florida<br />
-      Email: <a href="mailto:hello@kwantumtech.com">hello@kwantumtech.com</a>
-    </p>
+    <p><a href="/contact">Send a privacy question or request</a>.</p>
   </section>
 </LegalPage>

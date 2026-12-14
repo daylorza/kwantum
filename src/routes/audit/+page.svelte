@@ -3,12 +3,21 @@
   import { env as publicEnv } from "$env/dynamic/public";
   import Turnstile from "$lib/Turnstile.svelte";
   import Seo from "$lib/Seo.svelte";
+  import Questions from "$lib/Questions.svelte";
   import {
     aiAuditServiceSchema,
     breadcrumbSchema,
+    faqSchema,
+    organizationSchema,
   } from "$lib/seo/schema.js";
 
   const calendly = "https://calendly.com/kwantumconsulting/30min";
+  const faqs = [
+    { question: "Is the introductory call the audit?", answer: "No. The 30-minute call is for questions, scope and pricing. The audit itself is a separate 45-minute session with an engineer." },
+    { question: "What should I bring?", answer: "Think of a recent inquiry and the steps it took to book it. We only need the process, not client names, records or account access." },
+    { question: "How do you count the hours?", answer: "We estimate the time each task takes and how often you do it. We subtract the time your team still needs for review. If the remaining savings don't add up to at least five hours a week, you don't pay." },
+    { question: "Do I have to hire you for a build?", answer: "No. The Efficiency Scorecard is yours to keep. Use it with your own team or ask us to scope the first change." }
+  ];
 
   // Illustrative scorecard rows — mirrors the LinkedIn "Efficiency Scorecard"
   // report artifact. Grades are before → after (failing → green A+).
@@ -24,6 +33,7 @@
   let inquiryStartedAt = 0;
   const turnstileSiteKey = publicEnv.PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAAEDANq2D1RelwMWJ";
   let turnstileToken = "";
+  let turnstileEl;
 
   onMount(() => {
     inquiryStartedAt = Date.now();
@@ -64,14 +74,15 @@
     } finally {
       inquirySending = false;
       turnstileToken = "";
+      turnstileEl?.reset();
     }
   }
 
 </script>
 
 <Seo
-  title="AI Audit | Automate Your To-Do List | Kwantum Tech"
-  description="The AI Audit finds repetitive tasks worth automating so your business runs more efficiently. 45 minutes, one written plan, 5+ hours back a week."
+  title="Founding AI Audit for Miami & South Florida | Kwantum Tech"
+  description="A 45-minute AI Audit for Miami real estate and South Florida wellness teams. Get an Efficiency Scorecard. If we don't find 5+ hours a week to save, you don't pay."
   image="/assets/og/og-ai-audit.png"
   imageAlt="Kwantum Tech AI Audit — the efficiency scorecard report showing hours handed back"
   keywords={[
@@ -86,7 +97,9 @@
     "save time with AI",
   ]}
   schema={[
+    organizationSchema,
     aiAuditServiceSchema(),
+    faqSchema(faqs),
     breadcrumbSchema([
       { name: "Home", path: "/" },
       { name: "AI Audit", path: "/audit" },
@@ -100,24 +113,21 @@
     <div class="ahero__glow" aria-hidden="true"></div>
     <div class="ahero__inner">
       <div class="ahero__copy">
-        <p class="eyebrow">Kwantum Tech · AI Audit</p>
-        <h1>Automate Your<br /><span class="glow">To-Do List.</span></h1>
+        <p class="eyebrow">Miami &middot; South Florida</p>
+        <h1>The founding<br /><span class="glow">AI Audit.</span></h1>
         <p class="subhead">
-          <strong>The AI Audit:</strong> find repetitive tasks worth automating to help
-          your business become more efficient and effective.
+          <strong>45 minutes with an engineer.</strong> One page showing where your team could save time.
         </p>
         <p class="lead">
-          45 minutes and one written plan showing exactly where AI hands your business
-          back <strong>5+ hours a week</strong>. No tools to learn, no tech skills needed
-          — just a clear map of the busywork worth automating.
+          We map the work behind each showing or consultation for Miami real estate teams
+          and South Florida wellness businesses. If your Efficiency Scorecard doesn't
+          identify <strong>5+ hours a week</strong> to save, you don't pay.
         </p>
         <div class="ahero__cta">
-          <a class="btn btn--solid" href="#book">Book My AI Audit</a>
-          <!-- Sample report not available yet — re-enable when ready
-          <a class="btn btn--ghost" href="#report">See a Sample Report</a>
-          -->
+          <a class="btn btn--solid" href={calendly} target="_blank" rel="noopener">Book a Call</a>
+          <a class="btn btn--ghost" href="#book">Send an inquiry</a>
         </div>
-        <p class="ahero__note">No tools to learn · No tech skills needed</p>
+        <p class="ahero__note">30-minute intro call &middot; 45-minute audit</p>
       </div>
 
       <!-- Report artifact — the hero IS the thing working -->
@@ -152,8 +162,7 @@
             <span class="report__result-value">7 / week</span>
           </div>
           <p class="report__note">
-            Est. recoverable: <strong>$2,300 / mo</strong> · Illustrative sample —
-            your report reflects your business.
+            Illustrative estimates, not client results. Your report uses your team's numbers.
           </p>
         </div>
       </div>
@@ -164,7 +173,7 @@
   <section class="trust" aria-label="Why the AI Audit is different">
     <ul class="trust__row">
       <li>5+ hours found or you don't pay</li>
-      <li>Any owner-run business</li>
+      <li>One-page Efficiency Scorecard</li>
       <li>By an engineer, not a salesperson</li>
     </ul>
   </section>
@@ -176,8 +185,8 @@
       <p class="eyebrow">One Audit. Three Doors.</p>
       <h2>Start small. Scale as it pays off.</h2>
       <p class="band__sub">
-        The audit is the front door — it's a menu, not a staircase. Take only the
-        next step that earns its place.
+        Keep the plan, automate a single task or give an AI Employee a defined role.
+        You decide after you see the numbers.
       </p>
     </header>
     <ol class="ladder__track">
@@ -230,7 +239,7 @@
         <h3>The same tasks, on repeat</h3>
         <p>
           Scheduling, intake, data entry, the same five questions answered again
-          and again. Individually small — together, a full workday every week.
+          and again. We add up the minutes across a typical week.
         </p>
       </article>
       <article class="leak">
@@ -282,19 +291,20 @@
     </div>
   </section>
 
-  <!-- ── 4. FINAL CTA ── -->
+  <Questions {faqs} heading="Before you book" />
   <section id="book" class="final">
     <div class="final__glow" aria-hidden="true"></div>
     <div class="final__inner">
-      <p class="eyebrow">Free to Look</p>
-      <h2>See what your report would say.</h2>
+      <p class="eyebrow">Founding AI Audit</p>
+      <h2>Start with a call.</h2>
       <p class="final__lead">
-        Book your AI Audit and I'll show you, in writing, exactly which repetitive
-        tasks are worth automating — and how much time you'd get back. If I can't find
-        at least 5 hours a week, you don't pay. It's one page, and it's free to look.
+        On a 30-minute introductory call we'll agree on scope and pricing,
+        then schedule your 45-minute audit. If we can't find at least five hours
+        a week to save, you don't pay.
       </p>
 
-      <div class="final__divider"><span>or send me the details</span></div>
+      <a class="btn btn--solid" href={calendly} target="_blank" rel="noopener">Book a Call</a>
+      <div class="final__divider"><span>or send us the details</span></div>
 
       <form class="lead-form" on:submit|preventDefault={handleInquirySubmit}>
         <div class="lead-form__trap" aria-hidden="true">
@@ -332,15 +342,15 @@
             required
           ></textarea>
         </div>
-        <Turnstile siteKey={turnstileSiteKey} onToken={(token) => (turnstileToken = token)} />
+        <Turnstile bind:this={turnstileEl} siteKey={turnstileSiteKey} onToken={(token) => (turnstileToken = token)} />
         <button type="submit" class="btn btn--solid lead-form__submit" disabled={inquirySending}>
-          {inquirySending ? "Sending..." : "Book My AI Audit"}
+          {inquirySending ? "Sending..." : "Request My AI Audit"}
         </button>
         {#if inquirySuccess}
-          <p class="lead-form__success">Got it — I'll be in touch within 24 hours.</p>
+          <p role="status" class="lead-form__success">Request received. We'll be in touch within 24 hours.</p>
         {/if}
         {#if inquiryError}
-          <p class="lead-form__error">{inquiryError}</p>
+          <p role="alert" class="lead-form__error">{inquiryError}</p>
         {/if}
       </form>
     </div>
@@ -387,12 +397,7 @@
     height: 1100px;
     max-width: 130vw;
     transform: translate(-50%, -50%);
-    background: radial-gradient(
-      circle,
-      rgb(0 255 65 / 0.13) 0%,
-      rgb(0 255 65 / 0.04) 34%,
-      transparent 66%
-    );
+    background: var(--audit-glow);
     pointer-events: none;
     z-index: 0;
   }
@@ -464,11 +469,12 @@
   }
 
   .report {
-    background: #ffffff;
-    border-radius: 22px;
+    background: rgb(255 255 255 / 0.95);
+    border: 1px solid var(--line);
+    border-radius: var(--card-radius);
     padding: 30px 32px;
     color: var(--ink);
-    box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.9);
+    box-shadow: var(--glass-shadow, 0 30px 80px -30px rgb(0 0 0 / 0.7));
   }
 
   .report__head {
@@ -501,7 +507,7 @@
     font-family: var(--font-mono);
     font-size: 0.58rem;
     letter-spacing: 0.16em;
-    color: #8a8a8a;
+    color: #646464;
     border: 1px solid #dcdcdc;
     border-radius: 20px;
     padding: 4px 10px;
@@ -530,7 +536,7 @@
   }
 
   .report__col--muted {
-    color: #9a9a9a;
+    color: #646464;
   }
 
   .report__col--dark {
@@ -625,9 +631,17 @@
     line-height: 1.5;
   }
 
-  .report__note strong {
-    color: var(--ink);
-    font-weight: 700;
+  :global([data-theme="light"]) .report,
+  :global([data-theme="light"]) .step__num {
+    --green: var(--accent-cyan-hi);
+  }
+
+  :global([data-theme="light"]) .report__mark {
+    background: var(--accent-fuchsia);
+  }
+
+  :global([data-theme="light"]) .ahero {
+    background: var(--light-ground-a);
   }
 
   /* ── 1b. Trust strip ── */
@@ -661,7 +675,7 @@
   .trust__row li + li::before {
     content: "·";
     margin-right: 1.4rem;
-    color: rgb(0 255 65 / 0.55);
+    color: var(--green);
   }
 
   /* ── Ladder — tone: paper ── */
@@ -694,9 +708,9 @@
   .rung {
     position: relative;
     z-index: 1;
-    background: #ffffff;
+    background: var(--surface-card);
     border: 1px solid var(--line-ink);
-    border-radius: 20px;
+    border-radius: var(--card-radius);
     padding: 2rem 1.8rem;
   }
 
@@ -728,7 +742,7 @@
     font-size: 0.64rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--ink-faint);
+    color: var(--ink-dim);
     margin-bottom: 0.8rem;
   }
 
@@ -752,7 +766,7 @@
   .ladder__link a {
     color: var(--ink);
     font-weight: 600;
-    text-decoration-color: #00a32b;
+    text-decoration-color: var(--green-on-paper);
     text-underline-offset: 3px;
     white-space: nowrap;
   }
@@ -765,16 +779,16 @@
   }
 
   .leak {
-    background: rgb(0 0 0 / 0.45);
+    background: var(--surface-glass);
     border: 1px solid var(--line);
-    border-radius: 18px;
+    border-radius: var(--card-radius);
     padding: 2rem 1.8rem;
   }
 
   .leak__num {
     display: block;
     font-family: var(--font-mono);
-    color: rgb(0 255 65 / 0.7);
+    color: var(--green);
     letter-spacing: 0.2em;
     margin-bottom: 1rem;
     font-size: var(--text-sm);
@@ -795,9 +809,9 @@
 
   .step {
     position: relative;
-    background: #ffffff;
+    background: var(--surface-card);
     border: 1px solid var(--line-ink);
-    border-radius: 20px;
+    border-radius: var(--card-radius);
     padding: 2.4rem 1.8rem 2rem;
   }
 
@@ -832,11 +846,7 @@
   .final__glow {
     position: absolute;
     inset: 0;
-    background: radial-gradient(
-      circle at bottom,
-      rgb(0 255 65 / 0.1),
-      transparent 60%
-    );
+    background: var(--audit-glow);
     z-index: 0;
   }
 
@@ -961,7 +971,7 @@
   }
 
   .lead-form__error {
-    color: #ff7a7a;
+    color: var(--green);
     font-weight: 600;
     margin: 0.2rem 0 0;
   }
@@ -1011,9 +1021,12 @@
     }
 
     .report {
-      padding: 24px 22px;
+      padding: 20px 14px;
+      text-align: left;
     }
 
+    .report__head { flex-wrap: wrap; }
+    .report__result { flex-wrap: wrap; padding: 14px; }
     .report__label {
       font-size: 0.9rem;
     }

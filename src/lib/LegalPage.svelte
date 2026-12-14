@@ -39,7 +39,7 @@
   }
 
   article {
-    font-size: var(--text-lg);
+    font-size: clamp(1rem, 2vw, var(--text-lg));
     line-height: 1.85;
     overflow-wrap: anywhere;
   }
@@ -87,7 +87,7 @@
 
   :global([data-theme="light"]) article {
     position: relative;
-    padding: clamp(1.75rem, 4vw, 3rem);
+    padding: clamp(1rem, 4vw, 3rem);
     background: var(--glass-bg-strong);
     backdrop-filter: blur(20px) saturate(1.4);
     -webkit-backdrop-filter: blur(20px) saturate(1.4);

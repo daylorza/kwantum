@@ -6,6 +6,7 @@
   let feImgEl = $state(null);
 
   onMount(() => {
+    if (matchMedia("(max-width: 820px)").matches) return;
     let objUrl = "";
     let cancelled = false;
 

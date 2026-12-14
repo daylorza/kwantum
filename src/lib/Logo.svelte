@@ -22,8 +22,8 @@
     }
 
     const full = isRedesign ? `${BOLD_TEXT} ${THIN_TEXT}` : BOLD_TEXT;
-    const DUR = 700;   // per-letter decode time
-    const STAG = 65;   // per-letter stagger
+    const DUR = 280;   // per-letter decode time
+    const STAG = 24;   // per-letter stagger
     const t0 = performance.now();
     let raf;
 

@@ -10,6 +10,7 @@
     aiEmployeesServiceSchema,
     breadcrumbSchema,
     faqSchema,
+    organizationSchema,
   } from "$lib/seo/schema.js";
 
   const aiEmployeeOfferings = [
@@ -33,6 +34,7 @@
   let inquiryStartedAt = 0;
   const turnstileSiteKey = publicEnv.PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAAEDANq2D1RelwMWJ";
   let turnstileToken = "";
+  let turnstileEl;
 
   onMount(() => {
     inquiryStartedAt = Date.now();
@@ -71,13 +73,14 @@
     } finally {
       inquirySending = false;
       turnstileToken = "";
+      turnstileEl?.reset();
     }
   }
 
   const faqs = [
     {
-      q: "How much does a custom AI employee cost?",
-      a: "Less than hiring. Every build is scoped to the role your AI employee needs to perform, so pricing depends on the work. Most real estate teams find a single AI employee costs a fraction of an experienced hire — and it works around the clock, never takes a holiday, and never asks for a raise. You'll get a clear, scoped quote on your strategy call."
+      q: "How much does a custom AI Employee cost?",
+      a: "It depends on the role, the tools it needs to work with and the volume of inquiries. We scope those together on a call before we quote a build."
     },
     {
       q: "Is this complicated to set up?",
@@ -85,15 +88,15 @@
     },
     {
       q: "Will this replace my team?",
-      a: "No — it frees them. Your AI employees take the repetitive, after-hours, and high-volume work off your team's plate so your best people can focus on relationships, strategy, and growth. Think of it as leverage, not layoffs: the same team, doing far more."
+      a: "No. An AI Employee can check a calendar or send a reminder. Your team handles negotiations, treatment questions and anything else that needs judgment."
     },
     {
       q: "What industries is this best for?",
-      a: "We build for real estate teams with valuable leads, fast-moving inquiries, and client communication that needs a quick response. If your team spends hours on intake, follow-up, showing requests, listing questions, or buyer and seller updates, there's a strong fit."
+      a: "We focus on Miami real estate teams and South Florida med spas, IV and recovery clinics and wellness studios. The best starting point is a repeatable task with a clear handoff to a person."
     },
     {
       q: "How long until it's live?",
-      a: "Most AI employees go from strategy to deployment in a matter of weeks, not months. We start with your highest-impact workflow, get it working, and expand from there. You'll have a clear timeline before we begin."
+      a: "We agree on timing after checking your tools and approvals. Before launch, we test sample conversations with you, including the questions the AI Employee must pass to a person."
     },
     {
       q: "What makes this different from a generic script or automation tool?",
@@ -103,13 +106,13 @@
 </script>
 
 <Seo
-  title="AI Employees for Real Estate | Kwantum Tech"
-  description="Hire AI employees that never clock out. They qualify leads, follow up, and book calls 24/7 — built for you."
+  title="AI Employees for Miami & South Florida | Kwantum Tech"
+  description="See how AI Employees handle lead response, booking and client support for Miami real estate teams and South Florida med spas and wellness studios."
   image="/assets/og/og-ai-employees.png"
   imageAlt="Kwantum Tech AI Employees — Lead Response, Client Support, and 24/7 Automation"
   keywords={[
-    "AI employees",
-    "AI agents for real estate",
+    "AI Employees",
+    "AI Employees for med spas",
     "AI lead response",
     "real estate AI assistant",
     "24/7 customer support automation",
@@ -119,6 +122,7 @@
     "conversational AI for business",
   ]}
   schema={[
+    organizationSchema,
     aiEmployeesServiceSchema(aiEmployeeOfferings),
     breadcrumbSchema([
       { name: "Home", path: "/" },
@@ -138,11 +142,11 @@
     <div class="ahero__inner">
       <div class="ahero__copy">
         <p class="eyebrow">Kwantum Tech · AI Employees</p>
-        <h1>Hire AI employees that <em class="key">never clock out.</em></h1>
+        <h1>AI Employees for the <em class="key">hours in between.</em></h1>
         <p class="lead">
-          Premium AI employees, built for luxury real-estate teams. Yours answers every lead in
-          minutes — at 11:47 PM too — books showings into your open slots, and briefs you each
-          morning on what it handled. You run the business. Your employee runs the busywork.
+          An AI Employee is software with a specific job. It can answer a buyer while
+          you're at a showing or book a consult after your front desk closes.
+          You decide what it can do and when it calls you in.
         </p>
       </div>
       <div class="ahero__demo">
@@ -150,7 +154,7 @@
       </div>
       <div class="ahero__actions">
         <div class="ahero__cta">
-          <a class="btn btn--solid" href="#book">Book a Strategy Call</a>
+          <a class="btn btn--solid" href="/audit#book">Book My AI Audit</a>
           <a class="btn btn--ghost" href="#how-it-works">See How It Works</a>
         </div>
         <p class="ahero__note">No tech knowledge required · Built and managed for you</p>
@@ -160,7 +164,7 @@
 
   <!-- ── 1b. "WHILE YOU SLEPT" TIMELINE STRIP (§5b item 1) ── -->
   <section class="timeline section" aria-label="What your employee handled overnight">
-    <p class="timeline__head">While you slept</p>
+    <p class="timeline__head">While you slept &middot; Illustrative</p>
     <ol class="timeline__track">
       <li class="timeline__step">
         <span class="timeline__time">11:47 PM</span>
@@ -180,11 +184,8 @@
       </li>
     </ol>
 
-    <!-- Speed stat (§5b item 8) — PLACEHOLDER pending sourced citation (kanban card t_3c327483).
-         Replace the first clause with the verified industry number once it lands. -->
     <p class="timeline__stat">
-      Leads answered in minutes convert — most agents take hours. Yours answers in
-      <strong>two minutes</strong>, every time, including 11:47 PM.
+      The morning brief tells you <strong>who to call first</strong> and why.
     </p>
   </section>
 
@@ -232,7 +233,7 @@
     <div class="band__inner">
     <div class="solution__inner">
       <p class="eyebrow">A Better Way to Scale</p>
-      <h2>Meet your new AI employees.</h2>
+      <h2>Meet your new AI Employees.</h2>
       <p class="solution__lead">
         Kwantum Tech builds custom <strong>AI Employees</strong> — not generic
         scripts or off-the-shelf software, but AI Employees trained on your business,
@@ -255,7 +256,7 @@
       <div class="agent__body">
         <h3 class="agent__name">Lead Response Employee</h3>
         <p class="agent__tagline">
-          A premium AI employee for lead response, qualification, follow-up, and
+          An AI Employee for lead response, qualification, follow-up, and
           consultation booking.
         </p>
         <ul class="agent__benefits">
@@ -292,13 +293,13 @@
       <div class="agent__body">
         <h3 class="agent__name">Client Support Employee</h3>
         <p class="agent__tagline">
-          A custom AI employee for your brand — ready to answer questions, route requests,
+          A custom AI Employee for your front desk, ready to answer questions, route requests,
           and keep every client conversation moving.
         </p>
         <ul class="agent__benefits">
           <li>
             <strong>Trained on your knowledge.</strong> Answers questions about
-            your products, services, and policies with accuracy, every time.
+            your services and policies using answers your team approves.
           </li>
           <li>
             <strong>On-brand personality.</strong> Speaks in your voice, looks
@@ -310,7 +311,7 @@
           </li>
         </ul>
         <div class="agent__tags">
-          <span>Listings</span>
+          <span>Wellness</span>
           <span>Client Care</span>
           <span>Operations</span>
         </div>
@@ -327,32 +328,19 @@
     <div class="band__inner">
     <header class="band__head">
       <p class="eyebrow">Built for Your World</p>
-      <h2>Industries we power.</h2>
+      <h2>Two different calendars.</h2>
       <p class="section__sub">
-        Wherever there are clients to engage and repetitive work to automate,
-        an AI employee earns its keep.
+        See how the same role changes between a brokerage and a front desk.
       </p>
     </header>
     <div class="industries__grid">
       <article class="industry">
-        <h3>Real Estate</h3>
-        <p>Qualify and follow up with every property inquiry, book consultations, and keep buyer and seller opportunities warm while you're closing deals.</p>
+        <h3><a href="/real-estate">Miami real estate &rarr;</a></h3>
+        <p>Connect a portal inquiry to a showing request. See what lands in the broker's inbox the next morning.</p>
       </article>
       <article class="industry">
-        <h3>Brokerages</h3>
-        <p>Handle inbound leads, automate listing updates, and deliver responsive client communication at scale.</p>
-      </article>
-      <article class="industry">
-        <h3>Property Teams</h3>
-        <p>Qualify serious buyers and sellers, answer listing questions, and move the right clients toward a booked consultation.</p>
-      </article>
-      <article class="industry">
-        <h3>Client Support Employee</h3>
-        <p>Answer client questions, route requests, and protect the experience from first inquiry through closing.</p>
-      </article>
-      <article class="industry">
-        <h3>Real Estate Offices</h3>
-        <p>Greet new inquiries, schedule consultations, and keep buyers and sellers informed without tying up your team.</p>
+        <h3><a href="/med-spa">South Florida wellness &rarr;</a></h3>
+        <p>Give clients a way to book or reschedule a consult after hours while keeping clinical questions with your staff.</p>
       </article>
     </div>
     </div>
@@ -364,7 +352,7 @@
     <header class="band__head">
       <p class="eyebrow">Simple From Day One</p>
       <h2>How it works.</h2>
-      <p class="section__sub">Three steps from first call to a working AI employee.</p>
+      <p class="section__sub">Three steps from first call to a working AI Employee.</p>
     </header>
     <div class="how__grid">
       <article class="step">
@@ -372,7 +360,7 @@
         <h3>Consult</h3>
         <p>
           We start with a strategy call to learn your business — your
-          workflows, your bottlenecks, and where an AI employee delivers the
+          workflows, your bottlenecks, and where an AI Employee delivers the
           biggest win.
         </p>
       </article>
@@ -380,7 +368,7 @@
         <span class="step__num">2</span>
         <h3>Build</h3>
         <p>
-          We design, train, and customize your AI employee on your data, your voice,
+          We design, train, and customize your AI Employee on your data, your voice,
           and your brand. You review, we refine — until it feels like one of your
           own.
         </p>
@@ -389,7 +377,7 @@
         <span class="step__num">3</span>
         <h3>Deploy &amp; Grow</h3>
         <p>
-          We launch your AI employee and keep it sharp. It starts working on day
+          We launch your AI Employee and keep it sharp. It starts working on day
           one, learns as it goes, and only gets better from there.
         </p>
       </article>
@@ -402,7 +390,7 @@
     <div class="band__inner">
     <header class="band__head">
       <p class="eyebrow">What It Looks Like</p>
-      <h2>The first quarter with an AI employee.</h2>
+      <h2>A week with an AI Employee.</h2>
       <p class="band__sub">
         Illustrative scenarios — the shape of the role in production, not client
         quotes. Your numbers come from your own report.
@@ -421,9 +409,8 @@
       <article class="quote">
         <span class="quote__agent quote__agent--acquisition">Lead Response Employee</span>
         <p>
-          The repetitive client communications — status updates, follow-ups,
-          intake — run themselves. The team's hours move to strategy and
-          relationships, and volume grows without a new hire.
+          A client needs to move a consult. The AI Employee offers available
+          times and updates the booking. A question about treatment goes straight to the clinic.
         </p>
         <span class="quote__tag">Illustrative scenario</span>
       </article>
@@ -462,7 +449,7 @@
   </section>
 
   <!-- ── 8b. BOUNDARIES: "WHAT IT NEVER DOES" (§5b item 3) ── -->
-  <section class="boundaries band band--paper" aria-label="What your AI employee never does">
+  <section class="boundaries band band--paper" aria-label="What your AI Employee never does">
     <div class="band__inner">
     <h2 class="boundaries__head">What it never does</h2>
     <ul class="boundaries__list">
@@ -477,22 +464,13 @@
   <section id="book" class="final">
     <div class="final__glow" aria-hidden="true"></div>
     <div class="final__inner">
-      <p class="eyebrow">The Window Is Now</p>
-      <h2>Your competitors are still doing it by hand.</h2>
+      <p class="eyebrow">Talk to an engineer</p>
+      <h2>What would you hand off first?</h2>
       <p class="final__lead">
-        Give your real estate team an AI employee that protects high-value opportunities
-        while you sleep. Book a strategy call and we'll show you where automation
-        can create the most leverage.
+        Walk us through the last inquiry your team handled. We'll map out what an
+        AI Employee could take on and where your team should step in.
       </p>
-      <!-- Inline Calendly embed — commented out for now, will re-enable later.
-      <div class="calendly-embed">
-        <iframe
-          title="Book a strategy call with Kwantum Tech"
-          src="{calendly}?hide_gdpr_banner=1&background_color=000000&text_color=e0ffe0&primary_color=00e5ff"
-          loading="lazy"
-        ></iframe>
-      </div>
-      -->
+      <a class="btn btn--solid" href={calendly} target="_blank" rel="noopener">Book a Call</a>
 
       <div class="final__divider"><span>or send us the details</span></div>
 
@@ -520,7 +498,7 @@
           <label for="lead-message">What would you love to automate?</label>
           <textarea id="lead-message" name="message" rows="3" placeholder="Tell us where your team loses the most time..." required></textarea>
         </div>
-        <Turnstile siteKey={turnstileSiteKey} onToken={(token) => (turnstileToken = token)} />
+        <Turnstile bind:this={turnstileEl} siteKey={turnstileSiteKey} onToken={(token) => (turnstileToken = token)} />
         <button type="submit" class="btn btn--solid lead-form__submit" disabled={inquirySending}>
           {inquirySending ? "Sending..." : "Request My Strategy Call"}
         </button>
@@ -882,10 +860,12 @@
   /* ── 5. Industries — tone: paper ── */
   .industries__grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: var(--sp-3);
   }
 
+  .industry a { color: var(--ink); text-underline-offset: 5px; }
+  .industry a::after { content: ""; position: absolute; inset: 0; }
   .industry {
     position: relative;
     background: var(--surface-card);

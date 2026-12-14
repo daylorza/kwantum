@@ -98,6 +98,7 @@
   let inquiryStartedAt = 0;
   const turnstileSiteKey = publicEnv.PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAAEDANq2D1RelwMWJ";
   let turnstileToken = "";
+  let turnstileEl;
 
   async function handleInquirySubmit(event) {
     const form = event.target;
@@ -127,6 +128,7 @@
     } finally {
       inquirySending = false;
       turnstileToken = "";
+      turnstileEl?.reset();
     }
   }
 
@@ -290,8 +292,8 @@
 </script>
 
 <Seo
-  title="Apps & Custom Software in 21 Days | Kwantum Tech"
-  description="Web apps, mobile apps, custom software, and automations by Kwantum Tech: a written scope, a fixed price, and a working Release 1 in 21 days. You own 100% of the code."
+  title="Miami Custom Software & App Development | Kwantum Tech"
+  description="Custom web and mobile apps for Miami and South Florida businesses. Get a written scope, a fixed price and a working first release in 21 days. You own the code."
   keywords={[
     "custom web app development",
     "custom mobile app development",
@@ -639,8 +641,8 @@
             <span class="node__day">Day 0</span>
             <h3>Scoping call</h3>
             <p>30 minutes. You describe how the business runs; we ask the
-            engineering questions. Free either way.</p>
-            <span class="pay pay--ghost">$0</span>
+            engineering questions.</p>
+            <span class="pay pay--ghost">Scoping</span>
           </div>
           <div class="node">
             <div class="node__dot"></div>
@@ -766,7 +768,7 @@
         <div class="tb__cell tb__cell--submit">
           <span class="tb__meta"><span>KWANTUM TECH · WEB APPS</span> <span>Scope in writing · Fixed price · Code 100% yours</span></span>
           <div class="tb__actions">
-            <Turnstile siteKey={turnstileSiteKey} onToken={(token) => (turnstileToken = token)} />
+            <Turnstile bind:this={turnstileEl} siteKey={turnstileSiteKey} onToken={(token) => (turnstileToken = token)} />
             <button class="btn btn--solid" type="submit" disabled={inquirySending}>
               {inquirySending ? "Sending..." : "Get My Written Scope"}
             </button>
@@ -1624,9 +1626,9 @@
     font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.24em;
     color: var(--green-soft); transition: color 0.4s ease, text-shadow 0.4s ease;
   }
-  .spec.on .spec__no { color: var(--green); text-shadow: var(--glow); }
+  .spec:global(.on) .spec__no { color: var(--green); text-shadow: var(--glow); }
   .spec__rule { height: 1px; background: var(--v2-line-strong); position: relative; margin: 0.8rem 0 1.1rem; transform-origin: left; transition: background 0.4s ease; }
-  .spec.on .spec__rule { background: var(--green-soft); }
+  .spec:global(.on) .spec__rule { background: var(--green-soft); }
   .spec__rule::after {
     content: ""; position: absolute; right: -1px; top: -3.5px; width: 8px; height: 8px;
     border-right: 1px solid var(--v2-line-strong); border-top: 1px solid var(--v2-line-strong);

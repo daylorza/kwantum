@@ -226,8 +226,7 @@ export async function POST({ request, getClientAddress }) {
     console.warn("Blocked likely spam contact submission", {
       spamScore,
       emailDomain: email.split("@")[1] || "",
-      service,
-      budget
+      service
     });
     return blockedResponse();
   }
@@ -244,7 +243,7 @@ export async function POST({ request, getClientAddress }) {
     `Company: ${company || "N/A"}`,
     `Email: ${email}`,
     `Service: ${service || "N/A"}`,
-    `Budget: ${budget || "N/A"}`,
+    ...(budget ? [`Budget: ${budget}`] : []),
     "",
     "Message:",
     message
@@ -256,7 +255,7 @@ export async function POST({ request, getClientAddress }) {
     <p><strong>Company:</strong> ${escapeHtml(company || "N/A")}</p>
     <p><strong>Email:</strong> ${escapeHtml(email)}</p>
     <p><strong>Service:</strong> ${escapeHtml(service || "N/A")}</p>
-    <p><strong>Budget:</strong> ${escapeHtml(budget || "N/A")}</p>
+    ${budget ? `<p><strong>Budget:</strong> ${escapeHtml(budget)}</p>` : ""}
     <p><strong>Message:</strong></p>
     <p>${escapeHtml(message).replaceAll("\n", "<br>")}</p>
   `;
@@ -282,12 +281,12 @@ export async function POST({ request, getClientAddress }) {
     console.error("Resend contact email failed", errorText);
     return json(
       {
-        message: "Message failed to send. Please try again.",
-        detail: errorText
+        message: "Message failed to send. Please try again."
       },
       { status: 502 }
     );
   }
 
+  if (service === "ai-audit") console.info("conversion", "audit_submit");
   return json({ ok: true });
 }

@@ -9,6 +9,7 @@
  * Usage: node scripts/og.mjs
  */
 import puppeteer from 'puppeteer-core';
+import { execFileSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
@@ -21,6 +22,7 @@ const GROTESK = font('@fontsource-variable/space-grotesk/files/space-grotesk-lat
 const MONO = font('@fontsource/share-tech-mono/files/share-tech-mono-latin-400-normal.woff2');
 const HOME_HERO = readFileSync(resolve(ROOT, 'static/assets/images/hero-sunset-glass-clean.jpg')).toString('base64');
 const RE_HERO = readFileSync(resolve(ROOT, 'static/assets/images/hero-real-estate-villa.jpg')).toString('base64');
+const SPA_HERO = readFileSync(resolve(ROOT, 'static/assets/images/med-spa.jpg')).toString('base64');
 const MARK_WHITE = readFileSync(resolve(ROOT, 'src/lib/assets/logo/kwantum-mark-white.svg')).toString('base64');
 
 const CARDS = [
@@ -29,20 +31,30 @@ const CARDS = [
     mode: 'photo',
     photo: HOME_HERO,
     photoPos: '54% 50%',
-    eyebrow: 'SAAS & AI TOOLS',
-    headline: 'SaaS and AI Tools<br>for your small<br>business.',
+    eyebrow: 'MIAMI · SOUTH FLORIDA',
+    headline: 'AI Employees for<br>Miami real estate<br>and wellness.',
     size: 62,
-    trust: 'Custom software · AI Employees · 5+ hours back / wk',
+    trust: 'Custom software · AI Employees · AI Audits',
   },
   {
     name: 'og-real-estate',
     mode: 'photo',
     photo: RE_HERO,
     photoPos: '58% 50%',
-    eyebrow: 'REAL ESTATE',
-    headline: 'SaaS and<br>AI Employees<br>for real estate.',
+    eyebrow: 'MIAMI REAL ESTATE',
+    headline: 'Never miss a lead<br>while you’re<br>showing a home.',
     size: 62,
     trust: 'Follow Up Boss · kvCORE · Lofty · Dotloop · SkySlope · Lone Wolf',
+  },
+  {
+    name: 'og-med-spa',
+    mode: 'photo',
+    photo: SPA_HERO,
+    photoPos: '50% 42%',
+    eyebrow: 'SOUTH FLORIDA · MED SPAS & WELLNESS',
+    headline: 'Your front desk,<br>after hours.',
+    size: 62,
+    trust: 'AI Employees · Consultations · Reminders · Rebooking',
   },
   {
     name: 'og-ai-employees',
@@ -52,8 +64,8 @@ const CARDS = [
     size: 66,
     trust: 'Lead response · Appointment booking · 24/7 follow-up',
     badge: '24/7 AUTOMATION',
-    statLabel: 'RESPONSE TIME',
-    statVal: '< 2 min',
+    statLabel: 'FIRST STEP',
+    statVal: 'AI Audit',
   },
   {
     name: 'og-ai-audit',
@@ -74,7 +86,7 @@ const photoHtml = (c) => `<!doctype html><html><head><style>
   * { margin: 0; box-sizing: border-box; }
   body { width: 1200px; height: 630px; overflow: hidden; background: #140e0e; color: #fbf7f0; }
   .card { position: relative; width: 100%; height: 100%; }
-  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: ${c.photoPos}; }
+  .bg { position: absolute; right: 0; width: ${c.name === 'og-med-spa' ? '76%' : '100%'}; height: 100%; object-fit: cover; object-position: ${c.photoPos}; mask-image: linear-gradient(90deg, transparent, black ${c.name === 'og-med-spa' ? '26%' : '0%'}); }
   .scrim {
     position: absolute; inset: 0;
     background:
@@ -209,6 +221,7 @@ for (const c of CARDS) {
   const srcOut = resolve(ROOT, 'assets/og', `${c.name}.png`);
   const staticOut = resolve(ROOT, 'static/assets/og', `${c.name}.png`);
   await page.screenshot({ path: srcOut });
+  execFileSync('magick', [srcOut, '-strip', '+dither', '-colors', '256', `PNG8:${srcOut}`]);
   copyFileSync(srcOut, staticOut);
   console.log('wrote', staticOut);
 }

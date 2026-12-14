@@ -201,6 +201,7 @@
   <div class="sunset-scene">
     <div class="sunset-stage">
       <picture class="sunset-picture">
+        <source media="(max-width: 580px)" srcset="/assets/images/sunset-960.avif" type="image/avif" />
         <source
           media="(max-width: 760px)"
           srcset="/assets/images/hero-sunset-glass-mobile.avif"
@@ -221,7 +222,7 @@
         <img
           class="sunset-bg"
           src="/assets/images/hero-sunset-glass-clean.jpg"
-          alt=""
+          alt="Sunset over Miami's waterfront through sculpted glass panels in a high-rise office"
           width="2720"
           height="1530"
           fetchpriority="high"
@@ -475,12 +476,12 @@
     <div class="sunset-copy__inner">
       <div class="sunset-copy__top">
         <h1 id="hero-title" class="sunset-title">
-          <span class="sunset-title__lead">SaaS and AI Tools</span><br />
-          for your small<br />
-          business.
+          <span class="sunset-title__lead">AI Employees</span><br />
+          for Miami<br />
+          real estate teams.
         </h1>
         <p class="sunset-sub">
-          Custom software that answers leads, books appointments, and follows up.
+          We build custom software that answers leads, books showings and follows up. We also serve South Florida med spas and wellness studios.
         </p>
       </div>
       <div class="sunset-action">
@@ -542,6 +543,16 @@
   }
 
   /* Midnight architectural glass grading for Dark theme */
+  @media (min-width: 761px) {
+    .sunset-hero:not(.sunset-hero--dark) .sunset-scene::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgb(24 14 18 / .4) 0%, rgb(24 14 18 / .56) 39%, transparent 57%);
+    }
+  }
+
   .sunset-hero--dark {
     background: #090b0f;
   }
@@ -847,6 +858,7 @@
 
   .sync-node__meta {
     min-width: 0;
+    flex: 1;
     display: flex;
     flex-direction: column;
     gap: 0.1rem;
@@ -860,7 +872,6 @@
     letter-spacing: 0.01em;
     color: #fffaf4;
     text-shadow: 0 1px 10px rgb(14 8 10 / 0.6);
-    white-space: nowrap;
   }
 
   .sync-node__sub {
@@ -879,7 +890,6 @@
     text-transform: uppercase;
     color: rgb(255 246 238 / 0.56);
     line-height: 1.2;
-    white-space: nowrap;
     transition: color 0.35s var(--ease-out), text-shadow 0.35s var(--ease-out);
   }
 
@@ -1290,6 +1300,7 @@
   }
 
   .sunset-copy__inner {
+    width: 100%;
     max-width: min(47vw, 680px);
     display: flex;
     flex-direction: column;
@@ -1298,6 +1309,7 @@
   }
 
   .sunset-copy__top {
+    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -1305,7 +1317,7 @@
 
   .sunset-title {
     font-family: var(--font-display);
-    font-size: clamp(2.55rem, 4.1vw, 4.35rem);
+    font-size: clamp(2.4rem, 4.1vw, 4.35rem);
     font-weight: 300;
     line-height: 1.07;
     letter-spacing: -0.025em;
@@ -1324,16 +1336,11 @@
     font-size: clamp(0.9rem, 1.02vw, 1.02rem);
     font-weight: 300;
     line-height: 1.5;
-    color: rgb(247 241 232 / 0.88);
-    max-width: 58ch;
+    color: #fffaf6;
+    max-width: min(44ch, 40vw);
     text-shadow: 0 1px 14px rgb(16 10 8 / 0.38);
   }
 
-  @media (min-width: 1180px) {
-    .sunset-sub {
-      white-space: nowrap;
-    }
-  }
 
   .sunset-action {
     display: flex;
@@ -1460,7 +1467,7 @@
     font-family: var(--font-display);
     font-size: 0.86rem;
     font-weight: 300;
-    color: rgb(247 241 232 / 0.72);
+    color: #fffaf6;
     text-shadow: 0 1px 10px rgb(16 10 8 / 0.35);
   }
 
@@ -1628,6 +1635,8 @@
 
     .sunset-btn {
       width: 100%;
+      background-color: rgb(22 13 16 / .5);
+      backdrop-filter: blur(8px);
       padding: 0.74rem 0.95rem;
       font-size: 0.88rem;
     }
@@ -1635,9 +1644,13 @@
     .sunset-guarantee {
       font-size: 0.72rem;
       line-height: 1.35;
-      color: rgb(255 249 242 / 0.92);
-      text-shadow: 0 1px 10px rgb(14 8 10 / 0.72);
+      color: white;
+      text-shadow: 0 1px 4px rgb(14 8 10 / 0.9);
     }
+  }
+
+  @media (min-width: 761px) and (max-width: 820px) {
+    .sunset-btn { backdrop-filter: blur(10px); }
   }
 
   @media (prefers-reduced-motion: reduce) {

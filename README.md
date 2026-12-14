@@ -1,7 +1,7 @@
 # Kwantum Tech
 
 Home of **Kwantum Tech**, the flagship site for **Kwantum Consulting LLC** —
-SvelteKit 5 on Netlify, with a serverless contact API. The site is the product
+SvelteKit 2 and Svelte 5 on Netlify, with a serverless contact API. The site is the product
 demo: every decision below is measured, not eyeballed. Read this before undoing
 anything.
 
@@ -10,10 +10,25 @@ anything.
 ```bash
 npm install
 npm run dev        # vite dev (honours $PORT)
-npm run build      # production build (adapter-netlify, Node 20 — see .nvmrc)
+npm run build      # production build (adapter-netlify, Node 22)
+npm run preview -- --port 53711
+node scripts/check-site.mjs  # in a second terminal
 ```
 
-## Design system (locked)
+Keep individual names and direct inboxes out of public pages, structured
+data and `llms.txt`. Link to `/contact` for inquiries and privacy requests.
+Filter Netlify function logs for `conversion` to count `contact_click`,
+`calendly_click` and `audit_submit`. Audit inquiries count only after the
+email provider accepts the message. A booking click is not a booked call.
+
+## Design system
+
+Light (default) uses sunset glass; Dark uses midnight glass. The footer
+switcher also offers Original. Use the theme tokens in `src/app.css`; the
+black/green/mint palette, glow limits and legacy tone maps below apply to
+**Original only**, not to Light or Dark.
+
+### Original theme only
 
 The brand triad is **locked** — never add colors
 (canonical spec: `Kwantum LinkedIn design system/CLAUDE.md`):
@@ -26,7 +41,7 @@ The brand triad is **locked** — never add colors
 
 Derived tones: `--tone-panel #050a06` (elevated dark), `--tone-paper #f2f8f1`
 (light bands, ink text `#0b130d`). **Green never sits on white** — on paper,
-green metrics live on black chips (`.grade--pass`, `.process__pay`).
+green metrics live on black chips (`.grade--pass`).
 
 **Type**: Space Grotesk (display, wght ≤700 — heavier synthesizes), Raleway
 (body), Share Tech Mono (labels/eyebrows/metrics). All self-hosted via
@@ -56,15 +71,26 @@ assets/          source art  — hand-managed, NEVER served
 static/assets/   GENERATED   — never edited by hand (static/ ≡ public/)
 ```
 
-`scripts/media.py` is the only writer of `static/assets/` and rebuilds
-**byte-identically** — prove it any time:
+`scripts/media.py` rebuilds the terrain, icons, OG and med spa exports without
+removing the separately produced hero art. Use Pillow, ImageMagick and ffmpeg.
+`node scripts/og.mjs` refreshes the social cards with Chrome and ImageMagick.
+The med spa photograph is from [Unsplash](https://images.unsplash.com/photo-1570172619644-dfd03ed5d881).
 
 ```bash
-scripts/.venv/bin/python scripts/media.py --verify   # → "byte-identical: 16 files match"
+scripts/.venv/bin/python scripts/media.py --verify
 ```
 
-Every crop, grade, and encode setting lives in that script with a comment
-explaining why. Highlights:
+`python scripts/villa.py` renders the 10-second glass-house cinemagraph
+from the approved `static/assets/images/hero-real-estate-villa.jpg` still
+(Pillow, NumPy, ffmpeg). Replacement spec: silent H.264, yuv420p, 24 fps,
+faststart, 1920x1080 under 3 MB at `static/assets/video/glass-house.mp4`
+and 960x540 under 1.5 MB at `static/assets/video/glass-house-mobile.mp4`.
+Keep five two-second lighting cues in sync with the room captions and
+match the first frame to the AVIF/WebP/JPEG poster. `VideoPanel` waits for
+poster decode and visibility, and leaves motion off for reduced motion or
+data saver. The mobile and desktop controls pause the tour.
+
+Original-theme terrain:
 
 - Hero loop: forward-only, last second cross-dissolved into the first
   (palindromes read as a glitch). Grade baked into the encode
