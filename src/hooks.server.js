@@ -9,5 +9,7 @@ export async function handle({ event, resolve }) {
 	const response = await resolve(event);
 	for (const [name, value] of Object.entries(__SITE_HEADERS__)) response.headers.set(name, value);
 	if (path === '/haven') response.headers.set('X-Robots-Tag', 'noindex');
+	// Hide the session ID but retain Origin for form posts after client-side navigation.
+	if (path === '/success') response.headers.set('Referrer-Policy', 'strict-origin');
 	return response;
 }

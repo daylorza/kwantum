@@ -75,10 +75,15 @@
     <p>
       We use providers for phone and SMS delivery, email, website hosting, scheduling,
       security, and website analytics to operate our services, never to sell your data.
-      These include Netlify for hosting, Resend for contact form email delivery,
+      These include Netlify for hosting, Resend for contact and scheduling emails,
       Cloudflare Turnstile for spam protection, and Apollo for website visitor analytics.
       If you book a call through our scheduling link, Calendly processes the information
       you submit there under its own privacy policy.
+    </p>
+    <p>
+      Stripe processes AI Audit payments on its hosted checkout page. We use your
+      checkout email and payment status to confirm your purchase and send scheduling
+      instructions. We do not receive your full card number.
     </p>
     <p>
       We provide service providers only the information needed to perform their work for

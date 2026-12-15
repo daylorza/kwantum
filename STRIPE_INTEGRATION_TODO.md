@@ -1,27 +1,41 @@
 # Hosted Stripe Checkout: $249 AI Audit
 
-The server endpoint is in place. The audit page still uses its booking form or
-the existing Payment Link. **Do not enable live checkout until the steps below are complete.**
+The audit page, hosted Checkout, confirmation screen and signed webhook are wired.
+**Start in a Stripe sandbox.** Live Checkout Sessions are off by default.
+The paid session is 45 minutes; the public 30-minute introduction is a different event.
+
+## Tuesday, December 15, 2026 - Production checklist
+
+Sandbox checkout and the purchase notification to Gmail worked. Live payments are still off.
+
+- [ ] Verify `kwantumtech.com` in [Resend](https://resend.com/domains). Test the branded sender and delivery to `hello@kwantumtech.com`.
+- [ ] Confirm Stripe account activation and payouts. Create the live $249 USD one-time Price and restricted key. Enable customer receipts.
+- [ ] Review and commit the checkout changes. Deploy to Netlify with `prod=false`, no sandbox credentials and no legacy Payment Link in production.
+- [ ] Register `https://kwantumtech.com/api/webhook` in live [Stripe Workbench](https://dashboard.stripe.com/workbench/webhooks) for the three events below. Configure the production-only Netlify variables, including the new signing secret.
+- [ ] Confirm manual scheduling and the five-hour refund process. After launch approval, set `prod=true`, redeploy and check the first real purchase for webhook success, studio notification and customer receipt.
 
 ## Values to Replace
 
-**Files containing placeholders:**
-- [src/routes/api/create-checkout-session/+server.js](src/routes/api/create-checkout-session/+server.js)
-- [.env.example](.env.example) (template only; set private values in your local `.env`)
+**Configuration template:** [.env.example](.env.example). Set values in the ignored `.env`
+for local testing and in the platform's server-side secrets store for deployment.
+Keep Stripe credentials out of `PUBLIC_` and `VITE_` variables. Do not commit them.
 
 | Field | Current value | What to set |
 |---|---|---|
-| `mode` | `payment` | Keep `payment` for the one-time audit. Only use `subscription` with a recurring Price and `payment_method_collection: 'always'`. |
-| `success_url` | `${env.DOMAIN}/success?session_id={CHECKOUT_SESSION_ID}` | Create `/success` or point to a real confirmation page. Keep the literal `{CHECKOUT_SESSION_ID}` token. |
-| `cancel_url` | `env.DOMAIN` | Choose the return URL, e.g. `${env.DOMAIN}/audit` to resume booking. |
-| `line_items[].price` | `price_...` | Use the [Stripe Price ID](https://dashboard.stripe.com/prices) for one $249 USD audit, quantity `1`. Use the sandbox Price for testing and its live counterpart for production. |
-| `STRIPE_SECRET_KEY` | Blank | Set a restricted server key with permission to create Checkout Sessions in the same Stripe environment as the Price. |
-| `DOMAIN` | `http://localhost:3000` | Use the running site's origin without a trailing slash, e.g. `http://localhost:5173` for Vite or your HTTPS origin in production. |
+| `STRIPE_AUDIT_PRICE_ID` | Blank in template | Active, one-time [Price](https://dashboard.stripe.com/prices) for $249 USD. Use the matching sandbox or live Price. |
+| `STRIPE_SECRET_KEY` | Blank | Restricted key for the same environment. Allow creating, retrieving (with line items) and updating Checkout Sessions. |
+| `DOMAIN` | `http://localhost:3000` | Use the site origin, HTTPS in production. Loopback development uses the actual local port. |
+| `AUDIT_SCHEDULING_URL` | Blank | Leave blank for manual follow-up by the studio. For self-scheduling, use a dedicated 45-minute event, `https://calendly.com/<account>/<event>`, not the intro call. |
+| `STRIPE_WEBHOOK_SECRET` | Blank | Signing secret for the local listener or deployed endpoint, not the API key. |
+| `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` | Existing contact settings | Use a verified Resend sender. Purchase alerts go directly to `hello@kwantumtech.com`, independently of contact form recipients. |
+| `STRIPE_TEST_EMAIL` | Blank | Optional controlled inbox for sandbox email tests. Blank suppresses sandbox mail. Never used for live payments. |
+| `prod` | `false` | Server-only flag. Set `true` only after completing the live checklist. Overrides the older `STRIPE_LIVE_ENABLED` setting when present. |
+| `PUBLIC_STRIPE_AUDIT_URL` | Blank | Leave blank. A valid legacy Payment Link is a separate checkout flow, not covered by this fulfillment handler. |
 
 ## Configured Parameters
 
 **File containing the Checkout Studio settings:**
-- [src/routes/api/create-checkout-session/+server.js](src/routes/api/create-checkout-session/+server.js)
+- [src/lib/server/audit.js](src/lib/server/audit.js)
 
 | Parameter | Value |
 |---|---|
@@ -34,36 +48,36 @@ the existing Payment Link. **Do not enable live checkout until the steps below a
 | `integration_identifier` | `hosted_web_0001` |
 | `origin_context` | `web` |
 | `payment_method_collection` | `always` for subscriptions only. Omitted for this one-time payment. |
+| `mode`, `line_items` | `payment`, one unit of `STRIPE_AUDIT_PRICE_ID` |
+| `success_url` | `{origin}/success?session_id={CHECKOUT_SESSION_ID}` |
+| `cancel_url` | `{origin}/audit?checkout=cancelled` |
 
 ## Setup and Next Steps
 
 ### Files and flow
 
-- [New SvelteKit endpoint](src/routes/api/create-checkout-session/+server.js): a browser POST to `/api/create-checkout-session` creates a server-priced Session and returns a `303` redirect to Stripe. Stripe returns the customer to the success or cancellation URL.
-- [This checklist](STRIPE_INTEGRATION_TODO.md): tracks the remaining work. No new datastore, webhook or confirmation page was added.
+1. The [audit page](src/routes/audit/+page.svelte) uses the [server checkout mode](src/routes/audit/+page.server.js). Both purchase buttons submit to [POST /api/create-checkout-session](src/routes/api/create-checkout-session/+server.js). The browser follows a `303` to Stripe. The inquiry form remains available.
+2. The [confirmation page](src/routes/success/+page.svelte) uses a [server lookup](src/routes/success/+page.server.js), not the redirect alone. After verified payment it explains the studio will follow up, or shows the calendar when configured. Reloading the page never sends email.
+3. Independently, [POST /api/webhook](src/routes/api/webhook/+server.js) verifies the raw body and signature, then rechecks the Session, payment, environment, Price, amount and quantity. For a paid audit it sends the studio the buyer's name and email, amount, status and Stripe references, even if the browser never returns. Reply to the live alert to arrange the session. With Calendly configured, the buyer also gets a separate invitation. No messages are sent for pending or failed payments.
+4. Track orders in Stripe by Checkout Session ID and `metadata.service=ai-audit`. `audit_studio_email_id` and `audit_email_id` record Resend acceptance for the alert and invitation respectively, not delivery or booking. `audit_payment_failed` flags a delayed failure. Each message has its own per-Session idempotency key covering concurrent retries for 24 hours. If Stripe metadata writes fail for longer, reconcile with Resend before replaying to avoid duplicate mail.
 
 ### Test in a Stripe sandbox
 
-1. Run `npm ci` to install the locked dependencies, including `stripe`. Add `STRIPE_SECRET_KEY` and `DOMAIN` to the existing untracked `.env` using the [template](.env.example). Use a [sandbox key](https://dashboard.stripe.com/test/apikeys). Never prefix either variable with `VITE_` or `PUBLIC_`. This redirect flow needs no browser key.
-2. Replace the sample Price and return URLs above. Run `npm run dev` and confirm `DOMAIN` matches the printed origin. Restart after environment changes.
-3. To test without changing the site, run this in the browser console on the local site:
+1. Run `npm ci` (Node 22.12+), then `node --test scripts/*.test.mjs`. The [payment tests](scripts/audit-checkout.test.mjs) simulate Stripe and Resend locally. Set the [sandbox key](https://dashboard.stripe.com/test/apikeys) and Price above.
+2. With the Stripe CLI signed into the same sandbox, forward the three events to the actual Vite port:
 
-   ```js
-   const form = document.createElement('form');
-   form.method = 'POST';
-   form.action = '/api/create-checkout-session';
-   document.body.append(form);
-   form.submit();
+   ```sh
+   stripe listen --events checkout.session.completed,checkout.session.async_payment_succeeded,checkout.session.async_payment_failed --forward-to http://localhost:5173/api/webhook
    ```
 
-4. Verify the amount and currency. In sandbox only, use `4242 4242 4242 4242` for success, `4000 0025 0000 3155` for authentication and `4000 0000 0000 0002` for a decline. Use a future expiry and any three-digit CVC. Start a fresh session to test cancellation.
-5. Confirm successful payment in the sandbox Dashboard and verify both return destinations. Missing server configuration returns `503`; Stripe errors or a missing redirect URL return `502`.
+3. Put the listener's signing secret in `STRIPE_WEBHOOK_SECRET`. Set `STRIPE_TEST_EMAIL` to an inbox you control. The `onboarding@resend.dev` sender can only send to your Resend account email. For delivery to the studio, [verify your domain](https://resend.com/domains) and use a `CONTACT_FROM_EMAIL` on that domain. This sends real email to the test inbox only. Restart the server after changes.
+4. Open `/audit`, confirm test mode and $249 USD, then buy through the actual CTA. In sandbox only, use `4242 4242 4242 4242` for success, `4000 0025 0000 3155` for authentication or `4000 0000 0000 0002` for a decline. Use a future expiry and any three-digit CVC. Test cancellation separately.
+5. Verify the Dashboard payment, return screen, webhook delivery, email and duplicate handling. A generic CLI fixture will not match this audit. Calendly can create real bookings even when Stripe is in test mode; use a test event.
 
 ### Before accepting payments
 
-1. Connect the [audit purchase CTA](src/routes/audit/+page.svelte) with a normal POST form as above. `PUBLIC_STRIPE_AUDIT_URL` is for the separate Payment Link flow; do not put the endpoint or a secret there.
-2. Add a [verified webhook](https://docs.stripe.com/checkout/fulfillment) and store its signing secret as `STRIPE_WEBHOOK_SECRET` server-side. Verify the raw body and signature. Handle `checkout.session.completed` and `checkout.session.async_payment_succeeded` only when paid; handle `checkout.session.async_payment_failed` without fulfillment. The success page is not proof of payment.
-3. Record the Session ID against the audit order, deduplicate deliveries, and trigger scheduling once. Test the refund process for the five-hours-per-week guarantee.
-4. Confirm the live product, Price, currency and return URLs. Configure the matching live key and webhook secret in the deployment secret store. Keep sandbox and live resources separate.
+1. Register the HTTPS `/api/webhook` destination for the same three events in [Workbench](https://dashboard.stripe.com/workbench/webhooks). Use the destination's own signing secret. Monitor failed deliveries and retry after fixing the underlying issue.
+2. Verify the email sender, studio inbox, follow-up process and manual full-refund process for the five-hour guarantee. If using Calendly, verify the event is 45 minutes. It is a reusable link, not a single-use booking token.
+3. Set the live key, live Price, public HTTPS origin, webhook secret and verified sender, then set `prod=true` in the server environment. A mismatched test key disables new Checkout Sessions. The receipt and email routing always use Stripe's verified payment mode, not a URL flag. Confirm the live Price is $249 USD before switching. If changing Prices later, reconcile outstanding delayed payments first; the verifier expects the configured Price. Changing the amount also requires updating the site copy and server total check.
 
 Resources: [Stripe Support](https://support.stripe.com) | [Stripe MCP](https://docs.stripe.com/mcp)

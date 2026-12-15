@@ -21,10 +21,9 @@ Filter Netlify function logs for `conversion` to count `contact_click`,
 `calendly_click` and `audit_submit`. Audit inquiries count only after the
 email provider accepts the message. A booking click is not a booked call.
 
-The $249 AI Audit uses the booking form until `PUBLIC_STRIPE_AUDIT_URL`
-contains a Stripe Payment Link (`https://buy.stripe.com/...`). Use the
-public link, not an API key. Confirm the amount, scheduling handoff and
-five-hour guarantee with the payment owner before enabling checkout.
+The $249 AI Audit uses hosted Stripe Checkout when configured. The inquiry
+form remains available. See the [Stripe setup checklist](STRIPE_INTEGRATION_TODO.md)
+for sandbox testing, verified webhooks, Calendly scheduling and the live gate.
 
 ## SPARK studio guide
 

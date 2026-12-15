@@ -29,6 +29,7 @@
 			// Apollo visitor tracker — deferred to idle so it never competes with
 			// first paint or the hero media for bandwidth.
 			function initApollo() {
+				if (location.pathname === '/success') return;
 				if (!['kwantumtech.com', 'www.kwantumtech.com'].includes(location.hostname)) return;
 				var n = Math.random().toString(36).substring(7),
 					o = document.createElement('script');

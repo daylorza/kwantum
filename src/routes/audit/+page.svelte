@@ -12,9 +12,14 @@
     organizationSchema,
   } from "$lib/seo/schema.js";
 
+  export let data;
+
   const calendly = "https://calendly.com/kwantumconsulting/30min";
   const paymentLink = publicEnv.PUBLIC_STRIPE_AUDIT_URL?.trim();
-  const checkout = /^https:\/\/buy\.stripe\.com\/[a-zA-Z0-9_-]+$/.test(paymentLink) ? paymentLink : null;
+  const legacyLink = /^https:\/\/buy\.stripe\.com\/[a-zA-Z0-9_-]+$/.test(paymentLink) ? paymentLink : null;
+  let opening = false;
+  $: checkout = data.mode || legacyLink;
+  $: buttonText = opening ? "Opening Stripe..." : `Buy My AI Audit · ${auditPrice}`;
   const faqs = [
     { question: "Is the introductory call the audit?", answer: `No. The 30-minute call is for questions about your workflow. The ${auditPrice} audit is a separate 45-minute session with an engineer and includes your Efficiency Scorecard.` },
     { question: "What should I bring?", answer: "Think of a recent inquiry and the steps it took to book it. We only need the process, not client names, records or account access." },
@@ -110,7 +115,15 @@
   ]}
 />
 
+<svelte:window on:pageshow={() => opening = false} />
+
 <main class="audit">
+  {#if data.notice}
+    <p class="checkout-notice" role="status">
+      {data.notice === "cancelled" ? "You left checkout. No appointment was booked." : "We couldn't open Stripe. Try again or send us a message."}
+      <a href="#book">Return to booking</a>
+    </p>
+  {/if}
   <!-- ── 1. HERO ── -->
   <section class="ahero">
     <div class="ahero__glow" aria-hidden="true"></div>
@@ -124,15 +137,26 @@
         <p class="lead">
           We map the work behind each showing or consultation for Miami real estate teams
           and South Florida wellness businesses. If your Efficiency Scorecard doesn't
-          identify <strong>5+ hours a week</strong> to save, you don't pay.
+          identify <strong>5+ hours a week</strong> to save, {checkout ? `we'll refund your ${auditPrice} in full.` : "you don't pay."}
         </p>
         <div class="ahero__cta">
-          <a class="btn btn--solid" href={checkout ?? "#book"}>
-            {checkout ? "Buy" : "Get"} My AI Audit &middot; {auditPrice}
-          </a>
+          {#if data.mode}
+            <form id="audit-checkout" action="/api/create-checkout-session" method="POST" on:submit={() => opening = true}>
+              <button class="btn btn--solid" type="submit" disabled={opening}>{buttonText}</button>
+            </form>
+          {:else}
+            <a class="btn btn--solid" href={legacyLink ?? "#book"}>
+              {legacyLink ? "Buy" : "Get"} My AI Audit &middot; {auditPrice}
+            </a>
+          {/if}
           <a class="btn btn--ghost" href={calendly} target="_blank" rel="noopener">Book an intro call</a>
         </div>
-        <p class="ahero__note">{checkout ? "Secure checkout with Stripe" : "No payment required to request a time."}</p>
+        <p class="ahero__note">
+          {#if data.mode === "test"}Stripe test mode &middot; No real charge
+          {:else if data.mode}Pay securely with Stripe. We’ll email you to schedule.
+          {:else if legacyLink}Secure checkout with Stripe
+          {:else}No payment required to request a time.{/if}
+        </p>
       </div>
 
       <!-- Report artifact — the hero IS the thing working -->
@@ -304,11 +328,16 @@
       <h2>AI Audit &middot; {auditPrice}</h2>
       <p class="final__lead">
         Spend 45 minutes with an engineer and get a one-page Efficiency Scorecard.
-        If we can't find at least five hours a week to save, you don't pay.
+        If we can't find at least five hours a week to save, {checkout ? "we'll refund your payment in full." : "you don't pay."}
       </p>
 
       {#if checkout}
-        <a class="btn btn--solid" href={checkout}>Buy My AI Audit &middot; {auditPrice}</a>
+        {#if data.mode}
+          <button class="btn btn--solid" form="audit-checkout" type="submit" disabled={opening}>{buttonText}</button>
+          <p class="ahero__note">{data.mode === "test" ? "Stripe test mode. No real charge." : "We’ll email you to schedule after checkout."}</p>
+        {:else}
+          <a class="btn btn--solid" href={legacyLink}>{buttonText}</a>
+        {/if}
         <div class="final__divider"><span>or ask a question first</span></div>
       {:else}
         <a class="btn btn--solid" href={calendly} target="_blank" rel="noopener">Book a 30-minute intro call</a>
@@ -371,6 +400,18 @@
     padding-bottom: 0;
     overflow: hidden;
   }
+
+  .checkout-notice {
+    margin: 0;
+    padding: var(--sp-2) var(--gutter);
+    background: var(--tone-panel);
+    color: var(--text-hi);
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+  }
+
+  .checkout-notice a { color: inherit; text-underline-offset: 4px; }
+  .btn:disabled { cursor: progress; }
 
   h1 {
     font-size: clamp(2.6rem, 4vw + 1rem, 4.4rem);
@@ -1040,7 +1081,7 @@
       font-size: 0.9rem;
     }
 
-    .ahero__cta .btn {
+    .ahero__cta .btn, #audit-checkout {
       width: 100%;
     }
 

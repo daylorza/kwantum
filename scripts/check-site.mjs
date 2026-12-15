@@ -4,7 +4,7 @@ import { test } from 'node:test';
 
 const base = process.argv[2] || 'http://localhost:53711';
 const publicPages = ['/', '/real-estate', '/med-spa', '/audit', '/ai-agents', '/apps', '/contact', '/privacy', '/terms'];
-const hidden = ['/preview', '/haven', '/apps-v1', '/missing-page'];
+const hidden = ['/preview', '/haven', '/apps-v1', '/success', '/missing-page'];
 
 for (const path of [...publicPages, ...hidden]) {
   test(path, async () => {
@@ -18,6 +18,12 @@ for (const path of [...publicPages, ...hidden]) {
     assert.equal(robots.length, 1);
     assert.equal(robots[0][1].startsWith('noindex'), hidden.includes(path));
     if (path === '/haven') assert.equal(response.headers.get('x-robots-tag'), 'noindex');
+    if (path === '/success') {
+      assert.match(response.headers.get('cache-control'), /no-store/);
+      assert.equal(response.headers.get('referrer-policy'), 'strict-origin',
+        'Hide the session URL without suppressing the Origin of subsequent form posts');
+      assert.doesNotMatch(html, /Payment confirmed|Test checkout complete|Choose my time/);
+    }
     assert.ok(!/<a\b[^>]*href="(?:https:\/\/kwantumtech.com)?\/haven/i.test(html));
     const data = html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)?.[1] || '[]';
     const schemas = [JSON.parse(data)].flat();
@@ -61,7 +67,7 @@ test('public discovery', async () => {
     const text = await response.text();
     assert.ok(!/mailto:|@kwantumtech\.com/i.test(text));
     assert.match(text, /\/med-spa/);
-    assert.doesNotMatch(text, /\/(?:preview|haven|apps-v1)/);
+    assert.doesNotMatch(text, /\/(?:preview|haven|apps-v1|success)/);
   }
 });
 
