@@ -2,8 +2,9 @@
   import { onMount } from "svelte";
   import { env as publicEnv } from "$env/dynamic/public";
   import NeuralField from "$lib/NeuralField.svelte";
+  import Turnstile from "$lib/Turnstile.svelte";
   import Seo from "$lib/Seo.svelte";
-  import { breadcrumbSchema } from "$lib/seo/schema.js";
+  import { breadcrumbSchema, professionalServiceSchema } from "$lib/seo/schema.js";
 
   const calendly = "https://calendly.com/kwantumconsulting/30min";
   const turnstileSiteKey = publicEnv.PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAAEDANq2D1RelwMWJ";
@@ -14,39 +15,10 @@
   let inquiryStartedAt = 0;
 
   let turnstileEl;
-  let turnstileWidgetId;
   let turnstileToken = "";
 
   onMount(() => {
     inquiryStartedAt = Date.now();
-    if (!turnstileSiteKey) return;
-
-    const renderWidget = () => {
-      if (!window.turnstile || !turnstileEl || turnstileWidgetId !== undefined) return;
-      turnstileWidgetId = window.turnstile.render(turnstileEl, {
-        sitekey: turnstileSiteKey,
-        theme: "light", // the widget sits on the paper form card now
-        callback: (token) => { turnstileToken = token; },
-        "expired-callback": () => { turnstileToken = ""; },
-        "error-callback": () => { turnstileToken = ""; }
-      });
-    };
-
-    if (window.turnstile) {
-      renderWidget();
-      return;
-    }
-
-    let script = document.querySelector("script[data-turnstile]");
-    if (!script) {
-      script = document.createElement("script");
-      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
-      script.async = true;
-      script.defer = true;
-      script.dataset.turnstile = "true";
-      document.head.appendChild(script);
-    }
-    script.addEventListener("load", renderWidget);
   });
 
   async function handleInquirySubmit(event) {
@@ -85,27 +57,25 @@
     } finally {
       inquirySending = false;
       turnstileToken = "";
-      if (turnstileSiteKey && window.turnstile && turnstileWidgetId !== undefined) {
-        window.turnstile.reset(turnstileWidgetId);
-      }
+      turnstileEl?.reset();
     }
   }
 </script>
 
 <Seo
-  title="Contact Kwantum Tech | Custom Software & AI"
-  description="Get in touch to build custom software, AI employees, or automation. Tell us what to automate."
+  title="Contact Kwantum Tech | Miami AI Audits & Custom Software"
+  description="Book a call or send a message about an AI Audit, an AI Employee or custom software for your Miami real estate or South Florida wellness team."
   keywords={[
     "contact Kwantum Tech",
-    "hire AI employees",
+    "hire AI Employees",
     "custom software quote",
     "AI automation consultation",
     "software development inquiry",
   ]}
-  schema={breadcrumbSchema([
+  schema={[professionalServiceSchema, breadcrumbSchema([
     { name: "Home", path: "/" },
     { name: "Contact", path: "/contact" },
-  ])}
+  ])]}
 />
 
 <main class="contact">
@@ -116,13 +86,7 @@
   <section class="contact__inner">
     <header class="contact__head reveal">
       <p class="eyebrow">Kwantum Tech · Contact</p>
-      <h1>Let's build something <em class="contact__key">exceptional.</em></h1>
-      <p class="lead">
-        Custom web and mobile apps, AI that works like an employee, performance
-        overhauls, and private, secure tools — built around your business. Tell us
-        what you're trying to achieve, and we'll show you what's possible. No
-        pressure, no jargon.
-      </p>
+      <h1>Talk to <em class="contact__key">our team.</em></h1>
     </header>
 
     <div class="contact__grid">
@@ -131,11 +95,11 @@
         <div class="info__block">
           <h2>Prefer to talk it through?</h2>
           <p>
-            Book a free 30-minute strategy call. We'll map your workflows and pinpoint
-            the highest-impact place to put an AI employee to work.
+            Bring one example of a task that keeps pulling you away from clients.
+            In 30 minutes, we'll talk through how it works and where an AI Employee could help.
           </p>
           <a class="btn btn--solid" href={calendly} target="_blank" rel="noopener">
-            Book a Free Strategy Call
+            Book a Call
           </a>
         </div>
 
@@ -150,7 +114,7 @@
           </li>
           <li>
             <span class="info__check" aria-hidden="true"></span>
-            Built for SMBs and startups, not enterprise red tape.
+            No client records or medical details needed.
           </li>
         </ul>
       </aside>
@@ -179,40 +143,24 @@
             <input id="contact-email" type="email" name="email" placeholder="you@business.com" required />
           </div>
 
-          <div class="inquiry-form__row">
             <div class="inquiry-form__field">
               <label for="contact-service">What do you need?</label>
               <select id="contact-service" name="service">
                 <option value="" disabled selected>Select an option</option>
+                <option value="ai-audit">AI Audit</option>
+                <option value="ai-customization">AI Employee</option>
                 <option value="web-mobile">Custom web & mobile app</option>
-                <option value="ai-customization">AI customization / AI employee</option>
-                <option value="ai-audit">AI audit</option>
-                <option value="secure-tools">Private & secure tools</option>
                 <option value="performance">Performance overhaul</option>
                 <option value="not-sure">Not sure yet</option>
               </select>
             </div>
-            <div class="inquiry-form__field">
-              <label for="contact-budget">Estimated budget</label>
-              <select id="contact-budget" name="budget">
-                <option value="" disabled selected>Select a range</option>
-                <option value="under-5k">Under $5,000</option>
-                <option value="5k-15k">$5,000 – $15,000</option>
-                <option value="15k-50k">$15,000 – $50,000</option>
-                <option value="50k+">$50,000+</option>
-                <option value="not-sure">Not sure yet</option>
-              </select>
-            </div>
-          </div>
 
           <div class="inquiry-form__field">
             <label for="contact-message">What would you love to automate?</label>
             <textarea id="contact-message" name="message" rows="4" placeholder="Tell us about your business, where your team loses time, and what a win looks like..." required></textarea>
           </div>
 
-          {#if turnstileSiteKey}
-            <div class="cf-turnstile inquiry-form__turnstile" data-action="turnstile-spin-v2" bind:this={turnstileEl}></div>
-          {/if}
+          <Turnstile bind:this={turnstileEl} siteKey={turnstileSiteKey} onToken={(token) => (turnstileToken = token)} />
 
           <button type="submit" class="btn btn--ink inquiry-form__submit" disabled={inquirySending}>
             {inquirySending ? "Sending..." : "Send Message"}
@@ -267,7 +215,7 @@
 
   h1 {
     font-size: clamp(2.2rem, 3vw + 1rem, 3.4rem);
-    margin: 0 0 1.2rem;
+    margin: 0;
   }
 
   /* the page's one highlighted word */
@@ -276,11 +224,8 @@
     color: var(--green);
   }
 
-  .lead {
-    font-size: var(--text-lg);
-    line-height: 1.65;
-    color: var(--text);
-    margin: 0;
+  :global([data-theme="light"]) .contact__key {
+    color: #991952;
   }
 
   .contact__grid {
@@ -455,11 +400,6 @@
   .inquiry-form__field textarea {
     resize: vertical;
     min-height: 110px;
-  }
-
-  .inquiry-form__turnstile {
-    min-height: 65px;
-    padding: 10px 0;
   }
 
   .inquiry-form__success {

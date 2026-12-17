@@ -1,0 +1,22 @@
+# Kwantum Tech
+
+> Kwantum Tech is a Miami-based digital studio providing custom software development, AI-powered business automation, AI Employees, website design and development, and technology consulting services. We help businesses streamline operations, improve customer engagement, and increase efficiency through intelligent digital solutions. We also offer paid AI Audits that assess existing business workflows and provide personalized recommendations for automation and operational improvements.
+
+Kwantum Tech (Kwantum Consulting LLC) focuses on Miami real estate teams and South Florida wellness businesses.
+
+## Selected work
+
+- [CyberStage](https://kwantumtech.com/real-estate#cyberstage): Interactive AI staging software demo, not a live listing.
+- [Unio Miami](https://kwantumtech.com/med-spa#unio): Wellness event website, speaker program and registration journey.
+
+## Services
+
+- [Miami real estate](https://kwantumtech.com/real-estate): Lead response, showing requests, follow-up and morning briefs for agents and brokerages.
+- [Med spas and wellness](https://kwantumtech.com/med-spa): Front desk support for consults, reminders and rebooking at med spas, IV and recovery clinics and wellness studios.
+- [AI Employees](https://kwantumtech.com/ai-agents): Roles, approval rules and examples.
+- [Founding AI Audit](https://kwantumtech.com/audit): $249 for a 45-minute session with an engineer and a one-page Efficiency Scorecard. If we don't find at least five hours a week to save, you don't pay.
+- [Custom software](https://kwantumtech.com/apps): Web and mobile applications.
+
+## Contact
+
+- [Contact the team](https://kwantumtech.com/contact): Send a message or book a call.

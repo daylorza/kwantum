@@ -9,18 +9,19 @@
 	const DEFAULT_KEYWORDS = [
 		'Kwantum Tech',
 		'custom SaaS',
-		'AI Tools',
+		'Miami real estate',
+		'South Florida med spas',
 		'AI Employees',
 		'AI Audit',
 		'small business automation'
 	];
 
 	let {
-		title = 'Kwantum Tech | SaaS & AI Tools for Your Small Business',
-		description = 'Custom software, AI Tools, and AI Employees for small businesses and real estate teams — answering leads, booking appointments, and following up.',
+		title = 'Miami Digital Studio | Custom Software & AI Employees | Kwantum Tech',
+		description = 'Kwantum Tech is a Miami digital studio building custom software, AI Employees and interactive websites for real estate teams and South Florida wellness businesses.',
 		// Path (relative to /static) or absolute URL to the share image (1200x630 recommended)
 		image = '/assets/og/og-home.png',
-		imageAlt = 'Kwantum Tech — SaaS, AI Tools & Automation',
+		imageAlt = 'Kwantum Tech — A Miami digital studio',
 		// 'website' for landing pages, 'article' for blog posts, etc.
 		type = 'website',
 		siteName = 'Kwantum Tech',

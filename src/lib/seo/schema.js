@@ -2,6 +2,8 @@
 // These describe the business to Google, Bing, and AI search engines.
 
 export const SITE_URL = 'https://kwantumtech.com';
+const areaServed = ['Miami', 'South Florida', 'Miami-Dade County', 'Broward County', 'Palm Beach County'];
+const description = 'A Miami digital studio building custom software, AI Employees and interactive websites for real estate teams and South Florida wellness businesses.';
 
 /** Core business identity — reused across pages via @id references. */
 export const organizationSchema = {
@@ -11,18 +13,17 @@ export const organizationSchema = {
 	name: 'Kwantum Tech',
 	legalName: 'Kwantum Consulting LLC',
 	url: SITE_URL,
-	logo: `${SITE_URL}/assets/og/og-home.png`,
+	logo: `${SITE_URL}/kwantum-mark.png`,
+	contactPoint: { '@type': 'ContactPoint', contactType: 'Customer service', url: `${SITE_URL}/contact` },
+	sameAs: ['https://calendly.com/kwantumconsulting'],
+	areaServed,
 	image: `${SITE_URL}/assets/og/og-home.png`,
-	description:
-		'Kwantum Tech is a premium software engineering and IT consulting firm building AI employees, custom web and mobile applications, secure infrastructure, and automation for high-performance teams.',
-	slogan: 'Quantum-grade engineering for elite ambitions.',
+	description,
 	knowsAbout: [
 		'AI Employees',
-		'AI Agents',
+		'AI Audits',
 		'Software Engineering',
 		'IT Consulting',
-		'Cloud Architecture',
-		'Cybersecurity',
 		'Business Automation',
 		'Web Development',
 		'Mobile App Development'
@@ -35,33 +36,36 @@ export const websiteSchema = {
 	'@id': `${SITE_URL}/#website`,
 	url: SITE_URL,
 	name: 'Kwantum Tech',
-	description:
-		'Premium software engineering, IT consulting, and AI employees for high-performance teams.',
+	description,
 	publisher: { '@id': `${SITE_URL}/#organization` },
 	inLanguage: 'en-US'
 };
 
 /** Professional services offering — good for the home/services page. */
 export const professionalServiceSchema = {
-	'@context': 'https://schema.org',
+	...organizationSchema,
 	'@type': 'ProfessionalService',
 	'@id': `${SITE_URL}/#service`,
-	name: 'Kwantum Tech',
-	url: SITE_URL,
-	image: `${SITE_URL}/assets/og/og-home.png`,
-	description:
-		'Premium software engineering and IT consulting: custom web & mobile apps, AI bots and agents, infrastructure architecture, performance optimization, and security.',
-	parentOrganization: { '@id': `${SITE_URL}/#organization` },
-	areaServed: 'Worldwide',
-	serviceType: [
-		'Software Engineering',
-		'IT Consulting',
-		'AI Agents & Automation',
-		'Infrastructure Architecture',
-		'Performance Optimization',
-		'Security & Privacy'
-	]
+	address: { '@type': 'PostalAddress', addressLocality: 'Miami', addressRegion: 'FL' }
 };
+
+export function industrySchema(path, name, description, faqs) {
+	return [
+		professionalServiceSchema,
+		{
+			'@context': 'https://schema.org',
+			'@type': 'Service',
+			'@id': `${SITE_URL}${path}#service`,
+			url: `${SITE_URL}${path}`,
+			name: `AI Employees for ${name}`,
+			description,
+			areaServed,
+			provider: { '@id': professionalServiceSchema['@id'] }
+		},
+		breadcrumbSchema([{ name: 'Home', path: '/' }, { name, path }]),
+		faqSchema(faqs)
+	];
+}
 
 /**
  * Build a Service schema for the AI Employees offering.
@@ -77,13 +81,13 @@ export function aiEmployeesServiceSchema(offerings) {
 		url: `${SITE_URL}/ai-agents`,
 		image: `${SITE_URL}/assets/og/og-ai-employees.png`,
 		provider: { '@id': `${SITE_URL}/#organization` },
-		areaServed: 'Worldwide',
+		areaServed,
 		audience: {
 			'@type': 'Audience',
-			audienceType: 'Real estate teams, agencies, and service businesses'
+			audienceType: 'Miami real estate teams and South Florida wellness businesses'
 		},
 		description:
-			'Premium AI employees that qualify leads, follow up, book calls, and support clients 24/7 — built and managed for you.',
+			'AI Employees that qualify leads, follow up, book calls and support clients.',
 		hasOfferCatalog: {
 			'@type': 'OfferCatalog',
 			name: 'AI Employees',
@@ -112,18 +116,17 @@ export function aiAuditServiceSchema() {
 		url: `${SITE_URL}/audit`,
 		image: `${SITE_URL}/assets/og/og-ai-audit.png`,
 		provider: { '@id': `${SITE_URL}/#organization` },
-		areaServed: 'Worldwide',
+		areaServed,
 		audience: {
 			'@type': 'Audience',
-			audienceType: 'Owner-run businesses — med spas, home services, real estate, and offices'
+			audienceType: 'Miami real estate teams and South Florida wellness businesses'
 		},
 		description:
-			'A 45-minute AI Audit that produces a written plan showing exactly where AI hands your business back 5+ hours a week. Guaranteed, or you don\'t pay. Built by an engineer, not a salesperson.',
+			'A 45-minute founding AI Audit with an engineer and a one-page Efficiency Scorecard.',
 		offers: {
 			'@type': 'Offer',
-			price: '0',
-			priceCurrency: 'USD',
-			description: 'Free to look — 5+ hours found or you don\'t pay.'
+			url: `${SITE_URL}/audit#book`,
+			description: 'If we don\'t find at least five hours a week to save, you don\'t pay.'
 		}
 	};
 }
@@ -141,7 +144,7 @@ export function webAppsServiceSchema() {
 		url: `${SITE_URL}/apps`,
 		image: `${SITE_URL}/assets/og/og-home.png`,
 		provider: { '@id': `${SITE_URL}/#organization` },
-		areaServed: 'Worldwide',
+		areaServed,
 		audience: {
 			'@type': 'Audience',
 			audienceType:

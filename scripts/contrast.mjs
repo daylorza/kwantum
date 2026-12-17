@@ -21,8 +21,19 @@ const base = process.argv[2] ?? 'http://localhost:53711';
 
 /* judge: 'worst' (unplated) | 'mean' (behind a backdrop-blur plate) */
 const PAGES = [
+  ...[1440, 375].flatMap(width => {
+    const viewport = { width, height: width === 375 ? 812 : 900 };
+    const targets = (...selectors) => selectors.map(sel => ({ sel, judge: 'worst' }));
+    return [
+      { route: '/', viewport, targets: targets('.sunset-title', '.sunset-sub') },
+      { route: '/real-estate', viewport, video: true, targets: targets('.re-hero h1', '.re-hero__lead') },
+      { route: '/med-spa', viewport, targets: targets('.spa h1', '.spa .lead', '.spa .eyebrow', ...(width > 900 ? ['.spa .after'] : [])) },
+      { route: '/haven', viewport, targets: targets('.intro h1', '.intro .lead') },
+    ];
+  }),
   {
     route: '/',
+    theme: 'original',
     viewport: { width: 1440, height: 900 },
     video: true,
     targets: [
@@ -37,6 +48,7 @@ const PAGES = [
   },
   {
     route: '/',
+    theme: 'original',
     viewport: { width: 375, height: 812 },
     video: true,
     targets: [
@@ -51,7 +63,7 @@ const PAGES = [
     targets: [
       { sel: '.contact__head .eyebrow', judge: 'worst' },
       { sel: '.contact__head h1', judge: 'worst' },
-      { sel: '.contact__head .lead', judge: 'worst' },
+      { sel: '.contact__key', judge: 'worst' },
       { sel: '.info h2', judge: 'mean' },
       { sel: '.info p', judge: 'mean' },
     ],
@@ -80,6 +92,7 @@ const results = [];
 
 for (const cfg of PAGES) {
   const page = await browser.newPage();
+  if (cfg.theme) await page.evaluateOnNewDocument(theme => localStorage.setItem('kwantum-theme', theme), cfg.theme);
   await page.setViewport(cfg.viewport);
   await page.goto(base + cfg.route, { waitUntil: 'networkidle0', timeout: 45000 });
   await new Promise((r) => setTimeout(r, 1600));
@@ -105,14 +118,16 @@ for (const cfg of PAGES) {
     });
   }
 
-  const frames = cfg.video ? [0, 1, 2, 3, 4, 5, 6, 7, 8] : [0];
+  const frames = cfg.video ? Array.from({length: cfg.route === '/real-estate' ? 10 : 9}, (_, i) => i) : [0];
 
   // collect target geometry + colors, then hide the text
   const meta = await page.evaluate((targets) => {
     return targets.map(({ sel }) => {
       const el = document.querySelector(sel);
-      if (!el) return null;
-      const r = el.getBoundingClientRect();
+      if (!el) throw new Error(`Missing contrast target: ${sel}`);
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const r = range.getBoundingClientRect();
       const cs = getComputedStyle(el);
       const m = cs.color.match(/\d+(\.\d+)?/g).map(Number);
       el.style.visibility = 'hidden';
@@ -121,7 +136,6 @@ for (const cfg of PAGES) {
         rect: { x: r.x, y: r.y, w: r.width, h: r.height },
         color: m.slice(0, 3),
         font: `${cs.fontWeight} ${parseFloat(cs.fontSize)}px`,
-        large: parseFloat(cs.fontSize) >= 24 || (parseFloat(cs.fontSize) >= 18.66 && Number(cs.fontWeight) >= 700),
       };
     }).filter(Boolean);
   }, cfg.targets);
@@ -196,7 +210,7 @@ for (const cfg of PAGES) {
   }, meta.map((m) => m.sel));
 
   for (const [sel, st] of stats) {
-    const need = st.large ? 3.0 : 4.5;
+    const need = 4.5;
     results.push({
       page: `${cfg.route} @${cfg.viewport.width}`,
       sel,

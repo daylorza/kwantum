@@ -2,8 +2,6 @@
   import VideoPanel from "$lib/VideoPanel.svelte";
   import { reveal, revealChildren, tilt } from "$lib/motion.js";
 
-  const calendly = "https://calendly.com/kwantumconsulting/30min";
-
   const capabilities = [
     "AI Audit & Efficiency Assessment",
     "AI Employees",
@@ -21,29 +19,26 @@
   <div class="hero__inner">
     <div class="hero__copy" use:revealChildren={{ step: 110 }}>
       <p class="eyebrow hero__eyebrow">
-        Kwantum Tech <span class="hero__sep">·</span> Premium Software Engineering
+        Kwantum Tech <span class="hero__sep">·</span> South Florida
       </p>
       <h1 id="hero-title">
-        Elevating ambition through
-        <em class="hero__key">flawless</em> digital execution.
+        A <em class="hero__key">Miami</em> digital studio.
       </h1>
       <p class="hero__lead">
-        Custom-built mobile and web applications engineered for visionary
-        leaders and high-impact enterprises where performance, security, and
-        discretion are non-negotiable.
+        Custom software. AI Employees. Intelligent digital experiences.
       </p>
+      <a class="btn btn--solid" href="#services">Explore our work &darr;</a>
     </div>
 
     <div class="hero__panel-zone">
       <div class="cta-panel" use:tilt={{ zone: ".hero", max: 8 }} use:reveal={{ delay: 300 }}>
         <span class="cta-panel__eyebrow">Ready to start?</span>
-        <h2 class="cta-panel__title">Make your idea a reality.</h2>
+        <h2 class="cta-panel__title">Start with an AI Audit.</h2>
         <p class="cta-panel__copy">
-          A 30-minute walkthrough tailored to your business — no pressure,
-          just possibilities.
+          45 minutes with an engineer. If we don't find 5+ hours a week to save, you don't pay.
         </p>
-        <a class="btn btn--solid" href={calendly}>
-          Book a Strategy Call
+        <a class="btn btn--solid" href="/audit#book">
+          Book My AI Audit
         </a>
       </div>
     </div>

@@ -2,31 +2,32 @@
   import Seo from "$lib/Seo.svelte";
   import SunsetHero from "$lib/SunsetHero.svelte";
   import OriginalHero from "$lib/OriginalHero.svelte";
+  import PortfolioImage from "$lib/PortfolioImage.svelte";
   import MobileActionBar from "$lib/MobileActionBar.svelte";
+  import Questions from "$lib/Questions.svelte";
   import { reveal, revealChildren, rollNumber } from "$lib/motion.js";
   import { themeState } from "$lib/theme.svelte.js";
   import {
     organizationSchema,
     websiteSchema,
     professionalServiceSchema,
+    faqSchema,
   } from "$lib/seo/schema.js";
 
-  const calendly = "https://calendly.com/kwantumconsulting/30min";
   let theme = $derived(themeState.current);
 
-  const industries = [
-    "Real Estate & Brokerages",
-    "Med Spas & Clinics",
-    "Home Services",
-    "Professional Practices",
-    "Web3 & DeFi",
+  const faqs = [
+    { question: "What does an AI Employee do?", answer: "It handles a specific job using your rules and tools. For example, it can answer an inquiry, offer open times, send a reminder and include the conversation in your morning brief." },
+    { question: "Can it send messages as me?", answer: "Nothing goes out in your name without your OK. You decide what it can answer on its own and what it needs to pass to a person." },
+    { question: "Will we have to change software?", answer: "We start with your existing CRM, inbox and calendar. We check what each tool supports before we propose a build." },
+    { question: "What if the audit finds less than five hours?", answer: "If we can't identify at least five hours of work you could save each week, you don't pay for the AI Audit." },
   ];
 
   /* Illustrative engagement report — same artifact language as the brand's
      LinkedIn report concept. Numbers are deliberately generic. */
   const scorecard = [
     { area: "Lead follow-up", before: "F", tone: "f", after: "A+" },
-    { area: "Invoicing & chasing", before: "D", tone: "d", after: "A+" },
+    { area: "After-hours inquiries", before: "D", tone: "d", after: "A+" },
     { area: "Scheduling", before: "C", tone: "c", after: "A" },
     { area: "Reporting", before: "D", tone: "d", after: "A" },
   ];
@@ -35,53 +36,38 @@
     {
       day: "Day 0",
       title: "Scoping call",
-      copy: "30 minutes. You describe how the business runs; we ask the engineering questions. Free either way.",
-      pay: "$0",
+      copy: "Walk us through one task, from the first email to the last update in your CRM.",
     },
     {
       day: "Day 1",
       title: "Scope signed, build starts",
-      copy: "Written scope: included, excluded, timeline, fixed price. If it doesn't make sense, walk away having paid nothing.",
-      pay: "40%",
+      copy: "We agree on what the first release includes, what it costs and how you'll test it.",
     },
     {
       day: "Day ~10",
       title: "Mid-build demo",
-      copy: "Demos every few days along the way. The second payment lands only after you've seen it working — not before.",
-      pay: "30%",
+      copy: "Your team tries a working version. We adjust it around the exceptions you see in a real week.",
     },
     {
       day: "Day 21",
       title: "Release 1 ships",
-      copy: "Deployed, documented, handed off. Production-ready core — Releases 2 and 3 add depth once it's earning.",
-      pay: "30%",
+      copy: "We launch the first release, walk your team through it and hand over the code and documentation.",
     },
   ];
 </script>
 
 <Seo
-  title="Kwantum Tech | SaaS & AI Tools for Your Small Business"
-  description="Custom software and AI Tools for your small business — answering leads, booking appointments, and following up."
-  image="/assets/og/og-home.png"
-  keywords={[
-    "software engineering firm",
-    "SaaS for small business",
-    "AI Tools",
-    "small business automation",
-    "custom web development",
-    "custom mobile app development",
-    "AI Audit",
-  ]}
-  schema={[organizationSchema, websiteSchema, professionalServiceSchema]}
+  schema={[organizationSchema, websiteSchema, professionalServiceSchema, faqSchema(faqs)]}
 />
 
 <svelte:head>
+  <link rel="preload" as="image" href="/assets/images/sunset-960.avif" type="image/avif" media="(max-width: 580px)" fetchpriority="high" />
   <link
     rel="preload"
     as="image"
     href="/assets/images/hero-sunset-glass-mobile.avif"
     type="image/avif"
-    media="(max-width: 760px)"
+    media="(min-width: 581px) and (max-width: 760px)"
     fetchpriority="high"
   />
   <link
@@ -102,15 +88,16 @@
     <SunsetHero variant={theme} />
   {/if}
 
-  <!-- ══ 2 · PROOF — tone: paper ══ -->
+  {#snippet auditReport()}
   <section class="proof" aria-labelledby="proof-title">
     <div class="proof__inner">
       <header class="proof__head" use:reveal>
         <p class="eyebrow proof__eyebrow">The AI Audit</p>
         <h2 id="proof-title">Every AI Audit ends in a report like this.</h2>
         <p class="proof__lead">
-          45 minutes of your time going in, a written scorecard coming out. No
-          adjectives — the numbers carry the argument.
+          In 45 minutes, we trace a missed call, a late reply or a no-show through
+          your week. We multiply the time each task takes by how often it happens.
+          Your Efficiency Scorecard shows where to start.
           <a class="proof__link" href="/audit">About the AI Audit →</a>
         </p>
       </header>
@@ -152,80 +139,64 @@
     </div>
   </section>
 
-  <!-- ══ 3 · SERVICES — tone: dark panel ══ -->
+  {/snippet}
+
   <section class="services" id="services" aria-labelledby="services-title">
     <div class="services__inner">
       <header use:reveal>
-        <p class="eyebrow">What We Solve</p>
-        <h2 id="services-title">Elite challenges require elite execution.</h2>
+        <p class="eyebrow">Selected work &middot; South Florida</p>
+        <h2 id="services-title">Explore what we've built.</h2>
         <p class="services__lead">
-          Targeted builds and optimizations that deliver breakthrough
-          performance, flawless design, and absolute discretion.
+          We design and engineer digital products for Miami real estate teams and South Florida wellness businesses.
         </p>
       </header>
 
       <div class="services__grid" use:revealChildren={{ step: 100 }}>
         <article>
-          <span class="services__no">01</span>
-          <h3>Custom Mobile &amp; Web Apps</h3>
+          <PortfolioImage src="/assets/images/stage-coastal.webp" width="1600" height="1000" />
+          <span class="services__no">Real estate / Product demo</span>
+          <h3>CyberStage</h3>
           <p>
-            Custom-built applications that load instantly, look impeccable, and
-            keep your operations private.
+            A phone walkthrough becomes an interactive listing. Ask SPARK to restyle a Miami living room, then compare it with the original.
           </p>
-          <a class="services__link" href="/apps">
-            Scoped in writing · Release 1 in 21 days
+          <a class="services__link" href="/real-estate#cyberstage">
+            Try CyberStage
             <span class="services__arrows" aria-hidden="true"><i>→</i><i>→</i></span>
           </a>
         </article>
         <article>
-          <span class="services__no">02</span>
-          <h3>AI Customization</h3>
+          <PortfolioImage src="/assets/images/unio.webp" width="1440" height="900" />
+          <span class="services__no">Wellness / Website</span>
+          <h3>Unio Miami</h3>
           <p>
-            Custom AI Employees trained on your documents and workflows to cut
-            busywork and help your team focus on higher-value work.
+            A first look inside a wellness event in Wynwood. Meet the speakers, explore the space and follow the path to registration.
           </p>
-          <a class="services__link" href="/ai-agents">
-            Meet the AI Employees
+          <a class="services__link" href="/med-spa#unio">
+            Explore the website
             <span class="services__arrows" aria-hidden="true"><i>→</i><i>→</i></span>
           </a>
-        </article>
-        <article>
-          <span class="services__no">03</span>
-          <h3>Private &amp; Secure Tools</h3>
-          <p>
-            Discreet, fortified solutions for sensitive operations — from
-            finance and crypto to scheduling and proprietary workflows.
-          </p>
-        </article>
-        <article>
-          <span class="services__no">04</span>
-          <h3>Performance Overhauls</h3>
-          <p>
-            Transforming slow or legacy systems into high-speed, modern
-            infrastructure that meets the highest standards.
-          </p>
         </article>
       </div>
 
       <p class="services__industries" use:reveal>
-        <span class="services__industries-label">Industries</span>
-        {#each industries as ind, i}
-          {#if i > 0}<span class="hero__tick-sep" aria-hidden="true">/</span>{/if}
-          <span>{ind}</span>
-        {/each}
+        <span class="services__industries-label">Your project</span>
+        <span>Discover what we can build for you.</span>
+        <a class="services__link" href="/contact">Discuss a project &rarr;</a>
       </p>
     </div>
   </section>
+
+  {@render auditReport()}
 
   <!-- ══ 4 · PROCESS — tone: paper ══ -->
   <section class="process" aria-labelledby="process-title">
     <div class="process__inner">
       <header use:reveal>
-        <p class="eyebrow proof__eyebrow">How it runs</p>
-        <h2 id="process-title">Twenty-one days, four milestones, zero mystery.</h2>
+        <p class="eyebrow proof__eyebrow">Custom software</p>
+        <h2 id="process-title">Your first release in 21 days.</h2>
         <p class="process__lead">
-          The same engagement whatever we build for you — web apps, mobile
-          apps, custom software, workflow automations.
+          When the tools you use don't talk to each other, we build the missing
+          connection or a custom app for your team.
         </p>
       </header>
 
@@ -235,30 +206,27 @@
             <span class="process__day">{step.day}</span>
             <h3>{step.title}</h3>
             <p>{step.copy}</p>
-            <span class="process__pay" class:process__pay--zero={step.pay === "$0"}>{step.pay}</span>
           </li>
         {/each}
       </ol>
 
       <p class="process__more" use:reveal>
-        The full walkthrough — drawings, guarantee, and the working demo — is on
-        <a href="/apps">the Apps page</a>.
+        <a href="/apps">Explore the working app demo &rarr;</a>
       </p>
     </div>
   </section>
 
-  <!-- ══ 5 · AI AUDIT CTA — tone: void ══ -->
+  <Questions {faqs} />
   <section class="audit" aria-labelledby="audit-title">
     <div class="audit__inner">
       <div class="audit__copy" use:revealChildren={{ step: 100 }}>
-        <p class="eyebrow">New · AI Audit</p>
-        <h2 id="audit-title">Automate your <em class="audit__key">to-do list.</em></h2>
+        <p class="eyebrow">Founding AI Audit</p>
+        <h2 id="audit-title">Where does your <em class="audit__key">week go?</em></h2>
         <p>
-          The AI Audit finds repetitive tasks worth automating to make your
-          business more efficient — 45 minutes, one written plan, 5+ hours back
-          a week.
+          Spend 45 minutes with an engineer. If we don't find at least five hours
+          a week you could save, you don't pay.
         </p>
-        <a class="btn btn--solid" href="/audit#book">Get your AI Audit</a>
+        <a class="btn btn--solid" href="/audit#book">Book My AI Audit</a>
       </div>
       <div class="audit__stat" use:reveal={{ delay: 150 }}>
         <span class="audit__stat-label">Hours handed back</span>
@@ -269,18 +237,19 @@
   </section>
 </main>
 
-<MobileActionBar
-  href={theme === "original" ? calendly : "/audit#book"}
-  label={theme === "original" ? "Book a Strategy Call" : "Book My AI Audit"}
-/>
+<MobileActionBar href="/audit#book" label="Book My AI Audit" />
 
 <style>
   .page {
     background: var(--tone-void);
   }
 
-  .hero__tick-sep {
-    color: var(--green-soft);
+  .services__grid :global(img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.6;
+    object-fit: cover;
+    object-position: center 45%;
   }
 
   /* ═══ PROOF (paper) ═══ */
@@ -325,7 +294,8 @@
   }
 
   .proof__link {
-    display: block;
+    display: flex;
+    align-items: center;
     width: fit-content;
     margin-top: 0.8rem;
     color: var(--ink);
@@ -508,6 +478,7 @@
   }
 
   .services__grid article {
+    min-width: 0;
     position: relative;
     background: var(--tone-panel);
     padding: var(--sp-4);
@@ -562,6 +533,12 @@
     font-size: var(--text-sm);
     text-decoration: none;
     width: fit-content;
+  }
+
+  article .services__link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
   }
 
   /* two-arrow exchange: one exits right as the next enters from the left */
@@ -677,23 +654,6 @@
     font-size: var(--text-sm);
     line-height: 1.65;
     margin: 0 0 1rem;
-  }
-
-  .process__pay {
-    display: inline-grid;
-    place-items: center;
-    padding: 0.3rem 0.8rem;
-    border-radius: var(--btn-radius);
-    background: var(--chip-bg);
-    color: var(--chip-accent);
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-  }
-
-  .process__pay--zero {
-    background: transparent;
-    border: 1px solid var(--line-ink);
-    color: var(--ink-dim);
   }
 
   .process__more {
@@ -819,14 +779,12 @@
 
     .process__step {
       display: grid;
-      grid-template-columns: auto 1fr;
-      grid-template-areas: "day pay" "title title" "copy copy";
+      grid-template-areas: "day" "title" "copy";
       align-items: center;
       column-gap: 1rem;
     }
 
     .process__day { grid-area: day; }
-    .process__pay { grid-area: pay; justify-self: end; }
     .process__step h3 { grid-area: title; }
     .process__step p { grid-area: copy; margin: 0; }
   }
@@ -1021,10 +979,6 @@
     color: var(--accent-fuchsia);
   }
 
-  :global([data-theme="light"]) .hero__tick-sep {
-    color: var(--accent-cyan);
-  }
-
   /* Process: luminous sunset wash + frosted glass timeline steps */
   :global([data-theme="light"]) .process {
     background: var(--light-ground-a);
@@ -1083,19 +1037,6 @@
 
   :global([data-theme="light"]) .process__day {
     color: var(--accent-fuchsia);
-  }
-
-  :global([data-theme="light"]) .process__pay {
-    background: linear-gradient(135deg, rgb(196 40 116 / 0.10) 0%, rgb(255 186 116 / 0.16) 100%);
-    color: #a61d60;
-    border: 1px solid rgb(196 40 116 / 0.34);
-    border-radius: 2px;
-  }
-
-  :global([data-theme="light"]) .process__pay--zero {
-    background: rgb(255 255 255 / 0.72);
-    border: 1px solid rgb(11 158 150 / 0.34);
-    color: #067871;
   }
 
   /* Closing AI Audit band + frosted glass turquoise stat card */

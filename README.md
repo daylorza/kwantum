@@ -1,7 +1,7 @@
 # Kwantum Tech
 
 Home of **Kwantum Tech**, the flagship site for **Kwantum Consulting LLC** —
-SvelteKit 5 on Netlify, with a serverless contact API. The site is the product
+SvelteKit 2 and Svelte 5 on Netlify, with a serverless contact API. The site is the product
 demo: every decision below is measured, not eyeballed. Read this before undoing
 anything.
 
@@ -10,10 +10,45 @@ anything.
 ```bash
 npm install
 npm run dev        # vite dev (honours $PORT)
-npm run build      # production build (adapter-netlify, Node 20 — see .nvmrc)
+npm run build      # production build (adapter-netlify, Node 22)
+npm run preview -- --port 53711
+node scripts/check-site.mjs  # in a second terminal
 ```
 
-## Design system (locked)
+Keep individual names and direct inboxes out of public pages, structured
+data and `llms.txt`. Link to `/contact` for inquiries and privacy requests.
+Filter Netlify function logs for `conversion` to count `contact_click`,
+`calendly_click` and `audit_submit`. Audit inquiries count only after the
+email provider accepts the message. A booking click is not a booked call.
+
+The $249 AI Audit uses hosted Stripe Checkout when configured. The inquiry
+form remains available. See the [Stripe setup checklist](STRIPE_INTEGRATION_TODO.md)
+for sandbox testing, verified webhooks, Calendly scheduling and the live gate.
+
+## SPARK studio guide
+
+Set `META_API_KEY` in the local untracked `.env` and restart the server to
+enable Muse Spark 1.3. Never use a `PUBLIC_` key. Without a key, or if the
+provider is unavailable, SPARK labels its built-in English and Spanish
+answers as guided mode. Both modes can operate the local room and front
+desk demos. Try “Show me something more minimal” or “Ver la sala costera”.
+
+`POST /api/spark` accepts a same-origin JSON message (500 characters),
+the public page, language, selected style and up to three recent turns.
+No forms, provider responses or messages are logged by the handler.
+The limiter allows 12 requests per minute per address per warm instance.
+Set a provider spending limit or shared edge quota before enabling live
+traffic; separate Netlify instances do not share in-memory counters.
+`node --test scripts/spark.test.mjs` exercises the guide without a paid call.
+
+## Design system
+
+Light (default) uses sunset glass; Dark uses midnight glass. The footer
+switcher also offers Original. Use the theme tokens in `src/app.css`; the
+black/green/mint palette, glow limits and legacy tone maps below apply to
+**Original only**, not to Light or Dark.
+
+### Original theme only
 
 The brand triad is **locked** — never add colors
 (canonical spec: `Kwantum LinkedIn design system/CLAUDE.md`):
@@ -26,7 +61,7 @@ The brand triad is **locked** — never add colors
 
 Derived tones: `--tone-panel #050a06` (elevated dark), `--tone-paper #f2f8f1`
 (light bands, ink text `#0b130d`). **Green never sits on white** — on paper,
-green metrics live on black chips (`.grade--pass`, `.process__pay`).
+green metrics live on black chips (`.grade--pass`).
 
 **Type**: Space Grotesk (display, wght ≤700 — heavier synthesizes), Raleway
 (body), Share Tech Mono (labels/eyebrows/metrics). All self-hosted via
@@ -37,7 +72,7 @@ page: the logo, one highlighted headline word, the primary CTA.
 
 ### Tone maps (no two dark sections adjacent — keep these sequences)
 
-- **Home**: hero (void+video) → proof report (paper) → services (panel) →
+- **Home**: hero (void+video) → selected work (panel) → proof report (paper) →
   process (paper) → AI-audit CTA (void) → footer (chrome)
 - **/ai-audit**: hero (void, white report artifact) → trust strip → ladder
   (paper) → problem (panel) → how (paper) → final CTA (void)
@@ -56,15 +91,35 @@ assets/          source art  — hand-managed, NEVER served
 static/assets/   GENERATED   — never edited by hand (static/ ≡ public/)
 ```
 
-`scripts/media.py` is the only writer of `static/assets/` and rebuilds
-**byte-identically** — prove it any time:
+`scripts/media.py` rebuilds the terrain, icons, OG and med spa exports without
+removing the separately produced hero art. Use Pillow, ImageMagick and ffmpeg.
+`node scripts/og.mjs` refreshes the social cards with Chrome and ImageMagick.
 
 ```bash
-scripts/.venv/bin/python scripts/media.py --verify   # → "byte-identical: 16 files match"
+scripts/.venv/bin/python scripts/media.py --verify
 ```
 
-Every crop, grade, and encode setting lives in that script with a comment
-explaining why. Highlights:
+`python3 scripts/villa.py` cuts the blue-hour shot of the local unserved
+`assets/video/glass-house-master.mp4` into a 10-second silent loop (1440x1080 and 960x720) and
+extracts its JPEG poster. Run `scripts/media.py` next to rebuild the other
+formats and `node scripts/og.mjs` for sharing cards. `VideoPanel` waits for
+poster decode and visibility, and leaves motion off for reduced motion or
+data saver. The mobile and desktop controls pause the tour.
+
+`assets/images/hero-med-spa.jpeg` is the 2560x1600 wellness master.
+`scripts/media.py` keeps the entire frame for desktop and crops around
+the desk and pendant lights for phones. Run `node scripts/og.mjs` after
+regenerating the hero. Previous concepts live in `assets/images/alternates/`.
+
+The stage WebPs are 1600px exports of the
+source frame and four styles for CyberStage demo `lst_8c01f992609d`.
+`unio.webp` is a capture of the Unio Miami website preview. These portfolio
+images are local snapshots, not requests to third-party apps at runtime.
+`scripts/media.py` also derives the 880px mobile AVIFs from those WebPs.
+`PortfolioImage` starts loading 240px before the viewport; keep hero
+images outside this component so the browser can prioritize them immediately.
+
+Original-theme terrain:
 
 - Hero loop: forward-only, last second cross-dissolved into the first
   (palindromes read as a glitch). Grade baked into the encode
@@ -94,7 +149,10 @@ stylesheets and every reveal sticks at 0 without the JS mirror.
 (sticky-dock hand-off, scrubbed timeline) is the concrete reason; SvelteKit
 code-splits it away from every other route. Don't add it elsewhere.
 
-The one looping animation per page: the logo caret (plus ambient media).
+The glass panels and the after-hours desk use `heroSequence.svelte.js`.
+Each illustration has one clock and a pause control. Leaving the viewport
+or switching tabs suspends playback; reduced motion and data saver show
+the completed example. The logo caret only blinks in Original.
 
 ## Measured results (2026-08-19)
 

@@ -7,3 +7,5 @@ http://www.kwantumtech.com/* https://kwantumtech.com/:splat 301!
 /web-apps-v2  /apps   301
 /apps-v2      /apps   301
 /ai-audit     /audit  301
+/wellness     /med-spa    301
+/ai-employees /ai-agents  301

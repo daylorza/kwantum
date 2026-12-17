@@ -16,7 +16,7 @@
     <h2 id="services">Website and services</h2>
     <p>
       Our website provides information about our AI audits, custom software, automations,
-      and AI employees, and lets you contact us or schedule a call. Information on the
+      and AI Employees, and lets you contact us or schedule a call. Information on the
       website is general information and is not a binding project proposal or a guarantee
       of results.
     </p>
@@ -54,8 +54,7 @@
         confirming your opt-out, then stop texting unless you choose to opt in again.
       </li>
       <li>
-        Reply HELP for help, or email
-        <a href="mailto:hello@kwantumtech.com">hello@kwantumtech.com</a>.
+        Reply HELP for help, or <a href="/contact">contact our team</a>.
       </li>
       <li>Carriers are not liable for delayed or undelivered messages.</li>
     </ul>
@@ -86,7 +85,7 @@
       permitted by law, the website and services are provided "as is" and "as available,"
       without warranties of any kind, express or implied. This includes implied warranties
       of merchantability, fitness for a particular purpose, and non-infringement. We do
-      not guarantee uninterrupted access, error-free operation, or particular business
+      not guarantee uninterrupted access, operation without errors, or particular business
       results. AI outputs may contain errors and should be reviewed before you rely on them.
     </p>
   </section>
@@ -124,9 +123,6 @@
 
   <section aria-labelledby="contact">
     <h2 id="contact">Contact us</h2>
-    <p>
-      Kwantum Tech · Miami, Florida<br />
-      Email: <a href="mailto:hello@kwantumtech.com">hello@kwantumtech.com</a>
-    </p>
+    <p><a href="/contact">Ask our team about these terms</a>.</p>
   </section>
 </LegalPage>

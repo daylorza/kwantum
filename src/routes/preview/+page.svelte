@@ -50,13 +50,13 @@
 </script>
 
 <Seo
+  noindex
   title="3D Revolving Glass Preview | Kwantum Tech"
   description="Interactive Three.js 3D revolving glass hero prototype for Kwantum Tech."
   image="/assets/og/og-home.png"
 />
 
 <svelte:head>
-  <meta name="robots" content="noindex, nofollow" />
   <link
     rel="preload"
     as="image"
@@ -296,12 +296,6 @@
     text-shadow: 0 1px 14px rgb(16 10 8 / 0.38);
   }
 
-  @media (min-width: 1180px) {
-    .sunset-sub {
-      white-space: nowrap;
-    }
-  }
-
   .sunset-action {
     display: flex;
     flex-direction: column;
@@ -469,7 +463,6 @@
     align-items: center;
     gap: 0.36rem;
     border-radius: 1px;
-    white-space: nowrap;
   }
 
   .revolver-arrow { font-size: 1rem; line-height: 1; padding: 0.3rem 0.54rem; }

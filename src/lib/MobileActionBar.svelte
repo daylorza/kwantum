@@ -26,8 +26,13 @@
 
     const ends = document.querySelectorAll(retract);
     if (ends.length) {
+      const visibleEnds = new Set();
       const endIo = new IntersectionObserver((entries) => {
-        nearEnd = entries.some((e) => e.isIntersecting);
+        for (const entry of entries) {
+          if (entry.isIntersecting) visibleEnds.add(entry.target);
+          else visibleEnds.delete(entry.target);
+        }
+        nearEnd = visibleEnds.size > 0;
       });
       ends.forEach((el) => endIo.observe(el));
       ios.push(endIo);
@@ -54,7 +59,7 @@
       right: 0;
       bottom: 0;
       z-index: 30;
-      padding: 0.75rem var(--gutter) calc(0.75rem + env(safe-area-inset-bottom));
+      padding: 0.75rem 5.2rem calc(0.75rem + env(safe-area-inset-bottom)) var(--gutter);
       background: var(--surface-glass);
       backdrop-filter: blur(18px) saturate(1.4);
       -webkit-backdrop-filter: blur(18px) saturate(1.4);

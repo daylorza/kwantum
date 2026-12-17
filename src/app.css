@@ -140,7 +140,7 @@
 
   /* ── Motion ── */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-reveal: 1.2s;
+  --dur-reveal: 0.55s;
   --dur-micro: 0.25s;
   --travel: 18px;
 }
@@ -285,7 +285,7 @@ html {
   scroll-behavior: smooth;
 }
 
-section#book {
+section#book, #room, #spark, #agents {
   scroll-margin-top: 5.5rem;
 }
 
@@ -316,6 +316,16 @@ h1, h2, h3 {
 img, video { max-width: 100%; height: auto; }
 
 /* ── Accessibility chrome ─────────────────────────────────────────────── */
+
+:where(.skip-link, .site-header a, .site-header button, .site-footer a,
+  .footer__theme-btn, form input:not([type="hidden"]), form select, main a) {
+  min-height: 48px;
+}
+
+:where(.site-nav__link, .process__more a, .ladder__link a, .agents h3 a) {
+  display: inline-flex;
+  align-items: center;
+}
 
 .skip-link {
   position: absolute;
@@ -906,6 +916,12 @@ img, video { max-width: 100%; height: auto; }
   transform: translateY(calc((1 - var(--p)) * var(--travel)));
   transition: opacity var(--dur-reveal) var(--ease-out),
               transform var(--dur-reveal) var(--ease-out);
+}
+
+[data-reveal]:focus-within {
+  opacity: 1;
+  transform: none;
+  transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

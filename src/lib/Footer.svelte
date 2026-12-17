@@ -21,20 +21,22 @@
           <span class="footer__word"><strong>KWANTUM</strong> <span>TECH</span></span>
         </a>
       {/if}
-      <p>Custom software, AI Tools, AI Employees, and secure digital systems for ambitious teams.</p>
+      <p>A Miami digital studio for real estate and wellness.</p>
     </div>
 
     <nav class="footer__nav" aria-label="Footer navigation">
       <div>
         <h3>Explore</h3>
         <a href="/">Home</a>
-        <a href="/apps">SaaS &amp; Apps</a>
+        <a href="/#services">Selected work</a>
         <a href="/real-estate">Real Estate</a>
+        <a href="/med-spa">Med Spas &amp; Wellness</a>
       </div>
       <div>
-        <h3>AI Tools</h3>
+        <h3>Services</h3>
         <a href="/ai-agents">AI Employees</a>
         <a href="/audit">AI Audit</a>
+        <a href="/apps">Custom Software</a>
       </div>
       <div>
         <h3>Connect</h3>
@@ -69,7 +71,7 @@
       </div>
     </div>
 
-    <span>Built for ambitious teams <b aria-hidden="true">✦</b></span>
+    <span>Miami, Florida <b aria-hidden="true">✦</b></span>
   </div>
 </footer>
 
@@ -179,9 +181,10 @@
   }
 
   .footer__nav a {
-    display: block;
+    display: flex;
+    align-items: center;
+    min-width: 48px;
     width: fit-content;
-    margin: 0.7rem 0;
     font-size: var(--text-sm);
     color: var(--text-dim);
     text-decoration: none;
@@ -210,6 +213,7 @@
 
   .footer__theme {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.55rem;
   }
@@ -240,6 +244,7 @@
 
   .footer__theme-btn {
     display: inline-flex;
+    min-width: 48px;
     align-items: center;
     gap: 0.34rem;
     padding: 0.24rem 0.52rem;

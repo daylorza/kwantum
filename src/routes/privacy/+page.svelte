@@ -9,7 +9,7 @@
   <p>
     Kwantum Tech is based in Miami, Florida. This Privacy Policy explains how we handle
     personal information when you visit our website, contact us, or use our services.
-    For privacy questions, email <a href="mailto:hello@kwantumtech.com">hello@kwantumtech.com</a>.
+    For privacy questions, <a href="/contact">contact our team</a>.
   </p>
 
   <section aria-labelledby="information">
@@ -27,12 +27,25 @@
     </p>
   </section>
 
+  <section id="spark" aria-labelledby="spark-privacy-title">
+    <h2 id="spark-privacy-title">SPARK studio guide</h2>
+    <p>
+      If you send a chat message, our server may share it, recent conversation
+      context, the page and the selected demo style with Meta to generate a reply.
+      Guided answers can also come from our own site content. We keep the
+      conversation in page memory, not a Kwantum chat database. Clear the chat
+      or reload to remove that local history. We temporarily use the connection
+      address to limit requests. Please leave personal, medical and confidential
+      information out of chat. The guide cannot book appointments or take payments.
+    </p>
+  </section>
+
   <section aria-labelledby="use">
     <h2 id="use">How we use information</h2>
     <ul>
       <li>Respond to inquiries and provide customer support.</li>
       <li>Schedule calls and follow up on conversations you start with us.</li>
-      <li>Deliver our services, including AI audits, custom software, automations, and AI employees.</li>
+      <li>Deliver our services, including AI Audits, custom software, automations, and AI Employees.</li>
       <li>Operate, secure, and improve our website and services.</li>
       <li>Understand interest in our services and meet our legal obligations.</li>
     </ul>
@@ -49,8 +62,7 @@
     </p>
     <p>
       Message frequency varies. Message and data rates may apply. Reply STOP to opt out
-      or HELP for help. You can also email
-      <a href="mailto:hello@kwantumtech.com">hello@kwantumtech.com</a> for assistance.
+      or HELP for help. You can also <a href="/contact">contact us</a> for assistance.
       Consent to receive texts is optional and is not a condition of purchasing services.
     </p>
     <p>No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. All the above categories exclude text messaging originator opt-in data and consent; this information will not be shared with any third parties.</p>
@@ -63,10 +75,15 @@
     <p>
       We use providers for phone and SMS delivery, email, website hosting, scheduling,
       security, and website analytics to operate our services, never to sell your data.
-      These include Netlify for hosting, Resend for contact form email delivery,
+      These include Netlify for hosting, Resend for contact and scheduling emails,
       Cloudflare Turnstile for spam protection, and Apollo for website visitor analytics.
       If you book a call through our scheduling link, Calendly processes the information
       you submit there under its own privacy policy.
+    </p>
+    <p>
+      Stripe processes AI Audit payments on its hosted checkout page. We use your
+      checkout email and payment status to confirm your purchase and send scheduling
+      instructions. We do not receive your full card number.
     </p>
     <p>
       We provide service providers only the information needed to perform their work for
@@ -87,6 +104,10 @@
       identify businesses interested in our services. Depending on the information
       available to Apollo, it may associate visits with a company or business contact.
       Learn more in <a href="https://www.apollo.io/privacy-policy">Apollo's Privacy Policy</a>.
+    </p>
+    <p>
+      We count clicks on booking and contact links and successful AI Audit inquiries.
+      These event counts do not include your email address or message.
     </p>
     <p>
       Our forms use Cloudflare Turnstile to distinguish people from automated traffic.
@@ -126,7 +147,7 @@
     <h2 id="choices">Access, corrections, and deletion</h2>
     <p>
       To request access to, correction of, or deletion of your personal information,
-      email <a href="mailto:hello@kwantumtech.com">hello@kwantumtech.com</a>.
+      use our <a href="/contact">contact form</a>.
       We may need to verify your identity before completing a request. We will respond
       as required by applicable law and explain if we need to retain certain records
       for legal or legitimate business reasons.
@@ -153,9 +174,6 @@
 
   <section aria-labelledby="contact">
     <h2 id="contact">Contact us</h2>
-    <p>
-      Kwantum Tech · Miami, Florida<br />
-      Email: <a href="mailto:hello@kwantumtech.com">hello@kwantumtech.com</a>
-    </p>
+    <p><a href="/contact">Send a privacy question or request</a>.</p>
   </section>
 </LegalPage>

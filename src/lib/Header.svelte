@@ -5,25 +5,16 @@
   import { page } from "$app/stores";
   import { themeState } from "$lib/theme.svelte.js";
 
-  const calendly = "https://calendly.com/kwantumconsulting/30min";
-
-  const originalLinks = [
-    { href: "/", label: "Home" },
-    { href: "/audit", label: "Audit" },
-    { href: "/apps", label: "Apps" },
-    { href: "/ai-agents", label: "AI Employees" },
-    { href: "/contact", label: "Contact" },
-  ];
-
   const aiToolsLinks = [
-    { href: "/ai-agents", label: "AI Employees", note: "24/7 automation" },
+    { href: "/ai-agents", label: "AI Employees", note: "Roles & examples" },
     { href: "/audit", label: "AI Audit", note: "Workflow scorecard" },
+    { href: "/apps", label: "Custom Software", note: "Web & mobile apps" },
   ];
 
-  const redesignLinks = [
-    { href: "/apps", label: "SaaS & Apps" },
-    { id: "ai-tools", label: "AI Tools", children: aiToolsLinks },
+  const activeLinks = [
     { href: "/real-estate", label: "Real Estate" },
+    { href: "/med-spa", label: "Med Spas & Wellness" },
+    { id: "ai-tools", label: "AI Employees", children: aiToolsLinks },
     { href: "/contact", label: "Contact" },
   ];
 
@@ -61,7 +52,7 @@
 
   let currentPath = $derived($page.url.pathname);
   let isHome = $derived(
-    currentPath === "/" || currentPath === "/preview" || currentPath === "/real-estate"
+    ["/", "/preview", "/real-estate", "/med-spa", "/haven"].includes(currentPath)
   );
   let isAiToolsActive = $derived(
     aiToolsLinks.some((child) => currentPath === child.href)
@@ -70,7 +61,6 @@
   let isOriginal = $derived(theme === "original");
   let isRedesign = $derived(!isOriginal);
   let isHeroOverlay = $derived(isRedesign && isHome && !scrolled);
-  let activeLinks = $derived(isOriginal ? originalLinks : redesignLinks);
 
   function handleWindowClick(e) {
     if (aiToolsOpen && !(e.target instanceof Element && e.target.closest(".nav-dropdown"))) {
@@ -123,7 +113,6 @@
         {/if}
 
         {#if link.children}
-          <!-- Hoverable & clickable AI Tools dropdown -->
           <div
             class="nav-dropdown"
             role="presentation"
@@ -140,7 +129,8 @@
               aria-controls="desktop-ai-tools-submenu"
               onclick={(e) => {
                 e.stopPropagation();
-                aiToolsOpen = !aiToolsOpen;
+                if (e.detail && matchMedia("(hover: hover)").matches) openAiTools();
+                else aiToolsOpen = !aiToolsOpen;
               }}
             >
               <span>{link.label}</span>
@@ -154,7 +144,7 @@
                 id="desktop-ai-tools-submenu"
                 class="theme-submenu nav-dropdown__menu"
                 role="menu"
-                aria-label="AI Tools"
+                aria-label="AI Employees"
               >
                 {#each link.children as child}
                   <a
@@ -188,14 +178,14 @@
       {/each}
 
       {#if isOriginal}
-        <a class="site-nav__cta" href={calendly} target="_blank" rel="noopener">
-          Book a Call
+        <a class="site-nav__cta" href="/audit#book">
+          Book My AI Audit
         </a>
       {/if}
     </nav>
 
     {#if isRedesign}
-      <a class="sunset-cta" href="/audit#book">Book an AI Audit</a>
+      <a class="sunset-cta" href="/audit#book">Book My AI Audit</a>
     {/if}
 
     <button
@@ -278,17 +268,15 @@
 
       {#if isRedesign}
         <a class="mobile-nav__cta mobile-nav__cta--redesign" href="/audit#book" onclick={closeAll}>
-          Book an AI Audit
+          Book My AI Audit
         </a>
       {:else}
         <a
           class="mobile-nav__cta"
-          href={calendly}
-          target="_blank"
-          rel="noopener"
+          href="/audit#book"
           onclick={closeAll}
         >
-          Book a Call
+          Book My AI Audit
         </a>
       {/if}
     </nav>
@@ -406,7 +394,7 @@
     color: var(--black);
   }
 
-  /* ── Desktop Dropdown (AI Tools) ── */
+  /* ── Desktop dropdown ── */
   .nav-dropdown {
     position: relative;
     display: inline-flex;
@@ -585,7 +573,6 @@
     line-height: 1;
     --brand-bold-color: #fbf7f0;
     --brand-thin-color: rgb(248 243 236 / 0.88);
-    --brand-caret-color: rgb(248 243 236 / 0.7);
   }
 
   .sunset-brand__mark {
@@ -659,7 +646,6 @@
   .site-header--light-surface .sunset-brand {
     --brand-bold-color: #191412;
     --brand-thin-color: rgb(25 20 18 / 0.78);
-    --brand-caret-color: var(--green);
   }
 
   .site-header--light-surface .sunset-brand__mark {
@@ -727,8 +713,8 @@
     flex-direction: column;
     justify-content: center;
     gap: 5px;
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
     padding: 10px;
     background: transparent;
     border: 1px solid var(--line-strong);
@@ -785,6 +771,8 @@
 
   /* ── Mobile dropdown panel ── */
   .mobile-nav {
+    max-height: calc(100dvh - 5rem);
+    overflow-y: auto;
     display: none;
     position: absolute;
     top: 100%;
@@ -943,7 +931,7 @@
   }
 
   /* ── Breakpoints ── */
-  @media (max-width: 1020px) {
+  @media (max-width: 1120px) {
     .site-header--redesign .site-header__inner {
       grid-template-columns: 1fr auto;
       padding-top: 0.8rem;
@@ -965,7 +953,7 @@
     }
   }
 
-  @media (max-width: 880px) {
+  @media (max-width: 1120px) {
     .site-header__inner {
       padding-top: 0.8rem;
       padding-bottom: 0.8rem;

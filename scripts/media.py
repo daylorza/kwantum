@@ -8,8 +8,8 @@ Two trees, and the split is enforced:
                      (static/ is SvelteKit's public dir; everything in it
                       is served verbatim at /assets/...)
 
-This script is the ONLY thing that writes into static/assets/. It must
-rebuild byte-identically: run `python3 scripts/media.py --verify` to
+This script owns terrain, wellness, icons and OG exports. It must
+rebuild those byte-identically: run `python3 scripts/media.py --verify` to
 regenerate into a temp dir and diff sha256 hashes against the committed
 tree. Determinism choices are commented inline (threads=1, bitexact,
 no metadata, fixed encoder settings).
@@ -24,7 +24,6 @@ Requirements:
 import argparse
 import hashlib
 import json
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -52,12 +51,6 @@ def resize(im: Image.Image, width: int) -> Image.Image:
     height = round(im.height * width / im.width)
     out = im.resize((width, height), Image.LANCZOS)
     return out.filter(UNSHARP)
-
-
-def save_png(im: Image.Image, dest: Path) -> None:
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    # optimize=True is deterministic in Pillow (fixed zlib strategy sweep).
-    im.save(dest, format="PNG", optimize=True)
 
 
 def save_webp(im: Image.Image, dest: Path, quality: int) -> None:
@@ -203,9 +196,9 @@ def build_og(out: Path, manifest: dict) -> None:
         im = Image.open(src).convert("RGB")
         assert im.size == (1200, 630), f"OG card {src.name} must be 1200x630"
         dest = out / "og" / src.name
-        # PNG (not JPEG): these cards are flat black fields with sharp neon
-        # type — PNG is both smaller and artifact-free on this content.
-        save_png(im, dest)
+        # Keep the optimized palette from scripts/og.mjs.
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(src.read_bytes())
         cards.append(f"/assets/og/{src.name}")
     manifest["og"] = cards
 
@@ -215,23 +208,44 @@ def build_og(out: Path, manifest: dict) -> None:
 # ---------------------------------------------------------------------------
 
 def build_icons(out: Path, manifest: dict) -> None:
-    """apple-touch-icon (180x180) from the 256px favicon master. iOS composites
-    its own rounded mask, so the icon ships square on the solid black field."""
-    src = Image.open(SRC / "images" / "favicon-256.png").convert("RGBA")
-    flat = Image.new("RGB", src.size, (0, 0, 0))
-    flat.paste(src, mask=src.getchannel("A"))
-    icon = resize(flat, 180)
-    save_png(icon, out / "apple-touch-icon.png")
+    # The approved iOS artwork is square, not the rounded browser favicon.
+    icon = SRC / "images/apple-touch-icon.png"
+    (out / icon.name).write_bytes(icon.read_bytes())
     manifest["appleTouchIcon"] = "/assets/apple-touch-icon.png"
 
 
+def build_wellness(out: Path) -> None:
+    master = SRC / 'images/hero-med-spa.jpeg'
+    # Keep the bay, chandelier and desk together in the 4:5 phone crop.
+    for name, framing in [
+        ('med-spa', ['-resize', '1920x']),
+        ('med-spa-mobile', ['-crop', '1280x1600+920+0', '+repage', '-resize', '960x']),
+    ]:
+        for ext, quality in [('avif', 55), ('webp', 83), ('jpg', 83)]:
+            run(['magick', str(master), *framing, '-strip', '-quality', str(quality),
+                 str(out / f'images/{name}.{ext}')])
+
+
 def build(out: Path) -> dict:
-    if out.exists():
-        shutil.rmtree(out)  # generated tree: always rebuilt from zero
-    out.mkdir(parents=True)
+    # Preserve the commissioned hero posters, glass map and villa.py renders.
+    out.mkdir(parents=True, exist_ok=True)
     manifest: dict = {}
     build_video(out, manifest)
     build_posters(out, manifest)
+    build_wellness(out)
+    villa = OUT_DEFAULT / 'images/hero-real-estate-villa.jpg'
+    save_webp(Image.open(villa), out / 'images/hero-real-estate-villa.webp', 85)
+    for image, name, width, quality in [
+        (villa, 'hero-real-estate-villa', 1440, 58),
+        (villa, 'villa-1600', 960, 54),
+        (villa, 'hero-real-estate-villa-thumb', 880, 49),
+        (SRC / 'images/hero-med-spa.jpeg', 'med-spa-thumb', 880, 49),
+        (SRC / 'images/hero-sunset-glass-mobile.jpeg', 'sunset-960', 960, 53),
+        *((OUT_DEFAULT / f'images/{name}.webp', f'{name}-small', 880, 58)
+          for name in ('stage-original', 'stage-coastal', 'stage-modern', 'stage-minimal', 'stage-2142', 'unio')),
+    ]:
+        run(['magick', str(image), '-resize', f'{width}x', '-strip', '-quality', str(quality),
+             str(out / f'images/{name}.avif')])
     build_og(out, manifest)
     build_icons(out, manifest)
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
@@ -257,10 +271,10 @@ def main() -> None:
             fresh_root = Path(td) / "assets"
             build(fresh_root)
             fresh = tree_hashes(fresh_root)
-        if committed == fresh:
+        if all(committed.get(k) == digest for k, digest in fresh.items()):
             print(f"byte-identical: {len(fresh)} files match")
         else:
-            all_keys = sorted(set(committed) | set(fresh))
+            all_keys = sorted(fresh)
             for k in all_keys:
                 if committed.get(k) != fresh.get(k):
                     print(f"MISMATCH {k}: {committed.get(k, 'missing')[:12]} != "
