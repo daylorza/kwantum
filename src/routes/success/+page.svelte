@@ -4,6 +4,7 @@
 
   let { data } = $props();
   const paid = $derived(data.state === 'paid');
+  const livePaid = $derived(paid && data.sandbox === false);
   const pending = $derived(data.state === 'pending');
   const failed = $derived(data.state === 'failed');
 </script>
@@ -14,20 +15,33 @@
   <div class="handoff">
     <section>
       <p class="eyebrow">Kwantum Tech &middot; AI Audit</p>
-      {#if paid}
-        <h1>{data.sandbox ? 'Test checkout complete.' : 'Payment confirmed.'}</h1>
+      {#if livePaid}
+        <h1>You’re in. Let’s get to work.</h1>
+        <p>Your {auditPrice} payment is confirmed. Thank you for choosing Kwantum Tech.</p>
+        <h2>What happens next?</h2>
+        <ol>
+          <li>
+            <strong>Schedule your session.</strong>
+            {#if data.schedulingUrl}
+              Choose a time for your 45-minute session with an engineer. Calendly will confirm the appointment once you book.
+            {:else}
+              We’ll contact you by email to arrange your 45-minute session with an engineer.
+            {/if}
+          </li>
+          <li><strong>Bring one real workflow.</strong> Think of a repetitive task that takes too much of your team’s time.</li>
+          <li><strong>Get your Efficiency Scorecard.</strong> You’ll receive a personalized roadmap showing where AI can save you time.</li>
+        </ol>
+        {#if data.schedulingUrl}
+          <a class="btn btn--solid" href={data.schedulingUrl} rel="noreferrer">Choose my time</a>
+        {/if}
+      {:else if paid}
+        <h1>Test checkout complete.</h1>
         {#if data.schedulingUrl}
           <p>Choose a time for your 45-minute session with an engineer. Calendly will confirm the appointment once you book.</p>
-          {#if data.sandbox}
-            <p class="note">No charge was made. The calendar can still create a real appointment.</p>
-          {/if}
-          <a class="btn btn--solid" href={data.schedulingUrl} rel="noreferrer">
-            {data.sandbox ? 'Preview calendar' : 'Choose my time'}
-          </a>
-        {:else if data.sandbox}
-          <p>This was a test. You weren’t charged and no appointment was booked.</p>
+          <p class="note">No charge was made. The calendar can still create a real appointment.</p>
+          <a class="btn btn--solid" href={data.schedulingUrl} rel="noreferrer">Preview calendar</a>
         {:else}
-          <p>Thank you for choosing Kwantum Tech. We’ll email you at the address you used at checkout to schedule your 45-minute AI Audit.</p>
+          <p>This was a test. You weren’t charged and no appointment was booked.</p>
         {/if}
       {:else if failed}
         <h1>Payment didn’t go through.</h1>
@@ -49,9 +63,13 @@
         <h2>AI Audit</h2>
         <dl>
           <div><dt>Session</dt><dd>45 minutes</dd></div>
-          <div><dt>{paid && !data.sandbox ? 'Paid' : 'Audit fee'}</dt><dd>{auditPrice} USD</dd></div>
+          <div><dt>{livePaid ? 'Paid' : 'Audit fee'}</dt><dd>{auditPrice} USD</dd></div>
         </dl>
-        <p>Bring one recent inquiry. We’ll trace the work from first contact to booking and turn it into your Efficiency Scorecard.</p>
+        {#if livePaid}
+          <p><strong>Our guarantee:</strong> If we can’t identify at least five hours of savings per week, we’ll refund your full {auditPrice}.</p>
+        {:else}
+          <p>Bring one recent inquiry. We’ll trace the work from first contact to booking and turn it into your Efficiency Scorecard.</p>
+        {/if}
       </div>
     </aside>
   </div>
@@ -83,6 +101,11 @@
   }
   section p:not(.eyebrow) { font-size: var(--text-lg); max-width: 41ch; line-height: 1.6; }
   section p.note { font-size: var(--text-sm); }
+  section h2 { margin-top: var(--sp-4); font-size: var(--text-xl); }
+  ol { margin: var(--sp-2) 0 0; padding-inline-start: var(--sp-3); }
+  li + li { margin-top: var(--sp-2); }
+  li::marker { font-family: var(--font-mono); }
+  strong, li::marker { color: var(--text-hi); }
   .btn { margin: var(--sp-2) var(--sp-3) 0 0; }
   .help { display: inline-block; color: var(--text); line-height: 3; text-underline-offset: 5px; }
   aside {
