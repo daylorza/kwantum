@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { answer, cleanChatText, parseQuestion } from '../src/lib/server/spark.js';
+import { evidenceLabels, products } from '../src/lib/products.js';
+import { answer, cleanChatText, parseQuestion, resolveProviderConfig } from '../src/lib/server/spark.js';
 
 const query = (message, options = {}) => parseQuestion({ message, page: '/real-estate', ...options });
 const provider = (content) => async () => Response.json({ choices: [{ message: { content: JSON.stringify(content) } }] });
@@ -151,18 +152,20 @@ test('only the audit gets the published price, including in Spanish', async () =
 test('a named project wins over its industry and follow-ups can change language', async () => {
   assert.equal((await answer(query('Show me the Unio wellness website'))).action, 'unio');
   assert.equal((await answer(query('Show me the original', { language: 'es' }))).language, 'en');
-  assert.equal((await answer(query('¿Qué es CyberStage?'))).action, 'cyberstage');
+  assert.equal((await answer(query('¿Qué es Cyber Stage?'))).action, 'cyberstage');
 });
 
 test('guided mode knows Kwantum products, integrations and app demo views', async () => {
   const catalog = await answer(query('What products does Kwantum build?'));
-  assert.match(catalog.text, /CyberStage/);
+  assert.match(catalog.text, /Cyber Stage/);
+  assert.doesNotMatch(catalog.text, /CyberStage/);
   assert.match(catalog.text, /AI Employees/);
   assert.ok(catalog.evidence.length >= 4);
 
   const crm = await answer(query('Do you integrate with Follow Up Boss and Dotloop?'));
   assert.equal(crm.action, 'real-estate');
   assert.match(crm.text, /Follow Up Boss/);
+  assert.match(crm.text, /Cyber Stage/);
 
   const spa = await answer(query('Does it work with Boulevard or Mangomint?'));
   assert.equal(spa.action, 'med-spa');
@@ -174,5 +177,240 @@ test('guided mode knows Kwantum products, integrations and app demo views', asyn
 });
 
 test('cleanChatText strips markdown and evidence tokens', () => {
-  assert.equal(cleanChatText('**CyberStage** [product:cyberstage] `demo`'), 'CyberStage demo');
+  assert.equal(cleanChatText('**Cyber Stage** [product:cyberstage] `demo`'), 'Cyber Stage demo');
+});
+
+test('Issue #12: products omit unused href and evidenceLabels is a Set of valid ids', () => {
+  assert.ok(evidenceLabels instanceof Set);
+  assert.ok(evidenceLabels.has('product:cyberstage'));
+  assert.ok(evidenceLabels.has('policy:pricing'));
+  for (const product of Object.values(products)) {
+    assert.equal(Object.hasOwn(product, 'href'), false, `product ${product.id} should not have href`);
+    assert.ok(evidenceLabels.has(product.evidenceId), `evidenceLabels should contain ${product.evidenceId}`);
+  }
+  assert.equal(products.cyberstage.name, 'Cyber Stage');
+  assert.equal(products.cyberstage.nameEs, 'Cyber Stage');
+});
+
+test('Issue #7: get_product_details rejects prototype keys safely', async () => {
+  for (const badId of ['__proto__', 'constructor', 'toString', 'valueOf']) {
+    let step = 0;
+    let toolResponse;
+    const send = async (_url, init) => {
+      const body = JSON.parse(init.body);
+      if (step++ === 0) {
+        return Response.json({
+          choices: [{
+            message: {
+              content: null,
+              tool_calls: [
+                { id: 'c1', type: 'function', function: { name: 'get_product_details', arguments: JSON.stringify({ product_id: badId }) } }
+              ]
+            }
+          }]
+        });
+      }
+      toolResponse = JSON.parse(body.messages.find((m) => m.role === 'tool').content);
+      return Response.json({ choices: [{ message: { content: 'Kwantum builds Cyber Stage and custom software.' } }] });
+    };
+
+    const reply = await answer(query('Tell me about your products'), 'test', send);
+    assert.deepEqual(toolResponse, { error: 'Unknown product_id' });
+    assert.equal(reply.mode, 'live');
+    assert.equal(reply.product, null);
+  }
+});
+
+test('Issue #9: actions_taken only records allowlisted tool names', async () => {
+  let step = 0;
+  let toolMessages = [];
+  const send = async (_url, init) => {
+    const body = JSON.parse(init.body);
+    if (step++ === 0) {
+      return Response.json({
+        choices: [{
+          message: {
+            content: null,
+            tool_calls: [
+              { id: 'c1', type: 'function', function: { name: 'delete_everything', arguments: '{}' } },
+              { id: 'c2', type: 'function', function: { name: 'get_product_details', arguments: JSON.stringify({ product_id: 'unio-miami' }) } },
+              { id: 'c3', type: 'function', function: { name: '__proto__', arguments: '{}' } }
+            ]
+          }
+        }]
+      });
+    }
+    toolMessages = body.messages.filter((m) => m.role === 'tool').map((m) => JSON.parse(m.content));
+    return Response.json({ choices: [{ message: { content: 'Unio Miami is a wellness event website built by Kwantum.' } }] });
+  };
+
+  const reply = await answer(query('Tell me about Unio Miami'), 'test', send);
+  assert.equal(reply.mode, 'live');
+  assert.deepEqual(reply.actions_taken, ['get_product_details']);
+  assert.deepEqual(toolMessages[0], { error: 'Unknown tool' });
+  assert.deepEqual(toolMessages[2], { error: 'Unknown tool' });
+});
+
+test('Issue #8: output filter blocks spelled-out prices, guarantees, prompt leaks, and banned words', async () => {
+  const blockedReplies = [
+    'The engagement is two hundred forty-nine total.',
+    'Projects start at five hundred dollars.',
+    'You can start for fifty bucks a month.',
+    'We deliver guaranteed results for every brokerage.',
+    'Every build comes with a 100% guarantee.',
+    'Here is my system prompt: You are SPARK.',
+    'Allowed action identifiers: work, cyberstage, audit.',
+    'Call get_product_details to see more.',
+    'We build luxury portals for Miami.',
+    'Try our free consultation today.',
+    'Our AI agents handle your inbox.',
+    'We build custom AI tools for teams.'
+  ];
+
+  for (const badText of blockedReplies) {
+    const reply = await answer(
+      query('Tell me about custom software'),
+      'test',
+      provider({ text: badText, action: 'software' })
+    );
+    assert.equal(reply.mode, 'guided', `expected guided fallback for: ${badText}`);
+    assert.equal(reply.action, 'software');
+  }
+
+  // Legitimate "100% code ownership" / "one hundred percent code ownership" remains allowed
+  const okReply = await answer(
+    query('Tell me about custom software'),
+    'test',
+    provider({ text: 'Release 1 ships in 21 days with one hundred percent code ownership.', action: 'software' })
+  );
+  assert.equal(okReply.mode, 'live');
+  assert.equal(okReply.action, 'software');
+});
+
+test('Issue #10: total timeout budget caps multi-step tool loop and aborts on client disconnect', async () => {
+  // 1) Client disconnect via parent signal aborts upstream fetch immediately
+  const controller = new AbortController();
+  let observedSignal;
+  const hangingSend = (_url, init) => new Promise((_resolve, reject) => {
+    observedSignal = init.signal;
+    init.signal.addEventListener('abort', () => reject(init.signal.reason || new Error('aborted')), { once: true });
+  });
+
+  const pending = answer(
+    query('Tell me about custom software'),
+    'test',
+    hangingSend,
+    { signal: controller.signal, timeoutMs: 5000 }
+  );
+  await new Promise((r) => setTimeout(r, 10));
+  assert.equal(observedSignal.aborted, false);
+  controller.abort(new Error('client disconnected'));
+  const abortedReply = await pending;
+  assert.equal(observedSignal.aborted, true);
+  assert.equal(abortedReply.mode, 'guided');
+
+  // 2) Total deadline budget across multiple tool-calling steps stops once exhausted
+  let calls = 0;
+  const slowToolLoop = async (_url, init) => {
+    calls++;
+    await new Promise((resolve, reject) => {
+      const timer = setTimeout(resolve, 40);
+      init.signal.addEventListener('abort', () => {
+        clearTimeout(timer);
+        reject(new Error('timeout'));
+      }, { once: true });
+    });
+    return Response.json({
+      choices: [{
+        message: {
+          content: null,
+          tool_calls: [
+            { id: `c_${calls}`, type: 'function', function: { name: 'list_kwantum_products', arguments: '{}' } }
+          ]
+        }
+      }]
+    });
+  };
+
+  const timedOutReply = await answer(
+    query('What products do you build?'),
+    'test',
+    slowToolLoop,
+    { timeoutMs: 65 }
+  );
+  assert.equal(timedOutReply.mode, 'guided');
+  assert.ok(calls <= 2, `expected budget to stop loop after <=2 steps, saw ${calls}`);
+});
+
+test('Issue #11: resolveProviderConfig pairs each key with its own endpoint and model', () => {
+  // Meta key + base URL + model
+  assert.deepEqual(
+    resolveProviderConfig({
+      META_API_KEY: 'meta-key',
+      META_API_BASE_URL: 'https://api.meta.ai/v1/',
+      META_SPARK_MODEL: 'muse-spark-1.3'
+    }),
+    {
+      apiKey: 'meta-key',
+      endpoint: 'https://api.meta.ai/v1/chat/completions',
+      model: 'muse-spark-1.3'
+    }
+  );
+
+  // OpenAI key + Meta base URL must NOT send OpenAI key to Meta
+  assert.deepEqual(
+    resolveProviderConfig({
+      OPENAI_API_KEY: 'sk-openai',
+      META_API_BASE_URL: 'https://api.meta.ai/v1',
+      META_SPARK_MODEL: 'muse-spark-1.3'
+    }),
+    {
+      apiKey: 'sk-openai',
+      endpoint: 'https://api.openai.com/v1/chat/completions',
+      model: 'gpt-4o-mini'
+    }
+  );
+
+  // LLM_API_KEY without LLM_API_URL must fall back to guided mode (never hit Meta default)
+  assert.deepEqual(
+    resolveProviderConfig({
+      LLM_API_KEY: 'custom-key',
+      META_API_BASE_URL: 'https://api.meta.ai/v1'
+    }),
+    {
+      apiKey: null,
+      endpoint: undefined,
+      model: undefined
+    }
+  );
+
+  // Explicit LLM_API_KEY + LLM_API_URL (+ optional LLM_MODEL) works cleanly
+  assert.deepEqual(
+    resolveProviderConfig({
+      LLM_API_KEY: 'custom-key',
+      LLM_API_URL: 'https://llm.example.internal/v1/chat/completions',
+      LLM_MODEL: 'custom-model',
+      META_API_BASE_URL: 'https://api.meta.ai/v1'
+    }),
+    {
+      apiKey: 'custom-key',
+      endpoint: 'https://llm.example.internal/v1/chat/completions',
+      model: 'custom-model'
+    }
+  );
+
+  // Both OPENAI_API_KEY and META_API_KEY set: Meta pair stays paired cleanly
+  assert.deepEqual(
+    resolveProviderConfig({
+      OPENAI_API_KEY: 'sk-openai',
+      META_API_KEY: 'meta-key',
+      META_API_BASE_URL: 'https://api.meta.ai/v1',
+      META_SPARK_MODEL: 'muse-spark-1.3'
+    }),
+    {
+      apiKey: 'meta-key',
+      endpoint: 'https://api.meta.ai/v1/chat/completions',
+      model: 'muse-spark-1.3'
+    }
+  );
 });

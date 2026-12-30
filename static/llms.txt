@@ -6,7 +6,7 @@ Kwantum Tech (Kwantum Consulting LLC) focuses on Miami real estate teams and Sou
 
 ## Selected work
 
-- [CyberStage](https://kwantumtech.com/real-estate#cyberstage): Interactive AI staging software demo, not a live listing.
+- [Cyber Stage](https://kwantumtech.com/real-estate#cyberstage): Interactive AI staging software demo, not a live listing.
 - [Unio Miami](https://kwantumtech.com/med-spa#unio): Wellness event website, speaker program and registration journey.
 
 ## Services

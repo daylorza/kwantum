@@ -1,6 +1,18 @@
 <script>
+  import { onMount } from "svelte";
   import VideoPanel from "$lib/VideoPanel.svelte";
   import { reveal, revealChildren, tilt } from "$lib/motion.js";
+
+  let showExplore = $state(false);
+
+  onMount(() => {
+    const onScroll = () => {
+      showExplore = window.scrollY > 24;
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  });
 
   const capabilities = [
     "AI Audit & Efficiency Assessment",
@@ -27,7 +39,18 @@
       <p class="hero__lead">
         Custom software. AI Employees. Intelligent digital experiences.
       </p>
-      <a class="btn btn--solid" href="#services">Explore our work &darr;</a>
+      <div class="hero__actions">
+        <a class="btn btn--solid" href="/audit#book">Book My AI Audit</a>
+        <a
+          class="hero__explore"
+          class:is-visible={showExplore}
+          href="#services"
+          aria-hidden={!showExplore}
+          tabindex={showExplore ? 0 : -1}
+        >
+          Explore our work &darr;
+        </a>
+      </div>
     </div>
 
     <div class="hero__panel-zone">
@@ -120,6 +143,45 @@
     max-width: 46ch;
     color: var(--text);
     margin: 0;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    margin-top: var(--sp-3);
+  }
+
+  .hero__explore {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--line-green);
+    text-underline-offset: 0.35em;
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+    transition:
+      opacity 0.35s var(--ease-out),
+      transform 0.35s var(--ease-out),
+      color var(--dur-micro) var(--ease-out),
+      text-decoration-color var(--dur-micro) var(--ease-out);
+  }
+
+  .hero__explore.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .hero__explore:hover {
+    color: var(--green);
+    text-decoration-color: var(--green);
   }
 
   .hero__panel-zone {
@@ -251,6 +313,13 @@
     .cta-panel {
       max-width: none;
       padding: var(--sp-3);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__explore {
+      transition: none;
+      transform: none;
     }
   }
 </style>

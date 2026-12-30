@@ -18,7 +18,7 @@ export const appsTabs = {
 
 export const links = {
   work: ['/#services', 'Selected work', 'Proyectos'],
-  cyberstage: ['/real-estate#cyberstage', 'Try CyberStage', 'Probar CyberStage'],
+  cyberstage: ['/real-estate#cyberstage', 'Try Cyber Stage', 'Probar Cyber Stage'],
   unio: ['/med-spa#unio', 'Explore Unio Miami', 'Ver Unio Miami'],
   'real-estate': ['/real-estate', 'Explore Real Estate', 'Ver bienes raíces'],
   'med-spa': ['/med-spa', 'Explore Med Spas & Wellness', 'Ver bienestar'],

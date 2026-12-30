@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import { env } from '$env/dynamic/private';
-import { answer, parseQuestion } from '$lib/server/spark.js';
+import { answer, parseQuestion, resolveProviderConfig } from '$lib/server/spark.js';
 
 // Per warm function instance; an edge quota is still needed for a global cap.
 const buckets = new Map();
@@ -44,12 +44,9 @@ export async function POST({ request, url, getClientAddress }) {
     return new Response(null, { status: 400 });
   }
   if (!question) return new Response(null, { status: 400 });
-  const apiKey = env.LLM_API_KEY || env.OPENAI_API_KEY || env.META_API_KEY;
-  const useOpenAI = Boolean(env.OPENAI_API_KEY && !env.LLM_API_KEY && !env.META_API_KEY);
-  const metaEndpoint = env.META_API_BASE_URL
-    ? `${env.META_API_BASE_URL.replace(/\/$/, '')}/chat/completions`
-    : undefined;
-  const endpoint = env.LLM_API_URL || (useOpenAI ? 'https://api.openai.com/v1/chat/completions' : metaEndpoint);
-  const model = env.LLM_MODEL || env.META_SPARK_MODEL || (useOpenAI ? 'gpt-4o-mini' : undefined);
-  return json(await answer(question, apiKey, fetch, { endpoint, model }), { headers });
+  const { apiKey, endpoint, model } = resolveProviderConfig(env);
+  return json(
+    await answer(question, apiKey, fetch, { endpoint, model, signal: request.signal }),
+    { headers }
+  );
 }
