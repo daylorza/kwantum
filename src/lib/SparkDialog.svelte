@@ -156,7 +156,10 @@
           {/if}
         </div>
       {:else}
-        <p>{es ? 'Un momento…' : 'One moment…'}</p>
+        <div class="thinking" role="status" aria-label={es ? 'SPARK está escribiendo' : 'SPARK is thinking'}>
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="sr-only">{es ? 'Un momento…' : 'One moment…'}</span>
+        </div>
       {/if}
     {/each}
     {#if error}<p role="alert">{error} <a href="/contact">{es ? 'Contacto' : 'Contact'}</a></p>{/if}
@@ -200,8 +203,13 @@
   .prompts { display: grid; gap: .65rem; }
   .prompts button { padding: .8rem; border: 1px solid var(--line-strong); border-radius: .6rem; display: flex; justify-content: space-between; text-align: left; }
   .prompts button:hover { background: var(--chip-bg); }
-  .question { width: fit-content; margin: 1.4rem 0 1rem auto; padding: .7rem 1rem; max-width: 90%; border-radius: 1rem 1rem 0 1rem; background: var(--chip-bg); }
+  .question { width: fit-content; margin: 1.4rem 0 1rem auto; padding: .7rem 1rem; max-width: 90%; border-radius: 1rem 1rem 0 1rem; background: var(--chip-bg); transform-origin: bottom right; }
+  .answer { transform-origin: bottom left; }
   .answer p { margin: 0; }
+  .thinking { width: fit-content; margin: .25rem 0 0; padding: .75rem 1rem; border-radius: 1rem 1rem 1rem 0; background: var(--tone-panel); border: 1px solid var(--line); transform-origin: bottom left; }
+  .dots { display: inline-flex; align-items: center; gap: 5px; height: 1rem; }
+  .dots i { display: block; width: 6px; height: 6px; border-radius: 50%; background: var(--text-dim); opacity: .55; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   a { color: inherit; text-underline-offset: .24em; }
   .answer a { display: block; color: var(--green); min-height: 44px; padding-top: .6rem; }
   .answer img { display: block; width: 100%; height: auto; margin-bottom: .8rem; border-radius: .6rem; }
@@ -221,6 +229,15 @@
   }
   @media (prefers-reduced-motion: no-preference) {
     dialog[open] { animation: open .28s var(--ease-out); }
+    .question, .answer, .thinking { animation: bubble-in .26s var(--ease-out) both; }
+    .dots i { animation: typing-dot 1.15s infinite ease-in-out; }
+    .dots i:nth-child(2) { animation-delay: .18s; }
+    .dots i:nth-child(3) { animation-delay: .36s; }
     @keyframes open { from { opacity: 0; transform: translateY(12px); } }
+    @keyframes bubble-in { from { opacity: 0; transform: translateY(8px) scale(.96); } }
+    @keyframes typing-dot {
+      0%, 60%, 100% { opacity: .32; transform: translateY(0) scale(.9); }
+      30% { opacity: .95; transform: translateY(-3px) scale(1.08); }
+    }
   }
 </style>
