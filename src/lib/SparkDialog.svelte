@@ -6,7 +6,7 @@
 
   const studio = getContext('studio');
   const prompts = {
-    '/real-estate': [['Show me a minimal room', 'Muéstrame la sala minimalista'], ['How does CyberStage work?', '¿Cómo funciona CyberStage?']],
+    '/real-estate': [['Show me a minimal room', 'Muéstrame la sala minimalista'], ['How does Cyber Stage work?', '¿Cómo funciona Cyber Stage?']],
     '/med-spa': [['Try a consult request', 'Probar una consulta'], ['Show me Unio', 'Ver Unio']],
     '/ai-agents': [['How do you handle leads?', '¿Cómo responden a los contactos?'], ['Can you work with my CRM?', '¿Pueden usar mi CRM?']],
     '/apps': [['Show the Invoices tab', 'Ver Facturas en la demo'], ['How does the 21-day build work?', '¿Cómo funciona la entrega en 21 días?']],

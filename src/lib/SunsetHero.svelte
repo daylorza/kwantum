@@ -9,6 +9,7 @@
    * share those beats so the input, handoff and result stay in sync.
    */
 
+  import { onMount } from "svelte";
   import GlassSignals from "$lib/GlassSignals.svelte";
   import HeroPlayback from "$lib/HeroPlayback.svelte";
   import LiquidGlassFilter from "$lib/LiquidGlassFilter.svelte";
@@ -43,6 +44,17 @@
   const beatIndex = $derived(Math.floor(sequence.step / 3));
   const currentBeat = $derived(BEATS[beatIndex]);
   const phase = $derived(["source", "ai", "broker"][sequence.step % 3]);
+
+  let showExplore = $state(false);
+
+  onMount(() => {
+    const onScroll = () => {
+      showExplore = window.scrollY > 24;
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  });
 </script>
 
 <section
@@ -254,10 +266,18 @@
         </p>
       </div>
       <div class="sunset-action">
-        <a class="sunset-btn" href="#services">
-          <span class="sunset-btn__label">Explore our work &darr;</span>
+        <a class="sunset-btn" href="/audit#book">
+          <span class="sunset-btn__label">Book My AI Audit</span>
         </a>
-        <a class="sunset-guarantee" href="/audit#book">Book My AI Audit &rarr;</a>
+        <a
+          class="sunset-explore"
+          class:is-visible={showExplore}
+          href="#services"
+          aria-hidden={!showExplore}
+          tabindex={showExplore ? 0 : -1}
+        >
+          Explore our work &darr;
+        </a>
       </div>
     </div>
   </div>
@@ -1011,7 +1031,7 @@
     outline-offset: 3px;
   }
 
-  .sunset-guarantee {
+  .sunset-explore {
     display: inline-flex;
     align-items: center;
     text-underline-offset: .35em;
@@ -1021,6 +1041,28 @@
     font-weight: 300;
     color: #fffaf6;
     text-shadow: 0 1px 10px rgb(16 10 8 / 0.35);
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+    transition:
+      opacity 0.35s var(--ease-out),
+      transform 0.35s var(--ease-out),
+      color 0.2s var(--ease-out);
+  }
+
+  .sunset-explore.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .sunset-explore:hover {
+    color: #ffffff;
+  }
+
+  .sunset-explore:focus-visible {
+    outline: 1.5px solid rgb(138 232 224 / 0.92);
+    outline-offset: 3px;
   }
 
   /* ── Responsive: tablet & mobile ── */
@@ -1108,12 +1150,12 @@
       display: none;
     }
 
-    /* Front glass panel is viewed straight-on on mobile: align flat in upper-middle of slab */
+    /* Front glass panel is viewed straight-on on mobile: center flat in glass slab */
     .glass-plane {
       align-items: center;
       perspective: none;
       padding-top: 0;
-      padding-bottom: 24%;
+      padding-bottom: 0;
     }
 
     .glass-sync {
@@ -1140,18 +1182,18 @@
       padding-top: 0.3rem;
     }
 
-    /* 3-tier mobile rhythm: H1 balanced cleanly in ceiling band, middle flat glass sync, bottom CTA inside glass slab */
+    /* 3-tier mobile rhythm: H1 balanced cleanly in ceiling band, middle flat glass sync, bottom CTA clear below glass slab */
     .sunset-copy {
       align-items: stretch;
       justify-content: center;
-      padding: clamp(5.35rem, 10.7svh, 5.9rem) 1.25rem 11.4rem;
+      padding: clamp(5.35rem, 10.7svh, 5.9rem) 1.25rem clamp(1.25rem, 3svh, 2.25rem);
       background: linear-gradient(
         to bottom,
         rgb(16 11 11 / 0.68) 0%,
         rgb(16 11 11 / 0.65) 25%,
         rgb(16 11 11 / 0.04) 36%,
         rgb(16 11 11 / 0) 72%,
-        rgb(16 11 11 / 0.22) 100%
+        rgb(16 11 11 / 0.44) 100%
       );
     }
 
@@ -1178,12 +1220,12 @@
 
     .sunset-sub { max-width: 100%; margin: .7rem 0 0; font-size: .86rem; }
 
-    /* Keep CTA + guarantee neatly within both vertical edges & above bottom rail of the glass slab */
+    /* Keep CTAs centered on the floor band below the glass slab, clear of Live Sync and playback */
     .sunset-action {
       width: 100%;
-      max-width: 194px;
+      max-width: 220px;
       align-items: center;
-      gap: 0.48rem;
+      gap: 0.25rem;
       margin-top: 0;
     }
 
@@ -1195,13 +1237,12 @@
       font-size: 0.88rem;
     }
 
-    .sunset-guarantee {
+    .sunset-explore {
       padding-inline: 1rem;
-      background: rgb(22 13 16 / .61);
       font-size: 0.84rem;
       line-height: 1.35;
-      color: white;
-      text-shadow: 0 1px 4px rgb(14 8 10 / 0.9);
+      color: #ffffff;
+      text-shadow: 0 1px 8px rgb(14 8 10 / 0.85);
     }
   }
 
@@ -1222,7 +1263,8 @@
     .sync-node__status,
     .sync-track__line,
     .sync-dot,
-    .sunset-btn {
+    .sunset-btn,
+    .sunset-explore {
       transition: none !important;
       transform: none !important;
     }

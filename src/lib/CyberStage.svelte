@@ -31,12 +31,12 @@
   <div class="wrap">
     <header>
       <div>
-        <p class="eyebrow">CyberStage &middot; Built by Kwantum</p>
+        <p class="eyebrow">Cyber Stage &middot; Built by Kwantum</p>
         <h2 id="stage-title">One room. <span>Five ways to see it.</span></h2>
       </div>
       <p>We built software that turns a phone walkthrough into an interactive listing. Restyle this Miami living room, then compare it with the photo the broker started with.</p>
     </header>
-    <div class="console" id="room" tabindex="-1" role="group" aria-label="CyberStage room viewer">
+    <div class="console" id="room" tabindex="-1" role="group" aria-label="Cyber Stage room viewer">
       <div class="scene">
         <PortfolioImage src="/assets/images/stage-{style}.webp" alt="Miami waterfront living room, {caption}" width="1600" height="1000" />
         {#if compare && style !== 'original'}
@@ -85,7 +85,7 @@
       </div>
     </div>
     <div class="links">
-      <a href="https://cyber-stage.fly.dev/p/lst_8c01f992609d/live" target="_blank" rel="noopener noreferrer">Explore CyberStage &nearr;</a>
+      <a href="https://cyber-stage.fly.dev/p/lst_8c01f992609d/live" target="_blank" rel="noopener noreferrer">Explore Cyber Stage &nearr;</a>
       <a href="/contact">Discuss a project &rarr;</a>
     </div>
     <h3 class="behind">Beyond the finished room.</h3>

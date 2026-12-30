@@ -155,12 +155,12 @@
         <article>
           <PortfolioImage src="/assets/images/stage-coastal.webp" width="1600" height="1000" />
           <span class="services__no">Real estate / Product demo</span>
-          <h3>CyberStage</h3>
+          <h3>Cyber Stage</h3>
           <p>
             A phone walkthrough becomes an interactive listing. Ask SPARK to restyle a Miami living room, then compare it with the original.
           </p>
           <a class="services__link" href="/real-estate#cyberstage">
-            Try CyberStage
+            Try Cyber Stage
             <span class="services__arrows" aria-hidden="true"><i>→</i><i>→</i></span>
           </a>
         </article>

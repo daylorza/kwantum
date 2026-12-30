@@ -9,13 +9,12 @@ export const products = {
   cyberstage: {
     id: 'cyberstage',
     evidenceId: 'product:cyberstage',
-    name: 'CyberStage',
-    nameEs: 'CyberStage',
+    name: 'Cyber Stage',
+    nameEs: 'Cyber Stage',
     category: 'Real estate / Product demo',
     categoryEs: 'Bienes raíces / Demo de producto',
     industries: ['real-estate'],
     action: 'cyberstage',
-    href: '/real-estate#cyberstage',
     summary:
       'Interactive staging software demo built by Kwantum. Turns a phone walkthrough and listing facts into furnishing options and draft copy, with a broker review step before publishing.',
     summaryEs:
@@ -42,7 +41,6 @@ export const products = {
     categoryEs: 'Roles digitales 24/7',
     industries: ['real-estate', 'wellness'],
     action: 'employees',
-    href: '/ai-agents#agents',
     summary:
       'Custom 24/7 software roles trained on your business rules, voice and existing tools. Includes the Lead Response Employee for real estate and sales teams and the Client Support Employee for wellness front desks.',
     summaryEs:
@@ -75,7 +73,6 @@ export const products = {
     categoryEs: 'Evaluación de procesos',
     industries: ['real-estate', 'wellness'],
     action: 'book',
-    href: '/audit#book',
     summary: `A ${auditPrice}, 45-minute working session with an engineer resulting in a one-page Efficiency Scorecard showing where your team loses time and what to fix first.`,
     summaryEs: `Una sesión de 45 minutos con un ingeniero por ${auditPrice} que entrega un informe de eficiencia de una página con las horas recuperables y el orden recomendado.`,
     deliverables: [
@@ -99,7 +96,6 @@ export const products = {
     categoryEs: 'Web, móvil y automatizaciones',
     industries: ['real-estate', 'wellness'],
     action: 'software',
-    href: '/apps',
     summary:
       'Custom web apps, mobile apps, client portals and workflow automations engineered from a written scope and shipped as a working Release 1 in 21 days with 100% code ownership.',
     summaryEs:
@@ -131,7 +127,6 @@ export const products = {
     categoryEs: 'Bienestar / Sitio web',
     industries: ['wellness'],
     action: 'unio',
-    href: '/med-spa#unio',
     summary:
       'Full event website built by Kwantum for Unio Miami’s The Science of Reset at Sacred Space Miami in Wynwood — featuring a waterfront film, speaker program, venue exploration and registration path.',
     summaryEs:
@@ -150,11 +145,10 @@ export const products = {
     categoryEs: 'Solución sectorial',
     industries: ['real-estate'],
     action: 'real-estate',
-    href: '/real-estate',
     summary:
-      'Interactive listing experiences (CyberStage), overnight AI Employees for portal leads and showing requests, and custom brokerage portals across Miami-Dade, Broward and Palm Beach.',
+      'Interactive listing experiences (Cyber Stage), overnight AI Employees for portal leads and showing requests, and custom brokerage portals across Miami-Dade, Broward and Palm Beach.',
     summaryEs:
-      'Experiencias interactivas de propiedades (CyberStage), empleados de IA para consultas nocturnas y visitas, y portales a medida para agencias en Miami-Dade, Broward y Palm Beach.',
+      'Experiencias interactivas de propiedades (Cyber Stage), empleados de IA para consultas nocturnas y visitas, y portales a medida para agencias en Miami-Dade, Broward y Palm Beach.',
     integrations: [
       'Follow Up Boss (CRM)',
       'BoldTrail / kvCORE (Brokerage OS)',
@@ -179,7 +173,6 @@ export const products = {
     categoryEs: 'Solución sectorial',
     industries: ['wellness'],
     action: 'med-spa',
-    href: '/med-spa',
     summary:
       'Custom wellness websites and after-hours AI Front Desk Employees for Miami med spas, IV and recovery clinics, and wellness studios — handling consult requests, rescheduling and reminders.',
     summaryEs:
@@ -196,18 +189,18 @@ export const products = {
   }
 };
 
-export const evidenceLabels = {
-  'product:cyberstage': { en: 'CyberStage demo', es: 'Demo CyberStage' },
-  'product:ai-employees': { en: 'AI Employees', es: 'Empleados de IA' },
-  'product:ai-audit': { en: 'Founding AI Audit ($249)', es: 'Auditoría de IA ($249)' },
-  'product:custom-software': { en: 'Custom Software & Apps', es: 'Software y Apps a Medida' },
-  'product:unio-miami': { en: 'Unio Miami website', es: 'Sitio Unio Miami' },
-  'product:real-estate': { en: 'Miami Real Estate', es: 'Bienes raíces Miami' },
-  'product:med-spa': { en: 'Med Spas & Wellness', es: 'Med Spas y Bienestar' },
-  'demo:cyberstage-style': { en: 'CyberStage room viewer', es: 'Visor de sala CyberStage' },
-  'demo:front-desk': { en: 'After-hours front desk demo', es: 'Demo recepción fuera de horario' },
-  'demo:apps-dashboard': { en: 'Custom app live demo', es: 'Demo de app a medida' },
-  'policy:pricing': { en: 'Pricing policy', es: 'Política de precios' },
-  'policy:privacy': { en: 'Privacy boundary', es: 'Privacidad' },
-  'policy:clinical': { en: 'Clinical handoff boundary', es: 'Derivación clínica' }
-};
+export const evidenceLabels = new Set([
+  'product:cyberstage',
+  'product:ai-employees',
+  'product:ai-audit',
+  'product:custom-software',
+  'product:unio-miami',
+  'product:real-estate',
+  'product:med-spa',
+  'demo:cyberstage-style',
+  'demo:front-desk',
+  'demo:apps-dashboard',
+  'policy:pricing',
+  'policy:privacy',
+  'policy:clinical'
+]);

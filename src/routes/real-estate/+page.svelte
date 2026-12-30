@@ -8,7 +8,7 @@
   import { industrySchema } from "$lib/seo/schema.js";
   import { nearViewport } from "$lib/nearViewport.js";
 
-  const description = "Try CyberStage, an interactive staging demo. We build custom listing experiences, brokerage software and AI Employees for Miami real estate teams.";
+  const description = "Try Cyber Stage, an interactive staging demo. We build custom listing experiences, brokerage software and AI Employees for Miami real estate teams.";
   const rooms = [
     ["Entry", "New inquiry answered"],
     ["Piano room", "Buyer preferences noted"],
@@ -106,7 +106,7 @@
           </p>
           <div class="re-hero__actions">
             <a class="re-cta" href="#cyberstage">
-              <span class="re-cta__label">Try CyberStage &darr;</span>
+              <span class="re-cta__label">Try Cyber Stage &darr;</span>
             </a>
             <a class="re-hero__note" href="/audit#book">Book My AI Audit &rarr;</a>
           </div>
