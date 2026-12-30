@@ -1,5 +1,5 @@
 <script>
-  import { onMount } from "svelte";
+  import { getContext, onMount } from "svelte";
   import { env as publicEnv } from "$env/dynamic/public";
   import Turnstile from "$lib/Turnstile.svelte";
   import Seo from "$lib/Seo.svelte";
@@ -39,8 +39,10 @@
 
   const calendly = "https://calendly.com/kwantumconsulting/30min";
 
+  const studio = getContext("studio");
+
   /* ── Demo app state ─────────────────────────────────────────── */
-  let activeTab = "dash";
+  let activeTab = studio?.appsTab || "dash";
   let showHandoff = false;
   let toastOn = false;
   let toastText = "Reminder sent to Hendricks Plumbing";
@@ -79,14 +81,15 @@
       userTimer = setTimeout(() => (userDrove = false), 6000);
     }
     activeTab = name;
+    if (studio && studio.appsTab !== name) studio.appsTab = name;
   }
 
   function setDemoState(state) {
     if (userDrove) return;
     showHandoff = state === "handoff";
-    if (state === "dash" || state === "auto") activeTab = "dash";
-    else if (state === "inv") activeTab = "inv";
-    else if (state === "jobs") activeTab = "jobs";
+    if (state === "dash" || state === "auto") setTab("dash");
+    else if (state === "inv") setTab("inv");
+    else if (state === "jobs") setTab("jobs");
   }
 
   /* ── Contact form (same engine as /ai-audit) ────────────────── */
@@ -138,6 +141,11 @@
 
   onMount(() => {
     inquiryStartedAt = Date.now();
+    if (studio) {
+      studio.setAppsTab = (tab) => {
+        if (["dash", "jobs", "inv"].includes(tab)) setTab(tab, true);
+      };
+    }
 
     /* Demo engine */
     for (let i = 0; i < 5; i++) pushFeed();
@@ -189,6 +197,7 @@
     mobile.addEventListener("change", sync);
     sync();
     return () => {
+      if (studio?.setAppsTab) studio.setAppsTab = null;
       motion.removeEventListener("change", sync);
       mobile.removeEventListener("change", sync);
       observer.disconnect();

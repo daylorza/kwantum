@@ -10,10 +10,18 @@ export const styles = {
 
 export const scenarios = ['consult', 'reschedule', 'clinician'];
 
+export const appsTabs = {
+  'apps-dash': { tab: 'dash', en: 'Dashboard', es: 'Panel' },
+  'apps-jobs': { tab: 'jobs', en: 'Jobs view', es: 'Vista de trabajos' },
+  'apps-inv': { tab: 'inv', en: 'Invoices view', es: 'Vista de facturas' }
+};
+
 export const links = {
   work: ['/#services', 'Selected work', 'Proyectos'],
   cyberstage: ['/real-estate#cyberstage', 'Try CyberStage', 'Probar CyberStage'],
   unio: ['/med-spa#unio', 'Explore Unio Miami', 'Ver Unio Miami'],
+  'real-estate': ['/real-estate', 'Explore Real Estate', 'Ver bienes raíces'],
+  'med-spa': ['/med-spa', 'Explore Med Spas & Wellness', 'Ver bienestar'],
   employees: ['/ai-agents#agents', 'Meet the AI Employees', 'Ver empleados de IA'],
   software: ['/apps', 'Explore custom software', 'Ver software a medida'],
   audit: ['/audit', 'Explore the audit', 'Ver la auditoría'],
