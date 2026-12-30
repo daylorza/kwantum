@@ -2,18 +2,18 @@
   import { getContext, onMount, tick } from 'svelte';
   import { page } from '$app/state';
   import { afterNavigate } from '$app/navigation';
-  import { links, scenarios, styles } from '$lib/studio.js';
+  import { appsTabs, links, scenarios, styles } from '$lib/studio.js';
 
   const studio = getContext('studio');
   const prompts = {
     '/real-estate': [['Show me a minimal room', 'Muéstrame la sala minimalista'], ['How does CyberStage work?', '¿Cómo funciona CyberStage?']],
     '/med-spa': [['Try a consult request', 'Probar una consulta'], ['Show me Unio', 'Ver Unio']],
     '/ai-agents': [['How do you handle leads?', '¿Cómo responden a los contactos?'], ['Can you work with my CRM?', '¿Pueden usar mi CRM?']],
-    '/apps': [['Can you build a portal?', '¿Crean portales a medida?'], ['Discuss a project', 'Hablar de un proyecto']],
+    '/apps': [['Show the Invoices tab', 'Ver Facturas en la demo'], ['How does the 21-day build work?', '¿Cómo funciona la entrega en 21 días?']],
     '/audit': [['Explain the guarantee', 'Explica la garantía'], ['Book my audit', 'Reservar mi auditoría']],
     '/contact': [['Discuss a project', 'Hablar de un proyecto'], ['Book my audit', 'Reservar mi auditoría']]
   };
-  const general = [['Show me your work', 'Ver sus proyectos'], ['What could I automate?', '¿Qué puedo automatizar?']];
+  const general = [['What products does Kwantum build?', '¿Qué productos crea Kwantum?'], ['What could I automate?', '¿Qué puedo automatizar?']];
   let { launcher, orb } = $props();
   let dialog, input, log;
   let draft = $state('');
@@ -39,6 +39,7 @@
   function destination(action) {
     if (Object.hasOwn(styles, action)) return ['/real-estate#room', 'View the room', 'Ver la sala'];
     if (scenarios.includes(action)) return ['/med-spa#after-hours', 'Try the front desk', 'Ver la recepción'];
+    if (Object.hasOwn(appsTabs, action)) return ['/apps', `Open ${appsTabs[action].en}`, `Ver ${appsTabs[action].es}`];
     return links[action];
   }
 
@@ -49,6 +50,11 @@
       studio.reply = null;
     }
     if (scenarios.includes(action)) studio.example = scenarios.indexOf(action);
+    if (Object.hasOwn(appsTabs, action)) {
+      const nextTab = appsTabs[action].tab;
+      studio.appsTab = nextTab;
+      studio.setAppsTab?.(nextTab);
+    }
   }
 
   async function scrollChat() {
@@ -74,9 +80,16 @@
       const response = await fetch('/api/spark', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        signal: AbortSignal.timeout(16000),
-        body: JSON.stringify({ message, language, history, page: origin,
-          style: origin === '/real-estate' ? studio.style : null })
+        signal: AbortSignal.timeout(35000),
+        body: JSON.stringify({
+          message,
+          language,
+          history,
+          page: origin,
+          style: origin === '/real-estate' ? studio.style : null,
+          scenario: origin === '/med-spa' ? scenarios[studio.example] : null,
+          appsTab: origin === '/apps' ? studio.appsTab : null
+        })
       });
       if (!response.ok) {
         if (response.status === 429) error = es ? 'Espera un minuto antes de volver a intentar.' : 'Please wait a minute before asking again.';
@@ -88,6 +101,7 @@
       if (origin === path && (inline || dialog.open)) {
         if (origin === '/real-estate' && Object.hasOwn(styles, reply.action)) apply(reply.action);
         if (origin === '/med-spa' && scenarios.includes(reply.action)) apply(reply.action);
+        if (origin === '/apps' && Object.hasOwn(appsTabs, reply.action)) apply(reply.action);
         if (inline) studio.reply = reply;
       }
     } catch {
@@ -107,7 +121,7 @@
     {@render orb()}
     <div>
       <strong id="spark-title">SPARK</strong>
-      <small>{mode === 'live' ? 'Muse Spark 1.3' : mode === 'guided' ? (es ? 'Modo guiado' : 'Guided mode') : (es ? 'Guía de Kwantum' : 'Kwantum studio guide')}</small>
+      <small>{mode === 'guided' ? (es ? 'Modo guiado' : 'Guided mode') : (es ? 'Guía de Kwantum' : 'Kwantum studio guide')}</small>
     </div>
     <button class="language" disabled={studio.busy} onclick={() => language = es ? 'en' : 'es'}>{es ? 'English' : 'Español'}</button>
     <button class="close" aria-label={es ? 'Cerrar' : 'Close SPARK'} onclick={() => dialog.close()}>&times;</button>
@@ -149,12 +163,12 @@
   </div>
   <form onsubmit={(event) => { event.preventDefault(); ask(draft.trim()); }}>
     <div class="input">
-      <input bind:this={input} bind:value={draft} maxlength="500" autocomplete="off" required
+      <input bind:this={input} bind:value={draft} maxlength="500" autocomplete="off"
         aria-label={es ? 'Pregunta a SPARK' : 'Ask SPARK'} placeholder={es ? 'Pregunta a SPARK…' : 'Ask SPARK…'} />
       <button aria-label={es ? 'Enviar' : 'Send'} disabled={studio.busy || !draft.trim()}>&uarr;</button>
     </div>
     <div class="fine">
-      <small>{es ? 'Puede usar Meta AI. Sin datos privados.' : 'May use Meta AI. No private details.'} <a href="/privacy#spark">{es ? 'Privacidad' : 'Privacy'}</a></small>
+      <small>{es ? 'Sin datos privados.' : 'No private details.'} <a href="/privacy#spark">{es ? 'Privacidad' : 'Privacy'}</a></small>
       {#if turns.length}
         <button disabled={studio.busy} onclick={() => { turns = []; draft = ''; error = ''; studio.reply = null; input.focus(); }} type="button">{es ? 'Borrar' : 'Clear'}</button>
       {/if}
@@ -192,8 +206,10 @@
   .answer a { display: block; color: var(--green); min-height: 44px; padding-top: .6rem; }
   .answer img { display: block; width: 100%; height: auto; margin-bottom: .8rem; border-radius: .6rem; }
   form { padding: .9rem 1.2rem .45rem; border-top: 1px solid var(--line); }
-  .input { border: 1px solid var(--line-strong); padding: .3rem .3rem .3rem .8rem; border-radius: .9rem; }
+  .input { border: 1px solid var(--line-strong); padding: .3rem .3rem .3rem .8rem; border-radius: .9rem; transition: border-color var(--dur-micro) var(--ease-out); }
+  .input:focus-within { border-color: var(--text-hi); }
   input { min-width: 0; flex: 1; }
+  input:focus, input:focus-visible { outline: none; }
   input::placeholder { color: var(--text-dim); }
   .input button { width: 44px; background: var(--btn-solid-bg); color: var(--btn-solid-color); border-radius: .68rem; font-size: 1.3rem; }
   .fine { min-height: 44px; justify-content: space-between; gap: .6rem; font-size: .82rem; }

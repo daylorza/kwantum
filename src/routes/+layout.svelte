@@ -11,7 +11,7 @@
 	import Spark from '$lib/Spark.svelte';
 
 	let { children } = $props();
-	const studio = $state({ style: 'coastal', comparing: false, example: 0, ask: null, busy: false, reply: null });
+	const studio = $state({ style: 'coastal', comparing: false, example: 0, appsTab: 'dash', setAppsTab: null, ask: null, busy: false, reply: null });
 	setContext('studio', studio);
 
 	function trackContactClick(event) {

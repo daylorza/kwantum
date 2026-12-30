@@ -70,7 +70,7 @@
         <form onsubmit={ask}>
           <label for="stage-prompt">Ask SPARK</label>
           <div class="compose">
-            <input id="stage-prompt" bind:value={prompt} required maxlength="500" placeholder="Try a more minimal look" />
+            <input id="stage-prompt" bind:value={prompt} maxlength="500" placeholder="Try a more minimal look" />
             <button aria-label="Send to SPARK" disabled={studio.busy || !prompt.trim()}>&uarr;</button>
           </div>
           <small>May use Meta AI. No private details.</small>
@@ -137,8 +137,10 @@
   .compare, .continue { font-size: .9rem; padding-inline: 0; }
   form { margin-top: .6rem; border-top: 1px solid var(--line-strong); padding-top: 1rem; }
   label { font: 600 1rem var(--font-display); }
-  .compose { display: flex; align-items: center; border-bottom: 1px solid var(--line-strong); }
+  .compose { display: flex; align-items: center; border-bottom: 1px solid var(--line-strong); transition: border-color var(--dur-micro) var(--ease-out); }
+  .compose:focus-within { border-bottom-color: var(--text-hi); }
   .compose input { min-width: 0; flex: 1; font-weight: 400; }
+  .compose input:focus, .compose input:focus-visible { outline: none; }
   .compose input::placeholder, form small { color: var(--text-dim); }
   .compose button { width: 44px; justify-content: center; font-size: 1.35rem; }
   form p { margin-bottom: 0; overflow-wrap: anywhere; }
