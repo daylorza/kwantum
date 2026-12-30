@@ -23,6 +23,7 @@ export const links = {
   'real-estate': ['/real-estate', 'Explore Real Estate', 'Ver bienes raíces'],
   'med-spa': ['/med-spa', 'Explore Med Spas & Wellness', 'Ver bienestar'],
   employees: ['/ai-agents#agents', 'Meet the AI Employees', 'Ver empleados de IA'],
+  haven: ['/haven', 'Preview Haven', 'Ver Haven'],
   software: ['/apps', 'Explore custom software', 'Ver software a medida'],
   audit: ['/audit', 'Explore the audit', 'Ver la auditoría'],
   book: ['/audit#book', 'Book my AI Audit', 'Reservar mi auditoría'],

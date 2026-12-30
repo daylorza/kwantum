@@ -64,6 +64,31 @@ export const products = {
     ],
     pricing: 'Scoped on a call based on the role, connected tools and inquiry volume.'
   },
+  haven: {
+    id: 'haven',
+    evidenceId: 'product:haven',
+    name: 'Haven',
+    nameEs: 'Haven',
+    category: 'Real estate / AI Employee preview',
+    categoryEs: 'Bienes raíces / Vista previa de Empleado de IA',
+    industries: ['real-estate'],
+    action: 'haven',
+    summary:
+      'Product preview of Haven, an AI Employee for Miami real estate teams that handles evening buyer inquiries, routine questions, calendar checks, reminders and CRM notes, then delivers a 7:02 AM morning brief with next decisions ready for your approval.',
+    summaryEs:
+      'Vista previa de Haven, un Empleado de IA para equipos inmobiliarios en Miami que atiende consultas nocturnas, preguntas frecuentes, calendario, recordatorios y notas de CRM, y entrega un resumen a las 7:02 AM listo para tu aprobación.',
+    capabilities: [
+      'Handles evening buyer inquiries and routine questions',
+      'Runs calendar checks, reminders and CRM notes',
+      'Delivers a 7:02 AM morning brief with the next decision clear',
+      'Two-step approval: holds showing changes and outgoing messages for your OK'
+    ],
+    boundaries: [
+      'You approve changes to a showing and anything sent in your name.',
+      'Inspection advice, offers and every negotiation always stay yours.'
+    ],
+    pricing: 'Scoped on a call based on lead sources, CRM access and approval rules.'
+  },
   'ai-audit': {
     id: 'ai-audit',
     evidenceId: 'product:ai-audit',
@@ -192,6 +217,7 @@ export const products = {
 export const evidenceLabels = new Set([
   'product:cyberstage',
   'product:ai-employees',
+  'product:haven',
   'product:ai-audit',
   'product:custom-software',
   'product:unio-miami',
