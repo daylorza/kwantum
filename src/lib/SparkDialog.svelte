@@ -163,7 +163,7 @@
   </div>
   <form onsubmit={(event) => { event.preventDefault(); ask(draft.trim()); }}>
     <div class="input">
-      <input bind:this={input} bind:value={draft} maxlength="500" autocomplete="off" required
+      <input bind:this={input} bind:value={draft} maxlength="500" autocomplete="off"
         aria-label={es ? 'Pregunta a SPARK' : 'Ask SPARK'} placeholder={es ? 'Pregunta a SPARK…' : 'Ask SPARK…'} />
       <button aria-label={es ? 'Enviar' : 'Send'} disabled={studio.busy || !draft.trim()}>&uarr;</button>
     </div>
@@ -206,8 +206,10 @@
   .answer a { display: block; color: var(--green); min-height: 44px; padding-top: .6rem; }
   .answer img { display: block; width: 100%; height: auto; margin-bottom: .8rem; border-radius: .6rem; }
   form { padding: .9rem 1.2rem .45rem; border-top: 1px solid var(--line); }
-  .input { border: 1px solid var(--line-strong); padding: .3rem .3rem .3rem .8rem; border-radius: .9rem; }
+  .input { border: 1px solid var(--line-strong); padding: .3rem .3rem .3rem .8rem; border-radius: .9rem; transition: border-color var(--dur-micro) var(--ease-out); }
+  .input:focus-within { border-color: var(--text-hi); }
   input { min-width: 0; flex: 1; }
+  input:focus, input:focus-visible { outline: none; }
   input::placeholder { color: var(--text-dim); }
   .input button { width: 44px; background: var(--btn-solid-bg); color: var(--btn-solid-color); border-radius: .68rem; font-size: 1.3rem; }
   .fine { min-height: 44px; justify-content: space-between; gap: .6rem; font-size: .82rem; }
