@@ -414,3 +414,53 @@ test('Issue #11: resolveProviderConfig pairs each key with its own endpoint and 
     }
   );
 });
+
+test('Haven product preview is supported in guided and live tool-calling modes', async () => {
+  const guidedReply = await answer(query('show me haven'));
+  assert.equal(guidedReply.mode, 'guided');
+  assert.equal(guidedReply.action, 'haven');
+  assert.equal(guidedReply.product, 'haven');
+  assert.match(guidedReply.text, /Haven/);
+  assert.ok(guidedReply.evidence.includes('product:haven'));
+
+  let calls = 0;
+  const fetch = async () => {
+    calls += 1;
+    if (calls === 1) {
+      return {
+        ok: true,
+        json: async () => ({
+          choices: [{
+            message: {
+              tool_calls: [{
+                id: 'tc_haven',
+                type: 'function',
+                function: {
+                  name: 'get_product_details',
+                  arguments: JSON.stringify({ product_id: 'haven' })
+                }
+              }]
+            }
+          }]
+        })
+      };
+    }
+    return {
+      ok: true,
+      json: async () => ({
+        choices: [{
+          message: {
+            content: 'Haven is our AI Employee preview for Miami real estate teams, handling evening inquiries and delivering a 7:02 AM morning brief for your approval.'
+          }
+        }]
+      })
+    };
+  };
+
+  const liveReply = await answer(query('show me haven'), 'test-key', fetch);
+  assert.equal(liveReply.mode, 'live');
+  assert.equal(liveReply.action, 'haven');
+  assert.equal(liveReply.product, 'haven');
+  assert.match(liveReply.text, /Haven/);
+  assert.ok(liveReply.evidence.includes('product:haven'));
+});
