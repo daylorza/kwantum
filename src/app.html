@@ -25,28 +25,6 @@
 				if (m2) m2.setAttribute('content', color);
 			})();
 		</script>
-		<script>
-			// Apollo visitor tracker — deferred to idle so it never competes with
-			// first paint or the hero media for bandwidth.
-			function initApollo() {
-				if (location.pathname === '/success') return;
-				if (!['kwantumtech.com', 'www.kwantumtech.com'].includes(location.hostname)) return;
-				var n = Math.random().toString(36).substring(7),
-					o = document.createElement('script');
-				o.src = 'https://assets.apollo.io/micro/website-tracker/tracker.iife.js?nocache=' + n;
-				o.async = true;
-				o.defer = true;
-				o.onload = function () {
-					window.trackingFunctions.onLoad({ appId: '6a0747d1c0e8780019e178a2' });
-				};
-				document.head.appendChild(o);
-			}
-			if ('requestIdleCallback' in window) {
-				requestIdleCallback(initApollo, { timeout: 4000 });
-			} else {
-				window.addEventListener('load', function () { setTimeout(initApollo, 1500); });
-			}
-		</script>
 		<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "192ebedec21b40d3864f24496933cdbe"}'></script><!-- End Cloudflare Web Analytics -->
 		%sveltekit.head%
 	</head>
