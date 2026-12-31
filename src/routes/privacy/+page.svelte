@@ -76,7 +76,7 @@
       We use providers for phone and SMS delivery, email, website hosting, scheduling,
       security, and website analytics to operate our services, never to sell your data.
       These include Netlify for hosting, Resend for contact and scheduling emails,
-      Cloudflare Turnstile for spam protection, and Apollo for website visitor analytics.
+      Cloudflare Turnstile for spam protection, Apollo for website visitor analytics, and Cloudflare Web Analytics for page view statistics without cookies.
       If you book a call through our scheduling link, Calendly processes the information
       you submit there under its own privacy policy.
     </p>
